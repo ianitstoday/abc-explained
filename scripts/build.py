@@ -1,4 +1,4 @@
-"""Build the local reading site and check its pinned sources. Standard library only."""
+"""Build the reading site and check its pinned sources. Standard library only."""
 
 from datetime import datetime
 from hashlib import sha256
@@ -57,6 +57,7 @@ def read_inputs(root=ROOT):
     ids = [s["id"] for s in project["statements"]]
     if len(ids) != len(set(ids)) or set(ids) != set(texts):
         raise ValueError("Project ledger and source inventory disagree")
+    chapters = set()
     for entry in project["statements"]:
         if entry["explanation"] not in {"not_started", "draft", "reviewed"}:
             raise ValueError("Invalid explanation status")
@@ -64,9 +65,23 @@ def read_inputs(root=ROOT):
             raise ValueError("Invalid review status")
         if entry["explanation"] == "reviewed" and entry["review"] != "human_reviewed":
             raise ValueError("Reviewed explanations require recorded human review")
+        chapter = entry["chapter"]
+        if chapter is None:
+            if entry["explanation"] != "not_started" or entry["review"] != "not_reviewed":
+                raise ValueError("An explanation or review needs a chapter")
+            continue
+        if not isinstance(chapter, str) or not re.fullmatch(r"chapters/[a-z0-9-]+\.html", chapter):
+            raise ValueError("Invalid chapter path")
+        if chapter in chapters:
+            raise ValueError("Chapter paths must be distinct")
+        chapters.add(chapter)
+        fragment = root / Path(chapter).with_suffix(".fragment.html")
+        if not fragment.resolve().is_relative_to(root.resolve()) or not fragment.is_file():
+            raise ValueError("Chapter fragment is missing or outside the project")
+        if entry["explanation"] == "not_started":
+            raise ValueError("A chapter needs an explanation status")
         if entry["review"] != "not_reviewed":
             evidence = [r for r in project["reviews"] if r["statement"] == entry["id"]]
-            # shortcut: this pilot has one chapter; bind each chapter separately when adding another.
             if not any(
                 r["kind"] == entry["review"]
                 and r.get("reviewer")
@@ -74,10 +89,10 @@ def read_inputs(root=ROOT):
                 and (root / r["path"]).resolve().is_relative_to(root.resolve())
                 and (root / r["path"]).is_file()
                 and r.get("source_sha256") == sha256(texts[entry["id"]].encode()).hexdigest()
-                and r.get("chapter_sha256") == sha256((root / "chapters/rational-abc.fragment.html").read_bytes()).hexdigest()
+                and r.get("chapter_sha256") == sha256(fragment.read_bytes()).hexdigest()
                 for r in evidence
             ):
-                raise ValueError("Review status needs an evidence file")
+                raise ValueError("Review status needs an evidence file matching this chapter and source")
     return manifest, project, texts
 
 
@@ -111,7 +126,7 @@ def index_body(manifest, project):
     for entry in entries:
         stem = entry["id"]
         if entry["chapter"]:
-            explanation = f'<a href="{escape(entry["chapter"])}">Read draft chapter ↗</a>'
+            explanation = f'<a href="{escape(entry["chapter"])}">Read {entry["explanation"]} chapter ↗</a>'
         else:
             explanation = '<span class="muted">Not started</span>'
         review = {"not_reviewed": "No prose review", "ai_source_reviewed": "AI source review recorded", "human_reviewed": "Human review recorded"}[entry["review"]]
@@ -126,16 +141,21 @@ def index_body(manifest, project):
     retrieved = datetime.fromisoformat(manifest["retrieved_at"]).strftime("%d %B %Y, %H:%M UTC")
     review_entry = next((r for r in project["reviews"] if r["statement"] == "AbcInequalityRationals"), None)
     review_link = f'<a href="{escape(review_entry["path"])}">Read the AI source review</a>' if review_entry else 'Independent AI source review pending.'
+    reading_list = ''.join(
+        f'<li><a href="{escape(e["chapter"])}">{escape(e["title"])}</a>'
+        f'<span class="badge">{escape(e["explanation"].capitalize())}</span></li>'
+        for e in entries if e["chapter"]
+    )
     return f'''
 <header class="hero">
-  <p class="eyebrow">A local mathematical reading project</p>
+  <p class="eyebrow">A mathematical reading project</p>
   <h1>From formal statements<br>to understandable mathematics.</h1>
   <p class="lede">Read the claims, unpack the definitions, and keep every explanation connected to its Lean source.</p>
   <p class="hero-note">This release provides statements with missing proofs. Our first task is to explain exactly what is claimed.</p>
 </header>
 <section class="metrics" aria-label="Project status">
   <div class="metric"><strong>{len(entries)}</strong><span>source statements</span></div>
-  <div class="metric"><strong>{drafts}</strong><span>draft chapter</span></div>
+  <div class="metric"><strong>{drafts}</strong><span>draft {'chapter' if drafts == 1 else 'chapters'}</span></div>
   <div class="metric"><strong>{human}</strong><span>human-reviewed chapters</span></div>
   <div class="metric"><strong>0</strong><span>supplied final proofs</span></div>
 </section>
@@ -144,6 +164,10 @@ def index_body(manifest, project):
   <p>Distinct prime factors, a uniform bound, and the difference between stating a theorem and proving it. A worked example starts with 1 + 8 = 9.</p>
   <p><a class="button" href="chapters/rational-abc.html">Read the chapter <span aria-hidden="true">→</span></a></p></div>
   <aside><span class="badge">Draft explanation</span><p>The original proof is not included.</p><p>{review_link}</p></aside>
+</section>
+<section class="panel" aria-labelledby="reading-heading">
+  <div class="panel-header"><div><p class="eyebrow">The current writing pass</p><h2 id="reading-heading">Read the abc chapters</h2></div></div>
+  <ul class="reading-list">{reading_list}</ul>
 </section>
 <section id="catalogue" class="panel" aria-labelledby="catalogue-heading">
   <div class="panel-header"><div><p class="eyebrow">The supplied collection</p><h2 id="catalogue-heading">Statement catalogue</h2></div><span class="badge">41 unchanged files</span></div>
@@ -164,7 +188,7 @@ def index_body(manifest, project):
   <details><summary>Archive SHA-256</summary><code>{manifest["archive_sha256"]}</code></details>
   <p><a href="sources/manifest.json">File manifest</a> · <a href="sources/statements_only.tar.gz">Saved original archive</a> · <a href="reviews/source-audit.md">AI source audit</a> · <a href="reviews/site-checks.json">Browser check record</a> · <a href="README.md">Project guide</a></p>
   <p class="muted">Source integrity checks and AI prose reviews are recorded separately from human mathematical review. No Lean compilation or kernel verification is recorded for this pilot.</p>
-  <p class="muted">The supplied archive includes no license file. These sources are preserved for local study; no redistribution license is inferred.</p>
+  <p class="muted">Original project code and writing are <a href="LICENSE">Apache-2.0</a>. The imported source statements are separately attributed in <a href="NOTICE">NOTICE</a>; no upstream redistribution license is inferred.</p>
 </section>'''
 
 
@@ -221,12 +245,15 @@ def build(root=ROOT):
         path = source_dir / (stem + ".html")
         path.write_text(page(template, stem + ".lean · ABC, explained.", source_body(stem, texts[stem], file), "../"))
         pages.append(path)
-    fragment = (root / "chapters/rational-abc.fragment.html").read_text()
-    if re.search(r"<\s*(script|iframe|style)\b|\son\w+\s*=", fragment, re.IGNORECASE):
-        raise ValueError("Chapter must contain prose HTML only")
-    chapter = root / "chapters/rational-abc.html"
-    chapter.write_text(page(template, "Rational abc · ABC, explained.", '<article class="chapter">' + fragment + '</article>', "../"))
-    pages.append(chapter)
+    for entry in project["statements"]:
+        if not entry["chapter"]:
+            continue
+        chapter = root / entry["chapter"]
+        fragment = chapter.with_suffix(".fragment.html").read_text()
+        if re.search(r"<\s*(script|iframe|style)\b|\son\w+\s*=", fragment, re.IGNORECASE):
+            raise ValueError("Chapter must contain prose HTML only")
+        chapter.write_text(page(template, entry["title"] + " · ABC, explained.", '<article class="chapter">' + fragment + '</article>', "../"))
+        pages.append(chapter)
     index = root / "index.html"
     index.write_text(page(template, project["name"], index_body(manifest, project)))
     pages.append(index)

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Relative abc inequalities · ABC, explained.</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../index.html" aria-label="ABC Explained home">ABC <span>/</span> Explained.</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#catalogue">Source archive</a>
+        <a href="../chapters/rational-abc.html">Read rational abc <span aria-hidden="true">↗</span></a>
+      </nav>
+      <span class="edition">Reading project <span class="edition-dot" aria-hidden="true"></span></span>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+<article class="chapter"><p class="eyebrow">Reading 03 · Relative abc and all degrees</p>
+<h1>How the abc bounds depend on the number field</h1>
+<p class="chapter-lead">This file states three families of height bounds: one for a field extension of fixed relative degree, and two that range over all number fields. Its constants are explicit. Their proofs are absent.</p>
+
+<section aria-labelledby="relative-normalizations">
+  <h2 id="relative-normalizations">1. The quantities being compared</h2>
+  <p>Let <var>F</var> be a number field and write <var>d</var><sub>F</sub> = [<var>F</var> : ℚ]. For an element <var>x</var> different from 0 and 1, use these abbreviations:</p>
+  <ul>
+    <li><var>h</var><sub>F</sub>(<var>x</var>) is the source’s <code>logHeight₁ x</code>, divided by <var>d</var><sub>F</sub>.</li>
+    <li><var>r</var><sub>F</sub>(<var>x</var>) is the sum of log N𝔭 over the finite primes 𝔭 of <var>F</var> where the multiplicative valuation of <var>x</var> or <var>x</var> − 1 differs from 1, divided by <var>d</var><sub>F</sub>. Here N𝔭 is the size of the residue field. Each selected prime contributes once.</li>
+    <li>δ<sub>F</sub> = log |Disc(<var>F</var>)| / <var>d</var><sub>F</sub> is the normalized logarithmic absolute discriminant term.</li>
+  </ul>
+  <p>The first two are the file’s <code>absoluteLogHeight</code> and <code>logarithmicRadical</code>. The third abbreviates the discriminant expression used in its inequalities. These quantities are normalized by the absolute degree over ℚ. <a class="source-ref" href="../source/AbcInequalityRelative.html#L14">Height and radical: lines 14–18</a>; <a class="source-ref" href="../source/AbcInequalityRelative.html#L27">discriminant: lines 27–28</a>.</p>
+</section>
+
+<section aria-labelledby="relative-extension">
+  <h2 id="relative-extension">2. Fix the relative degree, then vary the fields</h2>
+  <p>Choose natural numbers <var>r</var> and <var>n</var>. The definition <code>RelativeAt r n C E</code> ranges over every pair of number fields <var>k</var>, <var>F</var> with a specified <var>k</var>-algebra structure on <var>F</var>, and with [<var>F</var> : <var>k</var>] = <var>r</var>. It asks that every <var>x</var> ∈ <var>F</var> other than 0 and 1 satisfy:</p>
+  <p class="math-block"><var>h</var><sub>F</sub>(<var>x</var>) ≤ (1 + ε<sub>n</sub>)(<var>r</var><sub>F</sub>(<var>x</var>) + δ<sub>F</sub>) + C[δ<sub>k</sub> + (1 + log <var>d</var><sub>k</sub>)<sup>E</sup>],<br>ε<sub>n</sub> = 1/(<var>n</var> + 1).</p>
+  <p>The notation <var>r</var><sub>F</sub>(<var>x</var>) denotes the radical term; the plain <var>r</var> denotes the relative degree. “Relative” describes how the constants are organized around <var>F</var>/<var>k</var>; the height still uses the absolute normalization above. <a class="source-ref" href="../source/AbcInequalityRelative.html#L25">Source: lines 25–28</a></p>
+  <p>The supplied claim fixes C and E by setting:</p>
+  <p class="math-block">M = ((<var>r</var> + 3)!)<sup>160</sup>(<var>n</var> + 2)<sup>2</sup>, &nbsp; C = 2<sup>2<sup>M</sup></sup>, &nbsp; E = 2<sup>M</sup>.</p>
+  <p>Those constants depend only on <var>r</var> and <var>n</var>. They cannot change with the chosen fields or element. The displayed remainder still depends explicitly on the base field through δ<sub>k</sub> and <var>d</var><sub>k</sub>. Both <var>r</var> and <var>n</var> are universally quantified; an actual field extension has positive relative degree. The value <var>n</var> = 0 is allowed and gives coefficient 2. <a class="source-ref" href="../source/AbcInequalityRelative.html#L35">Source: lines 35–36</a></p>
+</section>
+
+<section aria-labelledby="relative-all-fields">
+  <h2 id="relative-all-fields">3. Two bounds for all number fields</h2>
+  <p><code>AllFieldsAt A B C E</code> instead asks for one inequality over every number field <var>F</var> and every <var>x</var> ≠ 0, 1:</p>
+  <p class="math-block"><var>h</var><sub>F</sub>(<var>x</var>) ≤ A <var>r</var><sub>F</sub>(<var>x</var>) + B δ<sub>F</sub> + C(1 + log <var>d</var><sub>F</sub>)<sup>E</sup>.</p>
+  <p>For fixed A, B, C and E, this ranges over all degrees. It does not make the bound independent of degree: the last term retains that dependence. <a class="source-ref" href="../source/AbcInequalityRelative.html#L43">Source: lines 43–44</a></p>
+  <p>For every natural number <var>t</var>, put ε<sub>t</sub> = 1/(<var>t</var> + 1). The two families make different choices:</p>
+  <ul>
+    <li><strong>Slope two:</strong> A = B = 2 + ε<sub>t</sub>. The coefficient of both the radical and discriminant approaches 2.</li>
+    <li><strong>Slope one:</strong> A = 1 + ε<sub>t</sub>. The radical coefficient approaches 1; the discriminant coefficient B is a separate, much larger prescribed constant.</li>
+  </ul>
+  <p>These descriptions refer to coefficients in the inequality, not to a geometric slope computed elsewhere. <a class="source-ref" href="../source/AbcInequalityRelative.html#L46">Source: lines 46–48</a></p>
+  <p>The explicit choices are:</p>
+  <table>
+    <caption>Constants fixed before the number field varies</caption>
+    <thead><tr><th scope="col">Family</th><th scope="col">B</th><th scope="col">C</th><th scope="col">E</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Slope two</th><td>2 + ε<sub>t</sub></td><td>2<sup>(4096(<var>t</var> + 1))<sup>864</sup></sup></td><td>2<sup>60</sup></td></tr>
+      <tr><th scope="row">Slope one</th><td>2<sup>u</sup></td><td>2<sup>2<sup>v</sup></sup></td><td>2<sup>u</sup></td></tr>
+    </tbody>
+  </table>
+  <p>In the second row, u = 2<sup>13</sup>(<var>t</var> + 2) and v = 2<sup>16</sup>(<var>t</var> + 2). Powers are nested as shown. In particular, the slope-two E is fixed even as <var>t</var> varies. For each fixed <var>t</var>, neither row’s constants depend on <var>F</var> or <var>x</var>. <a class="source-ref" href="../source/AbcInequalityRelative.html#L54">Source: lines 54–57</a></p>
+</section>
+
+<section aria-labelledby="relative-claim-status">
+  <h2 id="relative-claim-status">4. What has actually been supplied?</h2>
+  <p>The final <code>Statement</code> requires the relative family <em>and both</em> all-field families. It does not establish an equivalence between them. <a class="source-ref" href="../source/AbcInequalityRelative.html#L61">Source: lines 61–68</a></p>
+  <pre><code>theorem statement : Statement := sorry</code></pre>
+  <p>That final placeholder supplies none of the missing proofs. This chapter translates the claims; it does not prove the inequalities or reconstruct their announced argument. <a class="source-ref" href="../source/AbcInequalityRelative.html#L70">Source: line 70</a>. No Lean compilation or human expert review is claimed.</p>
+</section>
+</article>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-mark" href="../index.html">ABC / Explained.</a>
+    <p>A mathematical reading notebook. Original work: <a href="../LICENSE">Apache-2.0</a> · <a href="../NOTICE">Source attribution</a>.</p>
+    <a href="../index.html#catalogue">Back to the archive <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

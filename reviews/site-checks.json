@@ -1,18 +1,17 @@
 {
-  "observed_at": "2026-12-08T04:55:28.546643+00:00",
+  "observed_at": "2026-12-08T16:11:10.271946+00:00",
   "browser": "Headless Chromium via installed Playwright; local file URLs",
   "checks_passed": [
-    "41 catalogue rows rendered",
-    "Search empty state and count",
-    "Search filters source text and area",
-    "Category filter returns four L-function/number-field entries",
-    "Chapter source link targets the exact missing-proof declaration",
-    "No page overflow at 390px on index/chapter/source",
-    "No page overflow at 768px on index/chapter/source",
-    "No page overflow at 1440px on index/chapter/source",
-    "No JavaScript errors or external requests"
+    "Three draft chapters; zero human reviews and supplied final proofs",
+    "Search and category filters remain functional",
+    "rational-abc: chapter and precise source-line navigation pass",
+    "number-field-abc: chapter and precise source-line navigation pass",
+    "relative-abc: chapter and precise source-line navigation pass",
+    "Index, three chapters and source fit at 390px",
+    "Index, three chapters and source fit at 768px",
+    "Index, three chapters and source fit at 1440px"
   ],
   "javascript_errors": [],
   "external_requests": [],
-  "scope": "Site interaction and layout checks only; no Lean compilation or mathematical proof verification."
+  "scope": "Site interactions and layout only; no Lean compilation or mathematical proof verification."
 }

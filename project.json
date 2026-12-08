@@ -1,15 +1,15 @@
 {
   "name": "ABC, explained.",
-  "description": "A local reading project connecting precise Lean statements with mathematical prose.",
+  "description": "A reading project connecting precise Lean statements with mathematical prose.",
   "scope": "The supplied archive contains statements with missing proofs. This pilot explains the claims; it does not reconstruct an unpublished proof.",
   "statements": [
     {
       "id": "AbcInequalityFields",
       "title": "abc over number fields",
       "area": "abc and Diophantine approximation",
-      "explanation": "not_started",
-      "review": "not_reviewed",
-      "chapter": null
+      "explanation": "draft",
+      "review": "ai_source_reviewed",
+      "chapter": "chapters/number-field-abc.html"
     },
     {
       "id": "AbcInequalityRationals",
@@ -23,9 +23,9 @@
       "id": "AbcInequalityRelative",
       "title": "Relative abc inequalities",
       "area": "abc and Diophantine approximation",
-      "explanation": "not_started",
-      "review": "not_reviewed",
-      "chapter": null
+      "explanation": "draft",
+      "review": "ai_source_reviewed",
+      "chapter": "chapters/relative-abc.html"
     },
     {
       "id": "ArtinHolomorphy",
@@ -341,6 +341,24 @@
       "path": "reviews/rational-abc-review.md",
       "chapter_sha256": "549efca36f325ae648dae037ffb0fcdf4cd0a229c385b0cf003f66c0523a8560",
       "source_sha256": "3272d992967acfe7799c9d401e6b77ae1fe6ff5dc43827cfd61ddfb9d7e8f1af"
+    },
+    {
+      "statement": "AbcInequalityFields",
+      "kind": "ai_source_reviewed",
+      "reviewer": "Independent AI source reviewer",
+      "reviewed_at": "2026-12-08T16:09:36.320678+00:00",
+      "path": "reviews/number-field-abc-review.md",
+      "chapter_sha256": "ae5659648e7cd05c5feef49f78f896fde76d4388c37a4225df7d863de87848bf",
+      "source_sha256": "6a7762e74cba930f011831e75bb0176ffcc625e4c64b9029047aaa6ad92db4c9"
+    },
+    {
+      "statement": "AbcInequalityRelative",
+      "kind": "ai_source_reviewed",
+      "reviewer": "Independent AI source reviewer",
+      "reviewed_at": "2026-12-08T16:09:19.848488+00:00",
+      "path": "reviews/relative-abc-review.md",
+      "chapter_sha256": "5be7b5cd4fc6e2ee0259031166a8ed5b53b61bbc9e77770b734e30a8184265e2",
+      "source_sha256": "1f5db0c4b60c98dcf3234e2df9cbca36893712fb734c7824cb16da05e023b185"
     }
   ]
 }

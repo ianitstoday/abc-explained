@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>abc over number fields · ABC, explained.</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../index.html" aria-label="ABC Explained home">ABC <span>/</span> Explained.</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#catalogue">Source archive</a>
+        <a href="../chapters/rational-abc.html">Read rational abc <span aria-hidden="true">↗</span></a>
+      </nav>
+      <span class="edition">Reading project <span class="edition-dot" aria-hidden="true"></span></span>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+<article class="chapter"><p class="eyebrow">Reading 02 · abc over number fields</p>
+<h1>Three bounds for a number and its prime support</h1>
+<p class="chapter-lead">The number-field file replaces the integer triple with one element <var>x</var> of a number field. It states three explicit height bounds, each uniform over the fields and elements its quantifiers cover. Their proof remains absent.</p>
+
+<section aria-labelledby="field-and-height">
+  <h2 id="field-and-height">1. A field, an element and a normalized height</h2>
+  <p>Let <var>F</var> be a number field: a finite extension of the rational numbers. Write <var>d</var> = [<var>F</var> : ℚ] for its degree, represented in Lean by <code>finrank ℚ F</code>. The element <var>x</var> may be any element of <var>F</var> except 0 and 1. <a class="source-ref" href="../source/AbcInequalityFields.html#L45">Source: lines 45–47</a></p>
+  <p>The file defines its height function by dividing Mathlib’s <code>logHeight₁ x</code> by the field degree:</p>
+  <p class="math-block"><var>h</var>(<var>x</var>) = logHeight₁(<var>x</var>) / <var>d</var>.</p>
+  <p>We use <var>h</var> as shorthand for this exact <code>absoluteLogHeight</code> definition. It is a logarithmic height, not the absolute value of <var>x</var> at a single embedding. <a class="source-ref" href="../source/AbcInequalityFields.html#L17">Source: line 17</a></p>
+</section>
+
+<section aria-labelledby="field-radical">
+  <h2 id="field-radical">2. Which primes enter the radical?</h2>
+  <p>The finite places here are the nonzero prime ideals of the ring of integers 𝒪<sub><var>F</var></sub>. At such a prime ideal 𝔭, the multiplicative valuation has value 1 on a unit. The definition includes 𝔭 when the valuation of <var>x</var> is not 1 <em>or</em> the valuation of <var>x</var> − 1 is not 1. Thus it detects zeros and poles, including denominators, at either element.</p>
+  <p>For each included prime ideal, it adds log N𝔭, where N𝔭 is its absolute norm, and then divides the sum by <var>d</var>:</p>
+  <p class="math-block"><var>r</var>(<var>x</var>) = (1 / <var>d</var>) ∑<sub>𝔭 in the stated support</sub> log N𝔭.</p>
+  <p>This is <code>logarithmicRadical</code>. Each included prime ideal contributes once, regardless of the order of vanishing or pole. There is no contribution from infinite places in this sum. <a class="source-ref" href="../source/AbcInequalityFields.html#L19">Source: lines 19–21</a></p>
+  <p>We also abbreviate the displayed discriminant term as δ(<var>F</var>) = log |Disc(<var>F</var>)| / <var>d</var>. This term measures the field, whereas <var>h</var> and <var>r</var> depend on the chosen element. <a class="source-ref" href="../source/AbcInequalityFields.html#L47">Source: line 47</a></p>
+</section>
+
+<section aria-labelledby="two-sharp-bounds">
+  <h2 id="two-sharp-bounds">3. Two explicit constants for the same bound shape</h2>
+  <p><code>SharpInequalityAt d ε C</code> requires every number field of degree <var>d</var> and every eligible <var>x</var> to satisfy:</p>
+  <p class="math-block"><var>h</var>(<var>x</var>) ≤ (1 + ε) [<var>r</var>(<var>x</var>) + δ(<var>F</var>)] + <var>C</var>.</p>
+  <p>The same <var>C</var> must work for all those fields and elements. Although the wrapper allows a natural-number parameter <var>d</var> = 0, no number field has degree zero, so that parameter supplies no actual field case. <a class="source-ref" href="../source/AbcInequalityFields.html#L45">Source: lines 45–47</a></p>
+  <p>The first two clauses both quantify over <em>every</em> natural <var>d</var> and <var>n</var>, using ε<sub>n</sub> = 1/(<var>n</var> + 1). Their difference is the specified constant:</p>
+  <ul>
+    <li><code>SharpInequalityAllDegrees</code> uses <var>C</var> = 2<sup>2<sup>2<sup><var>A</var></sup></sup></sup>, where <var>A</var> = ((<var>d</var> + 3)!)<sup>80(<var>d</var> + 1)</sup> · (<var>n</var> + 2)<sup><var>d</var> + 1</sup>. <a class="source-ref" href="../source/AbcInequalityFields.html#L57">Source: lines 57–58</a></li>
+    <li><code>SharpInequalityFixedDegree</code> uses <var>C</var> = 2<sup>2<sup><var>B</var></sup></sup>, where <var>B</var> = ((<var>d</var> + 3)!)<sup>160</sup> · (<var>n</var> + 2)<sup>2</sup>. <a class="source-ref" href="../source/AbcInequalityFields.html#L68">Source: line 68</a></li>
+  </ul>
+  <p>The powers nest to the right. Despite the second name’s “FixedDegree,” it is not a statement about just one selected field. Both clauses specify constants depending only on the degree and the approximation parameter.</p>
+</section>
+
+<section aria-labelledby="all-fields-bound">
+  <h2 id="all-fields-bound">4. A different arrangement of the degree dependence</h2>
+  <p>The third clause, also named <code>InequalityFixedDegree</code> in its own namespace, quantifies over <var>t</var>, then every number field <var>F</var> and eligible <var>x</var>. Set:</p>
+  <p class="math-block">ε<sub>t</sub> = 1/(<var>t</var> + 1), &nbsp; M<sub>t</sub> = tower(2, 2<sup>16</sup>(<var>t</var> + 2)), &nbsp; E<sub>t</sub> = 2<sup>2<sup>13</sup>(<var>t</var> + 2)</sup>.</p>
+  <p>Here tower(2, <var>u</var>) = 2<sup>2<sup><var>u</var></sup></sup>. The constants M<sub>t</sub> and E<sub>t</sub> depend only on <var>t</var>. <a class="source-ref" href="../source/AbcInequalityFields.html#L31">Source: lines 31–33</a></p>
+  <p>The required inequality is:</p>
+  <p class="math-block"><var>h</var>(<var>x</var>) ≤ (1 + ε<sub>t</sub>) <var>r</var>(<var>x</var>) + M<sub>t</sub> [δ(<var>F</var>) + (1 + log <var>d</var>)<sup>E<sub>t</sub></sup>].</p>
+  <p>The actual degree appears inside the final term; it is not fixed before the clause ranges over fields. The discriminant is now multiplied by M<sub>t</sub>, rather than by 1 + ε<sub>t</sub>. This is a different stated bound, not simply the first inequality with renamed variables. <a class="source-ref" href="../source/AbcInequalityFields.html#L76">Source: lines 76–78</a></p>
+</section>
+
+<section aria-labelledby="field-proof-status">
+  <h2 id="field-proof-status">5. All three clauses are asserted together</h2>
+  <p><code>Statement</code> is the conjunction of these three propositions. None is presented as an alternative or as a proved consequence of another. <a class="source-ref" href="../source/AbcInequalityFields.html#L82">Source: lines 82–85</a></p>
+  <pre><code>theorem statement : Statement := sorry</code></pre>
+  <p>The <code>sorry</code> placeholder supplies no proof of any of the three bounds. This reading explains their definitions and quantifiers; it does not establish them or reconstruct the missing argument. <a class="source-ref" href="../source/AbcInequalityFields.html#L87">Source: line 87</a></p>
+  <p>This prose draft has not received human expert review.</p>
+</section>
+</article>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-mark" href="../index.html">ABC / Explained.</a>
+    <p>A mathematical reading notebook. Original work: <a href="../LICENSE">Apache-2.0</a> · <a href="../NOTICE">Source attribution</a>.</p>
+    <a href="../index.html#catalogue">Back to the archive <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

@@ -7,5 +7,5 @@ This repository is a local Lean-to-prose pilot, independent of Trackly.
 - Every mathematical claim in a chapter must point to the relevant source lines or an explicit external reference. Label deductions and conjectural connections.
 - Record AI review separately from human expert review. Never infer expert acceptance from a generated draft or passing site checks.
 - Keep progress in `project.json`; regenerate the site with `python3 scripts/build.py`. Do not edit generated pages directly.
-- Keep this local. No remote repository, publication, messages to outside contributors or new paid services are authorized.
+- The user authorized the public GitHub repository `ianitstoday/abc-explained` and continued work. Original project work is Apache-2.0; preserve the upstream source attribution and license boundary in NOTICE. Public site deployment, outside messages, collaborator invitations and new paid services need separate authorization.
 - Use the Python standard library for the site. Run `python3 -m unittest discover -s tests` and rebuild after changes.

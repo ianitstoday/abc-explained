@@ -1,0 +1,27 @@
+ABC, explained.
+Copyright 2026 ABC, explained. contributors.
+
+Original site code, documentation, prose explanations and review records in this
+project are released under the Apache License, Version 2.0. See LICENSE.
+
+Third-party mathematical source statements
+----------------------------------------
+The files in sources/statements/ and sources/statements_only.tar.gz were obtained
+from Levent Alpöge's statement release at:
+https://alpo.ge/statements_only.tar.gz
+
+The archive was retrieved on 2026-12-08. Its SHA-256 is:
+8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796
+
+These source files are preserved unchanged. Generated source/*.html pages display
+the same declarations with escaped HTML and source-line links. The source release
+included no license file; this project's Apache license does not relicense those
+upstream statements. Source provenance is recorded in sources/manifest.json.
+
+Project inspiration
+-------------------
+The collaboration and progress-tracking approach was inspired by:
+https://github.com/mccorvie/riemann-masullo
+
+This project is independent and does not assert endorsement by the source author
+or by the Masullo formalization project.

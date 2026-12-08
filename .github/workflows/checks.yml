@@ -1,0 +1,27 @@
+name: Source and reading-site checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reading-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Verify pinned sources and build the reading site
+        run: python3 scripts/build.py
+      - name: Run integrity, source-link and review-status tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check generated pages are committed and current
+        run: |
+          git diff --exit-code -- index.html source chapters
+          if [ -n "$(git ls-files --others --exclude-standard -- index.html source chapters)" ]; then
+            git ls-files --others --exclude-standard -- index.html source chapters
+            exit 1
+          fi

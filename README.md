@@ -1,6 +1,8 @@
 # ABC, explained.
 
-A local pilot for turning Lean mathematics into readable mathematical prose, with a source browser and an honest progress record.
+A reading project for turning Lean mathematics into readable mathematical prose, with a source browser and an honest progress record.
+
+Public repository: <https://github.com/ianitstoday/abc-explained>. The reading site runs locally; no public site is deployed.
 
 Open [index.html](index.html) in a browser. The first chapter explains the rational abc statement and links each definition to its original Lean lines.
 
@@ -12,10 +14,10 @@ The saved `statements_only.tar.gz` release contains 41 Lean statement files. Eac
 - `sources/statements/`: original Lean files, unchanged.
 - `sources/manifest.json`: retrieval details, SHA-256 checksums and line counts.
 - `project.json`: the single progress ledger.
-- `chapters/rational-abc.fragment.html`: editable pilot chapter.
+- `chapters/*.fragment.html`: editable chapters, each connected to a statement in the progress ledger.
 - `reviews/`: AI source reviews, labelled separately from human review.
 - `scripts/build.py`: Python standard-library site generator and source-integrity checks.
-- `index.html`, `source/*.html`, `chapters/rational-abc.html`: generated pages.
+- `index.html`, `source/*.html`, `chapters/*.html` (excluding fragments): generated pages.
 
 ## Build and check
 
@@ -36,22 +38,26 @@ Then visit <http://127.0.0.1:8765>. This serves only on your computer. Do not ru
 
 ## How work is recorded
 
-An explanation can be **not started**, **draft**, or **reviewed**. A separate field records **not reviewed**, **AI source reviewed**, or **human reviewed**. A human-reviewed status needs a recorded reviewer and evidence; AI review never counts as human review.
+An explanation can be **not started**, **draft**, or **reviewed**. A separate field records **not reviewed**, **AI source reviewed**, or **human reviewed**. A human-reviewed status needs a recorded reviewer and evidence; AI review never counts as human review. Review records are bound to the exact chapter and source hashes, so editing either invalidates the recorded review.
 
 Source proof availability is a different fact. A prose draft, a successful source compilation, or an integrity check does not fill a `sorry`. No Lean compilation, axiom audit or kernel verification has been performed in this pilot.
 
-For a contribution, choose one statement, preserve its assumptions and quantifiers, explain its definitions, add line links, and distinguish deductions from source assertions. Request a separate mathematical review. Record the review and regenerate the site. A future proof release should be saved as a new source snapshot with new provenance, rather than replacing this archive.
+For a contribution, choose one statement, preserve its assumptions and quantifiers, explain its definitions, add line links, and distinguish deductions from source assertions. Add a `chapters/<slug>.fragment.html` file and set the entry's `chapter` to `chapters/<slug>.html`. Request a separate mathematical review. Record the review and regenerate the site. A future proof release should be saved as a new source snapshot with new provenance, rather than replacing this archive.
+
+GitHub Actions runs the source checks, builds every chapter, runs the tests and checks that committed generated pages match the inputs. It does not install Lean or verify the announced conjectures.
 
 ## Scope and next step
 
-The first useful unit is the rational abc chapter. Further statements can be explained independently. A graph of actual dependencies of the new proof must wait for its proof bodies: similarities in names or repeated definitions do not establish proof dependencies.
+The first writing pass covers the three abc statements: rational numbers, number fields and relative inequalities. Further statements can be explained independently. A graph of actual dependencies of the new proof must wait for its proof bodies: similarities in names or repeated definitions do not establish proof dependencies.
 
-This remains a local repository with no remote, publication, outside messages or paid services configured.
+The repository is public on GitHub. No public website hosting, outside messages or paid services are configured.
 
-## Attribution and source terms
+## License and attribution
+
+Original code and writing in this project are free to use under the [Apache License 2.0](LICENSE), matching the terms used for original work in the Masullo formalization project. See [NOTICE](NOTICE) for source attribution and third-party material.
 
 The source statements were downloaded from <https://alpo.ge/statements_only.tar.gz>, linked in [Levent Alpöge’s announcement](https://x.com/__alpoge__/status/2130080183470411888). Preserve the source manifest when citing this snapshot.
 
-No license file was included in the supplied archive. Keeping a local study copy does not establish permission to redistribute it. This pilot assigns no license to the upstream statements and is not affiliated with their author.
+No license file was included in the supplied archive. This project's Apache license does not relicense the upstream statements. They are preserved unchanged and separately attributed; the project is not affiliated with their author.
 
 The collaboration model was inspired by [mccorvie/riemann-masullo](https://github.com/mccorvie/riemann-masullo). [Lean Blueprint](https://github.com/PatrickMassot/leanblueprint) is an existing option if this grows into a longer mathematical manuscript. The present pilot uses static HTML and the Python standard library.

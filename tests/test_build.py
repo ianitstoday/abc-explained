@@ -5,6 +5,7 @@ from pathlib import Path
 from string import Template
 from tempfile import TemporaryDirectory
 import importlib.util
+from hashlib import sha256
 import json
 import shutil
 import unittest
@@ -17,6 +18,11 @@ SPEC.loader.exec_module(site)
 
 
 class ReadingSiteTests(unittest.TestCase):
+    def copy_inputs(self, root):
+        for name in ["sources", "reviews", "chapters"]:
+            shutil.copytree(ROOT / name, root / name)
+        shutil.copy(ROOT / "project.json", root / "project.json")
+
     def test_all_pinned_sources_have_their_supplied_placeholders(self):
         manifest, project, texts = site.read_inputs()
         self.assertEqual(len(texts), 41)
@@ -27,9 +33,7 @@ class ReadingSiteTests(unittest.TestCase):
     def test_changed_source_or_archive_is_rejected(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
-            shutil.copytree(ROOT / "sources", root / "sources")
-            shutil.copytree(ROOT / "reviews", root / "reviews")
-            shutil.copy(ROOT / "project.json", root / "project.json")
+            self.copy_inputs(root)
             path = root / "sources/statements/AbcInequalityRationals.lean"
             original = path.read_bytes()
             path.write_bytes(original.replace(b":= sorry", b":= by trivial"))
@@ -44,7 +48,7 @@ class ReadingSiteTests(unittest.TestCase):
     def test_ai_review_cannot_mark_prose_human_reviewed(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
-            shutil.copytree(ROOT / "sources", root / "sources")
+            self.copy_inputs(root)
             project = deepcopy(json.loads((ROOT / "project.json").read_text()))
             entry = next(e for e in project["statements"] if e["id"] == "AbcInequalityRationals")
             entry["explanation"] = "reviewed"
@@ -56,12 +60,38 @@ class ReadingSiteTests(unittest.TestCase):
     def test_review_does_not_follow_a_changed_chapter(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
-            for name in ["sources", "reviews", "chapters"]:
-                shutil.copytree(ROOT / name, root / name)
-            shutil.copy(ROOT / "project.json", root / "project.json")
+            self.copy_inputs(root)
             chapter = root / "chapters/rational-abc.fragment.html"
             chapter.write_text(chapter.read_text() + "<p>Unreviewed addition.</p>")
             with self.assertRaisesRegex(ValueError, "Review status needs an evidence file"):
+                site.read_inputs(root)
+
+    def test_review_is_bound_to_its_own_chapter(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.copy_inputs(root)
+            project_path = root / "project.json"
+            project = json.loads(project_path.read_text())
+            entry = next(e for e in project["statements"] if e["id"] == "EffectiveRoth")
+            entry.update(chapter="chapters/second.html", explanation="draft", review="ai_source_reviewed")
+            (root / "chapters/second.fragment.html").write_text("<h1>A different chapter</h1>")
+            record = deepcopy(project["reviews"][0])
+            record.update(statement="EffectiveRoth", source_sha256=sha256((root / "sources/statements/EffectiveRoth.lean").read_bytes()).hexdigest())
+            project["reviews"].append(record)
+            project_path.write_text(json.dumps(project))
+            with self.assertRaisesRegex(ValueError, "matching this chapter and source"):
+                site.read_inputs(root)
+
+    def test_chapter_paths_cannot_leave_the_chapter_directory(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.copy_inputs(root)
+            project_path = root / "project.json"
+            project = json.loads(project_path.read_text())
+            entry = next(e for e in project["statements"] if e["id"] == "AbcInequalityRationals")
+            entry["chapter"] = "chapters/../../outside.html"
+            project_path.write_text(json.dumps(project))
+            with self.assertRaisesRegex(ValueError, "Invalid chapter path"):
                 site.read_inputs(root)
 
     def test_broken_source_line_links_are_rejected(self):
@@ -90,9 +120,11 @@ class ReadingSiteTests(unittest.TestCase):
         self.assertIn('href="../chapters/rational-abc.html"', rendered)
 
     def test_generated_site_has_all_source_pages_and_valid_links(self):
-        pages = [ROOT / "index.html", ROOT / "chapters/rational-abc.html"]
+        project = json.loads((ROOT / "project.json").read_text())
+        chapters = [ROOT / e["chapter"] for e in project["statements"] if e["chapter"]]
+        pages = [ROOT / "index.html", *chapters]
         pages.extend(sorted((ROOT / "source").glob("*.html")))
-        self.assertEqual(len(pages), 43)
+        self.assertEqual(len(pages), 42 + len(chapters))
         site.check_local_links(ROOT, pages)
 
 
