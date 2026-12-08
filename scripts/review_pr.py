@@ -297,9 +297,10 @@ def merge():
     for attempt in range(19):
         pr = pull(number)
         same_commits(pr, head, base)
-        if pr.get("mergeable_state") == "clean":
+        # Nonrequired checks can include this merge job; GitHub enforces required checks atomically.
+        if pr.get("mergeable_state") in {"clean", "unstable", "has_hooks"}:
             break
-        if pr.get("mergeable_state") in {"behind", "dirty", "unstable"}:
+        if pr.get("mergeable_state") in {"behind", "dirty"}:
             raise Hold("Update the branch or resolve failed checks before merging")
         if attempt == 18:
             raise Hold("Required checks are still pending; rerun the workflow after they pass")

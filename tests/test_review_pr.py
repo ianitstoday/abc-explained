@@ -163,16 +163,26 @@ class ProsePRTests(unittest.TestCase):
                           "required_status_checks": [{"context": "reading-site", "integration_id": 15368}]}}]
         protection = [{**r, "ruleset_id": automation.RULESET_ID, "ruleset_source_type": "Repository",
                        "ruleset_source": automation.REPO} for r in protection]
-        pr = {"head": {"sha": head}, "base": {"sha": base}, "mergeable_state": "clean"}
+        for state in ("clean", "unstable", "has_hooks"):
+            pr = {"head": {"sha": head}, "base": {"sha": base}, "mergeable_state": state}
+            with self.subTest(state=state), \
+                    patch.dict(os.environ, {"PR_NUMBER": "7", "REVIEWED_HEAD": head, "REVIEWED_BASE": base}), \
+                    patch.object(automation, "git_sha", return_value=base), \
+                    patch.object(automation, "pull", return_value=pr), \
+                    patch.object(automation, "github", side_effect=[protection, {"merged": True}, {"status": "queued"}]) as api:
+                automation.merge()
+            self.assertEqual(api.call_args_list[1].args[1]["sha"], head)
+            self.assertIn("/rules/branches/main", api.call_args_list[0].args[0])
+            self.assertEqual(api.call_args_list[1].kwargs["method"], "PUT")
+            self.assertTrue(api.call_args_list[2].args[0].endswith("/pages/builds"))
+
         with patch.dict(os.environ, {"PR_NUMBER": "7", "REVIEWED_HEAD": head, "REVIEWED_BASE": base}), \
                 patch.object(automation, "git_sha", return_value=base), \
                 patch.object(automation, "pull", return_value=pr), \
-                patch.object(automation, "github", side_effect=[protection, {"merged": True}, {"status": "queued"}]) as api:
-            automation.merge()
-        self.assertEqual(api.call_args_list[1].args[1]["sha"], head)
-        self.assertIn("/rules/branches/main", api.call_args_list[0].args[0])
-        self.assertEqual(api.call_args_list[1].kwargs["method"], "PUT")
-        self.assertTrue(api.call_args_list[2].args[0].endswith("/pages/builds"))
+                patch.object(automation, "github", side_effect=[protection, automation.APIError("GitHub request failed (HTTP 405)")]) as api:
+            with self.assertRaises(automation.APIError):
+                automation.merge()
+        self.assertEqual(api.call_count, 2)  # A server-rejected merge cannot publish the site.
 
     def test_failed_or_incomplete_review_never_approves(self):
         with TemporaryDirectory() as directory:
