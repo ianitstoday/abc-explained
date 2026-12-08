@@ -30,8 +30,6 @@ jobs:
       statuses: write
     env:
       PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
-      CANDIDATE_PATH: ${{ runner.temp }}/candidate.json
-      VERDICT_PATH: ${{ runner.temp }}/verdict.json
     outputs:
       eligible: ${{ steps.prepare.outputs.eligible }}
       head: ${{ steps.prepare.outputs.head }}
@@ -46,6 +44,7 @@ jobs:
           [[ "$GITHUB_REF" == "refs/heads/main" ]] || exit 1
           [[ "$GITHUB_WORKFLOW_REF" == "ianitstoday/abc-explained/.github/workflows/prose-review.yml@refs/heads/main" ]] || exit 1
           [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]] || exit 1
+          printf 'CANDIDATE_PATH=%s/candidate.json\nVERDICT_PATH=%s/verdict.json\n' "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
 
       - name: Check out the trusted main commit
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
