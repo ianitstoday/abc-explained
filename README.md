@@ -75,3 +75,5 @@ The source statements were downloaded from <https://alpo.ge/statements_only.tar.
 No license file was included in the supplied archive. This project's Apache license does not relicense the upstream statements. They are preserved unchanged and separately attributed; the project is not affiliated with their author.
 
 The collaboration model was inspired by [mccorvie/riemann-masullo](https://github.com/mccorvie/riemann-masullo). [Lean Blueprint](https://github.com/PatrickMassot/leanblueprint) is an existing option if this grows into a longer mathematical manuscript. The present pilot uses static HTML and the Python standard library.
+
+Temporary workflow verification: this README change must not be merged automatically.
