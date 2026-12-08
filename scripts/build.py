@@ -9,10 +9,15 @@ from string import Template
 import io
 import json
 import re
+import sys
 import tarfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+# Support both the CLI and tests that load this script with importlib.
+sys.path.insert(0, str(ROOT / "scripts"))
+from prose_html import validate_fragment
+
 PLACEHOLDER = re.compile(r"^theorem statement\s*:\s*Statement\s*:=\s*sorry\s*$", re.MULTILINE)
 
 
@@ -250,8 +255,7 @@ def build(root=ROOT):
             continue
         chapter = root / entry["chapter"]
         fragment = chapter.with_suffix(".fragment.html").read_text()
-        if re.search(r"<\s*(script|iframe|style)\b|\son\w+\s*=", fragment, re.IGNORECASE):
-            raise ValueError("Chapter must contain prose HTML only")
+        validate_fragment(fragment)
         chapter.write_text(page(template, entry["title"] + " · ABC, explained.", '<article class="chapter">' + fragment + '</article>', "../"))
         pages.append(chapter)
     index = root / "index.html"

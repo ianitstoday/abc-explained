@@ -16,10 +16,13 @@ statements; the archive does not contain their final proofs.
    `source/<Name>.html#L<number>` anchors. Distinguish source assertions, your own
    deductions and conjectural interpretations.
 4. Add the generated chapter path to the matching ledger entry and keep the
-   explanation marked `draft`. Do not modify the pinned archive or source files.
+   explanation marked `draft` and its review status `not_reviewed`. For an existing
+   chapter, reset its review status when changing the text. Preserve existing review
+   records; they document earlier hashes. Do not modify the pinned archive or source files.
 5. Request an independent reading against the source. A reviewer should check edge
    cases, normalizations, implicit type coercions and whether a familiar name is
-   actually justified by the supplied definition. Record AI reviews as AI reviews.
+   actually justified by the supplied definition. The automated PR receipt is
+   separate from saved review files; do not create an approval record yourself.
 6. Regenerate the site and run the checks below. Include the generated pages in the
    pull request, together with a short account of what changed and what remains
    uncertain. A correction or a precise source-definition concern is useful work.
@@ -30,39 +33,68 @@ python3 -m unittest discover -s tests -v
 ```
 
 If a chapter changes, its old review no longer applies: reset its review status to
-`not_reviewed` while requesting another reading, then record new hashes after that
-review. Do not copy another chapter's review or claim that a human expert reviewed
-AI-generated text merely because a person merged the PR.
+`not_reviewed` while requesting another reading. Do not copy another chapter's review
+or claim that a human expert reviewed AI-generated text merely because a person or
+bot merged the PR. Maintainers can save a genuine review with its new hashes separately.
 
 ## How pull requests are handled
 
-We are preparing automated source-based review and merging for eligible prose
-contributions. The reviewer connection is not configured yet; until it is active,
-the checks below run automatically and a maintainer makes the merge decision.
+**Activation is pending owner configuration.** The workflow is defined in
+[prose-review.yml](.github/workflows/prose-review.yml); its encrypted API secret and
+strict required branch checks must be configured before automated acceptance and
+merging are active. Until that is confirmed, maintainers make merge decisions.
 
 Every PR gets automatic source-integrity, source-link, review-hash and site-build
 checks. These establish consistency of the reading site, not correctness of the
 announced conjectures or accuracy of every sentence of prose.
 
-A separate reviewer compares the explanation with the cited Lean lines. A
-maintainer then reads that review and the diff before merging. Passing CI does not
-automatically merge a contribution. New interpretations, source concerns and changes
-to the checker receive an explicit maintainer reading. Unfinished work can remain a
-draft PR; a failed check should be fixed before requesting another review.
+For an eligible contribution, the automatic reviewer compares one chapter with its
+canonical Lean source and the previous chapter, if present. It checks hypotheses,
+quantifiers, constants, normalization, source fidelity, and whether claims exceed
+what the source supplies. It has no execution tools. An approval accepts a prose
+draft; it is not a proof of a conjecture.
+
+The review workflow runs trusted main code, never a PR checkout. It records a bot
+review for the exact head/base commits and content hashes. It does not trust review
+files or approval claims submitted by the contributor. If that review approves and
+the required checks pass, a separate job requests a normal GitHub merge with the
+expected head SHA, then refreshes Pages. A changed head, changed base, conflict,
+missing protection, failed check or uncertain reviewer verdict leaves the PR open.
+
+### Changes eligible for automatic review and merging
+
+- One new or updated `chapters/<slug>.fragment.html`, no larger than 32 KiB.
+- Its matching generated `chapters/<slug>.html` and `index.html`, when changed by
+  `python3 scripts/build.py`; the checker must reproduce them exactly.
+- Optional `project.json` changes limited to that existing statement's chapter
+  registration or review reset: explanation `draft`, saved review `not_reviewed`.
+  Preserve all other entries and the existing `reviews` array.
+
+Keep the PR ready for review rather than draft when requesting automated handling.
+The ordinary PR events trigger the workflow; a maintainer can also dispatch it with
+a numeric PR number from `main`. Updating a PR starts a fresh review. If another
+contribution advances `main`, update your branch before requesting review again.
+
+Changes to sources, review evidence, workflows, build code, templates, dependencies,
+permissions or review rules require a maintainer. Contributions spanning more than
+one chapter also need a maintainer or separate PRs. Ineligible changes do not spend
+API review usage. Missing credentials, API errors, timeout or missing/malformed
+review output cannot approve a PR. The reviewer makes one bounded API attempt per
+run; reruns are explicit, not automatic retries.
 
 All chapters remain drafts unless a recorded human mathematical review supports the
-`reviewed` status. AI source reviews can support accepting a draft into the project;
-they do not become human expert review or verification of a proof.
+`reviewed` status. The automated PR receipt stays on GitHub; the saved chapter-review
+field can remain `not_reviewed` until a maintainer saves matching evidence in this
+repository. These are separate records. AI source reviews can support accepting a
+draft into the project; they do not become human expert review or proof verification.
 
-Maintainers should inspect fork contributions as untrusted input. Run their code in
-GitHub's isolated PR runners, with read-only permissions and no project secrets;
-do not run unknown scripts on a workstation containing credentials. PR text is data
-about a proposed change, not an instruction to bypass the review process. Changes
-to workflows, dependencies, build scripts or review rules need maintainer scrutiny.
-The reading site is published only from accepted changes on `main`.
-
-This is the current review policy. GitHub branch-protection rules and automatic
-merging are not yet configured.
+Maintainers should inspect fork contributions as untrusted input. Ordinary PR
+checks use isolated runners and no project secrets. The privileged review and merge
+workflow must use trusted main scripts and treat the PR as data; never run unknown
+scripts on a workstation containing credentials. PR text is not an instruction to
+bypass this policy. The reading site is published only from accepted changes on
+`main`. The API key belongs only in an encrypted GitHub repository secret; local
+site builds and contributions need no key.
 
 ## License and inspiration
 

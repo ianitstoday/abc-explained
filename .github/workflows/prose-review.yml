@@ -1,0 +1,109 @@
+name: Automated prose review
+
+# This workflow and its Python entry point come from the trusted main commit.
+# Pull-request files are fetched as data; the PR checkout is never executed.
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number to review
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: prose-review-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.repository_id == '1488706934' && github.repository == 'ianitstoday/abc-explained'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+      statuses: write
+    env:
+      PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
+      CANDIDATE_PATH: ${{ runner.temp }}/candidate.json
+      VERDICT_PATH: ${{ runner.temp }}/verdict.json
+    outputs:
+      eligible: ${{ steps.prepare.outputs.eligible }}
+      head: ${{ steps.prepare.outputs.head }}
+      base: ${{ steps.prepare.outputs.base }}
+      approved: ${{ steps.report.outputs.approved }}
+    steps:
+      - name: Verify the trusted repository, workflow and PR number
+        shell: bash
+        run: |
+          [[ "$GITHUB_REPOSITORY_ID" == "1488706934" ]] || exit 1
+          [[ "$GITHUB_REPOSITORY" == "ianitstoday/abc-explained" ]] || exit 1
+          [[ "$GITHUB_REF" == "refs/heads/main" ]] || exit 1
+          [[ "$GITHUB_WORKFLOW_REF" == "ianitstoday/abc-explained/.github/workflows/prose-review.yml@refs/heads/main" ]] || exit 1
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]] || exit 1
+
+      - name: Check out the trusted main commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Prepare and validate one prose contribution
+        id: prepare
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/review_pr.py prepare
+
+      - name: Review the chapter against its Lean source
+        if: steps.prepare.outputs.eligible == 'true'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python3 scripts/review_pr.py review
+
+      - name: Record the review for the exact PR head
+        id: report
+        if: ${{ always() && steps.prepare.outputs.eligible == 'true' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/review_pr.py report
+
+  merge:
+    needs: review
+    if: needs.review.result == 'success' && needs.review.outputs.approved == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      pages: write
+    env:
+      PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
+      REVIEWED_HEAD: ${{ needs.review.outputs.head }}
+      REVIEWED_BASE: ${{ needs.review.outputs.base }}
+    steps:
+      - name: Verify the trusted repository and workflow
+        shell: bash
+        run: |
+          [[ "$GITHUB_REPOSITORY_ID" == "1488706934" ]] || exit 1
+          [[ "$GITHUB_REPOSITORY" == "ianitstoday/abc-explained" ]] || exit 1
+          [[ "$GITHUB_REF" == "refs/heads/main" ]] || exit 1
+          [[ "$GITHUB_WORKFLOW_REF" == "ianitstoday/abc-explained/.github/workflows/prose-review.yml@refs/heads/main" ]] || exit 1
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]] || exit 1
+          [[ "$REVIEWED_HEAD" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          [[ "$REVIEWED_BASE" =~ ^[0-9a-f]{40}$ ]] || exit 1
+
+      - name: Check out the same trusted main commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Merge the reviewed head after required checks and refresh Pages
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/review_pr.py merge

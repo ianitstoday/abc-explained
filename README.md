@@ -25,7 +25,7 @@ The saved `statements_only.tar.gz` release contains 41 Lean statement files. Eac
 
 ## Build and check
 
-Use Python 3.10 or later. No packages, build service or API keys are needed.
+Use Python 3.10 or later. Local builds and tests need no packages, build service or API keys. The separate automated PR reviewer uses an encrypted GitHub Actions secret for the owner's existing OpenAI API key.
 
 ```sh
 python3 scripts/build.py
@@ -50,11 +50,21 @@ For a contribution, choose one statement, preserve its assumptions and quantifie
 
 GitHub Actions runs the source checks, builds every chapter, runs the tests and checks that committed generated pages match the inputs. It does not install Lean or verify the announced conjectures.
 
+## Automated contribution review
+
+**Activation is pending owner configuration.** The automated workflow requires the encrypted `OPENAI_API_KEY` repository secret and strict required checks on `main`. Until those prerequisites are confirmed, no automated acceptance or merge is promised.
+
+[The prose-review workflow](.github/workflows/prose-review.yml) handles one new or updated chapter at a time. It uses the trusted main checker, fetches proposed files as data, validates their scope and generated pages, and compares the prose with its pinned Lean source through an API reviewer without tools. API review is bounded to one chapter of at most 32 KiB, with no automatic retries. Ineligible changes and uncertain or failed reviews remain for a maintainer.
+
+An accepted review is recorded on the GitHub PR with its exact head, base and content hashes. A separate job can merge only that reviewed head after required checks; changed heads or bases invalidate the attempt. The job explicitly requests a Pages refresh after a successful merge.
+
+The automated PR receipt does not edit the saved chapter-review ledger: eligible contributions enter as `draft` / `not_reviewed`, meaning no matching review report has yet been saved in the repository. The bot's source review remains attached to the PR. Saving that evidence in the ledger is a separate maintainer change. An automatic merge never marks prose as human-reviewed or establishes the announced theorem. See [CONTRIBUTING.md](CONTRIBUTING.md) for the eligible diff and review process.
+
 ## Scope and next step
 
 Five chapters cover rational abc, number-field abc, relative abc, Szpiro and sharp Szpiro. Each is a draft with a separate AI source review. Further statements can be explained independently. A graph of actual dependencies of the new proof must wait for its proof bodies: similarities in names or repeated definitions do not establish proof dependencies.
 
-The repository and reading site are public. GitHub Pages serves the committed static site from `main`; `.nojekyll` preserves the generated HTML without a second site generator. No outside messages or paid services are configured.
+The repository and reading site are public. GitHub Pages serves the committed static site from `main`; `.nojekyll` preserves the generated HTML without a second site generator. Automated PR feedback and review through the owner's existing OpenAI API account are authorized; other outside messages and paid services are not configured.
 
 ## License and attribution
 
