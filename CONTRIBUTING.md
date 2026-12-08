@@ -39,10 +39,9 @@ bot merged the PR. Maintainers can save a genuine review with its new hashes sep
 
 ## How pull requests are handled
 
-**Activation is pending owner configuration.** The workflow is defined in
-[prose-review.yml](.github/workflows/prose-review.yml); its encrypted API secret and
-strict required branch checks must be configured before automated acceptance and
-merging are active. Until that is confirmed, maintainers make merge decisions.
+The workflow is defined in [prose-review.yml](.github/workflows/prose-review.yml).
+It uses an encrypted API secret and requires strict branch checks before automatic
+merging. Contributions outside the prose policy need a maintainer's decision.
 
 Every PR gets automatic source-integrity, source-link, review-hash and site-build
 checks. These establish consistency of the reading site, not correctness of the

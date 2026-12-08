@@ -52,7 +52,7 @@ GitHub Actions runs the source checks, builds every chapter, runs the tests and 
 
 ## Automated contribution review
 
-**Activation is pending owner configuration.** The automated workflow requires the encrypted `OPENAI_API_KEY` repository secret and strict required checks on `main`. Until those prerequisites are confirmed, no automated acceptance or merge is promised.
+The automated workflow uses the encrypted `OPENAI_API_KEY` repository secret and strict required checks on `main`. It leaves a contribution open if the reviewer or required merge protections are unavailable.
 
 [The prose-review workflow](.github/workflows/prose-review.yml) handles one new or updated chapter at a time. It uses the trusted main checker, fetches proposed files as data, validates their scope and generated pages, and compares the prose with its pinned Lean source through an API reviewer without tools. API review is bounded to one chapter of at most 32 KiB, with no automatic retries. Ineligible changes and uncertain or failed reviews remain for a maintainer.
 
