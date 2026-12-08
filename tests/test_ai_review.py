@@ -191,6 +191,21 @@ class ReviewTransportTests(unittest.TestCase):
         with patch.dict(ai_review.os.environ, {"OPENAI_API_KEY": TEST_KEY}, clear=True):
             self.assertEqual(ai_review.review(self.input), verdict())
 
+    def test_copied_secret_can_have_surrounding_whitespace(self):
+        self.assertEqual(ai_review.review(self.input, api_key="\n " + TEST_KEY + "\n"), verdict())
+        request = self.build_opener.return_value.open.call_args.args[0]
+        self.assertEqual(request.get_header("Authorization"), "Bearer " + TEST_KEY)
+
+    def test_http_error_exposes_only_a_known_safe_category(self):
+        for code in ["insufficient_quota", TEST_KEY]:
+            body = json.dumps({"error": {"code": code, "message": TEST_KEY}}).encode()
+            error = HTTPError(ai_review.ENDPOINT, 429, "private", {}, BytesIO(body))
+            self.build_opener.return_value.open.side_effect = error
+            with self.assertRaises(ai_review.ReviewError) as caught:
+                ai_review.review(self.input, api_key=TEST_KEY)
+            self.assertNotIn(TEST_KEY, str(caught.exception))
+            self.assertEqual("insufficient_quota" in str(caught.exception), code == "insufficient_quota")
+
     def test_missing_or_invalid_credentials_do_not_make_requests(self):
         with patch.dict(ai_review.os.environ, {}, clear=True):
             for key in (None, "", "private\nheader", "private key", "clé", "secret\x00", "secret\x7f"):
@@ -216,7 +231,7 @@ class ReviewTransportTests(unittest.TestCase):
         output = StringIO()
         with redirect_stdout(output), redirect_stderr(output), self.assertRaises(ai_review.ReviewError) as caught:
             ai_review.review(self.input, api_key=TEST_KEY)
-        self.assertEqual(str(caught.exception), "The review API request failed.")
+        self.assertEqual(str(caught.exception), "The review API request failed (HTTP 401).")
         self.assertEqual(output.getvalue(), "")
         self.assertTrue(error.fp.closed)
         self.build_opener.return_value.open.assert_called_once()
