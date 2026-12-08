@@ -134,21 +134,35 @@ class ProsePRTests(unittest.TestCase):
                 automation.same_commits({"head": {"sha": head}, "base": {"sha": base}}, "head", "base")
 
     def test_merge_requires_strict_enforced_branch_checks(self):
-        rule = {"requiresStatusChecks": True, "requiresStrictStatusChecks": True, "isAdminEnforced": True,
-                "allowsForcePushes": False, "allowsDeletions": False, "requiredStatusCheckContexts": ["reading-site"]}
-        self.assertTrue(automation.protection_is_strict(rule))
-        for field in ["requiresStatusChecks", "requiresStrictStatusChecks", "isAdminEnforced"]:
-            self.assertFalse(automation.protection_is_strict({**rule, field: False}))
-        for field in ["allowsForcePushes", "allowsDeletions"]:
-            self.assertFalse(automation.protection_is_strict({**rule, field: True}))
-        self.assertFalse(automation.protection_is_strict({**rule, "requiredStatusCheckContexts": []}))
+        rules = [{"type": "deletion"}, {"type": "non_fast_forward"},
+                 {"type": "required_status_checks", "parameters": {
+                     "strict_required_status_checks_policy": True,
+                     "do_not_enforce_on_create": False,
+                     "required_status_checks": [{"context": "reading-site", "integration_id": 15368}]}}]
+        rules = [{**r, "ruleset_id": automation.RULESET_ID, "ruleset_source_type": "Repository",
+                  "ruleset_source": automation.REPO} for r in rules]
+        self.assertTrue(automation.protection_is_strict(rules))
+        for index in range(3):
+            self.assertFalse(automation.protection_is_strict(rules[:index] + rules[index + 1:]))
+        changed = deepcopy(rules)
+        changed[2]["parameters"]["strict_required_status_checks_policy"] = False
+        self.assertFalse(automation.protection_is_strict(changed))
+        changed = [{**r, "ruleset_id": 999} for r in rules]
+        self.assertFalse(automation.protection_is_strict(changed))
+        changed = deepcopy(rules)
+        changed[2]["parameters"]["required_status_checks"][0]["integration_id"] = 999
+        self.assertFalse(automation.protection_is_strict(changed))
         self.assertFalse(automation.protection_is_strict(None))
 
     def test_merge_posts_exact_head_then_explicitly_requests_pages_build(self):
         head, base = "a" * 40, "b" * 40
-        rule = {"requiresStatusChecks": True, "requiresStrictStatusChecks": True, "isAdminEnforced": True,
-                "allowsForcePushes": False, "allowsDeletions": False, "requiredStatusCheckContexts": ["reading-site"]}
-        protection = {"data": {"repository": {"ref": {"branchProtectionRule": rule}}}}
+        protection = [{"type": "deletion"}, {"type": "non_fast_forward"},
+                      {"type": "required_status_checks", "parameters": {
+                          "strict_required_status_checks_policy": True,
+                          "do_not_enforce_on_create": False,
+                          "required_status_checks": [{"context": "reading-site", "integration_id": 15368}]}}]
+        protection = [{**r, "ruleset_id": automation.RULESET_ID, "ruleset_source_type": "Repository",
+                       "ruleset_source": automation.REPO} for r in protection]
         pr = {"head": {"sha": head}, "base": {"sha": base}, "mergeable_state": "clean"}
         with patch.dict(os.environ, {"PR_NUMBER": "7", "REVIEWED_HEAD": head, "REVIEWED_BASE": base}), \
                 patch.object(automation, "git_sha", return_value=base), \
@@ -156,6 +170,7 @@ class ProsePRTests(unittest.TestCase):
                 patch.object(automation, "github", side_effect=[protection, {"merged": True}, {"status": "queued"}]) as api:
             automation.merge()
         self.assertEqual(api.call_args_list[1].args[1]["sha"], head)
+        self.assertIn("/rules/branches/main", api.call_args_list[0].args[0])
         self.assertEqual(api.call_args_list[1].kwargs["method"], "PUT")
         self.assertTrue(api.call_args_list[2].args[0].endswith("/pages/builds"))
 

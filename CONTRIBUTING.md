@@ -43,6 +43,12 @@ The workflow is defined in [prose-review.yml](.github/workflows/prose-review.yml
 It uses an encrypted API secret and requires strict branch checks before automatic
 merging. Contributions outside the prose policy need a maintainer's decision.
 
+Maintainers keep [main's ruleset](https://github.com/ianitstoday/abc-explained/rules/29035530)
+active with strict `reading-site` checks from GitHub Actions, no bypass actors,
+and protection against deletion and force pushes. The merge job checks the active
+rules through public metadata; the administrative bypass list is owner-verified
+configuration and is not exposed to that job's token.
+
 Every PR gets automatic source-integrity, source-link, review-hash and site-build
 checks. These establish consistency of the reading site, not correctness of the
 announced conjectures or accuracy of every sentence of prose.

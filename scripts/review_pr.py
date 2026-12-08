@@ -23,6 +23,7 @@ from prose_html import validate_fragment
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "ianitstoday/abc-explained"
 REPO_ID = 1488706934
+RULESET_ID = 29035530
 CONTEXT = "AI prose source review"
 SHA = re.compile(r"[0-9a-f]{40}")
 FRAGMENT = re.compile(r"chapters/[a-z0-9-]+\.fragment\.html")
@@ -267,11 +268,21 @@ def report():
     output(approved="true" if approved else "false")
 
 
-def protection_is_strict(rule):
-    return bool(rule and rule.get("requiresStatusChecks") and rule.get("requiresStrictStatusChecks")
-                and rule.get("isAdminEnforced") and not rule.get("allowsForcePushes")
-                and not rule.get("allowsDeletions")
-                and "reading-site" in rule.get("requiredStatusCheckContexts", []))
+def protection_is_strict(rules):
+    if not isinstance(rules, list) or any(not isinstance(r, dict) for r in rules):
+        return False
+    rules = [r for r in rules if r.get("ruleset_id") == RULESET_ID
+             and r.get("ruleset_source_type") == "Repository" and r.get("ruleset_source") == REPO]
+    if not {"deletion", "non_fast_forward"} <= {r.get("type") for r in rules}:
+        return False
+    return any(
+        r.get("type") == "required_status_checks"
+        and r.get("parameters", {}).get("strict_required_status_checks_policy") is True
+        and r.get("parameters", {}).get("do_not_enforce_on_create") is False
+        and {"context": "reading-site", "integration_id": 15368}
+        in r.get("parameters", {}).get("required_status_checks", [])
+        for r in rules
+    )
 
 
 def merge():
@@ -279,12 +290,9 @@ def merge():
     head, base = os.environ["REVIEWED_HEAD"], os.environ["REVIEWED_BASE"]
     if not all(SHA.fullmatch(s) for s in (head, base)) or git_sha() != base:
         raise Hold("Review policy commit changed")
-    query = ('{repository(owner:"ianitstoday",name:"abc-explained"){ref(qualifiedName:"refs/heads/main")'
-             '{branchProtectionRule{requiresStatusChecks requiresStrictStatusChecks isAdminEnforced '
-             'allowsForcePushes allowsDeletions requiredStatusCheckContexts}}}}')
-    result = github("/graphql", {"query": query})
-    rule = result.get("data", {}).get("repository", {}).get("ref", {}).get("branchProtectionRule")
-    if not protection_is_strict(rule):
+    # Active rulesets are publicly readable; classic protection requires admin visibility.
+    rules = github(f"/repos/{REPO}/rules/branches/main?per_page=100")
+    if not protection_is_strict(rules):
         raise Hold("Strict main branch protection is required for automatic merging")
     for attempt in range(19):
         pr = pull(number)
