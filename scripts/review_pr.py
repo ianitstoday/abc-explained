@@ -311,6 +311,6 @@ if __name__ == "__main__":
     commands = {"prepare": prepare, "review": review, "report": report, "merge": merge}
     try:
         commands[sys.argv[1]]()
-    except (Hold, APIError, ReviewError):
-        print("Automatic review or merging is held; check credentials, current main and required checks.", file=sys.stderr)
+    except (Hold, APIError, ReviewError) as error:
+        print("Automatic review or merging held: " + str(error), file=sys.stderr)
         sys.exit(1)
