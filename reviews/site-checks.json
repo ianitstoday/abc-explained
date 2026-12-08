@@ -1,17 +1,13 @@
 {
-  "observed_at": "2026-12-08T16:11:10.271946+00:00",
+  "observed_at": "2026-12-08T16:37:05.527447+00:00",
   "browser": "Headless Chromium via installed Playwright; local file URLs",
   "checks_passed": [
-    "Three draft chapters; zero human reviews and supplied final proofs",
-    "Search and category filters remain functional",
-    "rational-abc: chapter and precise source-line navigation pass",
-    "number-field-abc: chapter and precise source-line navigation pass",
-    "relative-abc: chapter and precise source-line navigation pass",
-    "Index, three chapters and source fit at 390px",
-    "Index, three chapters and source fit at 768px",
-    "Index, three chapters and source fit at 1440px"
+    "Five drafts; zero human reviews and supplied final proofs",
+    "szpiro: mobile/tablet/desktop layout and exact source navigation",
+    "sharp-szpiro: mobile/tablet/desktop layout and exact source navigation",
+    "Szpiro search finds the two source statements",
+    "Search empty state and category filter"
   ],
   "javascript_errors": [],
-  "external_requests": [],
-  "scope": "Site interactions and layout only; no Lean compilation or mathematical proof verification."
+  "scope": "Site interaction and layout checks only; no Lean compilation or mathematical proof verification."
 }

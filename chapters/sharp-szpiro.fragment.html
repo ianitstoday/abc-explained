@@ -1,0 +1,59 @@
+<p class="eyebrow">Reading 05 · Sharp Szpiro bounds</p>
+<h1>Three curve sizes and a conductor budget</h1>
+<p class="chapter-lead">The sharp Szpiro file states bounds over all number fields and three further bounds for globally minimal integral equations over ℚ. It defines its conductor and height quantities explicitly. The concluding theorem has no supplied proof.</p>
+
+<section aria-labelledby="sharp-field-quantities">
+  <h2 id="sharp-field-quantities">1. What measures the curve?</h2>
+  <p>Take a number field <var>F</var> of degree <var>d</var> = [<var>F</var> : ℚ] and a Weierstrass equation <var>W</var> with nonzero discriminant Δ. At each nonzero prime ideal 𝔭, <code>DivAt</code> expresses a valuation divisibility condition. An admissible local model is an integral equation obtained from <var>W</var> by a Weierstrass variable change. <a class="source-ref" href="../source/SzpiroConjectureSharp.html#L47">Source: lines 47–54</a></p>
+  <p>The integer <var>e</var><sub>𝔭</sub> = <code>minDiscOrd</code> is the infimum of natural numbers <var>j</var> for which such a model has discriminant failing the divisibility condition at order <var>j</var> + 1. The file then defines a local conductor weight <var>f</var><sub>𝔭</sub>:</p>
+  <ul>
+    <li>0 if <var>e</var><sub>𝔭</sub> = 0;</li>
+    <li>otherwise 1 if a model attaining that discriminant condition also has <var>c</var><sub>4</sub> failing divisibility at order 1;</li>
+    <li>2 otherwise.</li>
+  </ul>
+  <p>These are precisely the source’s tests. Its <code>logTameCond</code> uses only these weights 0, 1 and 2; identifying it with a full classical conductor requires additional justification. <a class="source-ref" href="../source/SzpiroConjectureSharp.html#L56">Source: lines 56–63</a></p>
+  <p>Write D(<var>W</var>) and T(<var>W</var>) for the corresponding normalized logarithmic sums:</p>
+  <p class="math-block">D(<var>W</var>) = (1/<var>d</var>) ∑<sub>𝔭</sub> <var>e</var><sub>𝔭</sub> log N𝔭, &nbsp; T(<var>W</var>) = (1/<var>d</var>) ∑<sub>𝔭</sub> <var>f</var><sub>𝔭</sub> log N𝔭.</p>
+  <p>Here N𝔭 is the prime ideal norm. Also put δ<sub>F</sub> = log |Disc(<var>F</var>)|/<var>d</var> and <var>j</var>(<var>W</var>) = <var>c</var><sub>4</sub><sup>3</sup>/Δ. <a class="source-ref" href="../source/SzpiroConjectureSharp.html#L65">Source: lines 65–73</a></p>
+</section>
+
+<section aria-labelledby="sharp-three-field-bounds">
+  <h2 id="sharp-three-field-bounds">2. One right-hand side, three left-hand sides</h2>
+  <p>For every natural <var>d</var>, <var>m</var>, every number field of degree <var>d</var>, and every eligible <var>W</var>, the file requires each quantity below to be at most</p>
+  <p class="math-block">(6 + ε<sub>m</sub>)[T(<var>W</var>) + δ<sub>F</sub>] + C(<var>d</var>, <var>m</var>), &nbsp; ε<sub>m</sub> = 1/(<var>m</var> + 1).</p>
+  <ol>
+    <li>The normalized logarithmic minimal-discriminant quantity D(<var>W</var>).</li>
+    <li>The normalized logarithmic height <var>h</var>(<var>j</var>(<var>W</var>)), where <var>h</var>(<var>x</var>) = <code>logHeight₁ x</code>/<var>d</var>.</li>
+    <li>The source’s <code>naiveCurveHeight</code>: D(<var>W</var>) plus the average of log max(1, ‖σ(<var>j</var>(<var>W</var>))‖) over complex embeddings σ : <var>F</var> → ℂ. This last j contribution uses the embeddings explicitly.</li>
+  </ol>
+  <p><a class="source-ref" href="../source/SzpiroConjectureSharp.html#L112">Three bounds: lines 112–128</a>; <a class="source-ref" href="../source/SzpiroConjectureSharp.html#L23">height normalization: line 23</a>; <a class="source-ref" href="../source/SzpiroConjectureSharp.html#L101">naive height: lines 101–102</a>.</p>
+  <p>All three use the same prescribed constant:</p>
+  <p class="math-block">C(<var>d</var>, <var>m</var>) = 7 · 2<sup>2<sup>M</sup></sup> + 72, &nbsp; M = ((<var>d</var> + 3)!)<sup>160</sup>(36<var>m</var> + 42)<sup>2</sup>.</p>
+  <p>C depends only on degree and <var>m</var>, not on the field or equation. The coefficient 6 + ε<sub>m</sub> approaches 6. The quantifier over C in <code>OverField</code> requires these conclusions when C equals this specific function. <a class="source-ref" href="../source/SzpiroConjectureSharp.html#L236">Source: lines 236–239</a></p>
+</section>
+
+<section aria-labelledby="sharp-rational-budget">
+  <h2 id="sharp-rational-budget">3. The rational budget B</h2>
+  <p>Now <var>W</var> has integer coefficients, Δ ≠ 0, and is <code>IsGloballyMinimal</code>: its |Δ| is no larger than that of any integral equation related by a rational Weierstrass variable change. <a class="source-ref" href="../source/SzpiroConjectureSharp.html#L39">Source: lines 39–41</a></p>
+  <p>For every natural <var>n</var>, set ε = 1/(<var>n</var> + 6), K = <code>integerConstant(n + 5)</code>, and N = the source’s rational <code>conductor</code>. That conductor takes a product over primes of local exponents defined from integral models, explicit Tate-form conditions and a component-count equation. Its identification with a classical conductor is not proved here. <a class="source-ref" href="../source/SzpiroConjectureSharp.html#L192">Conductor: lines 192–201</a>; <a class="source-ref" href="../source/SzpiroConjectureSharp.html#L31">K: line 31</a>.</p>
+  <p class="math-block">B = 6[K(36N)<sup>1 + ε</sup>]<sup>1/[2(1 − 5ε)]</sup>.</p>
+  <p>This is <code>sizeRoot</code> with exactly the substitutions above. Since <var>n</var> ≥ 0, ε ≤ 1/6 and the displayed denominator is positive. <a class="source-ref" href="../source/SzpiroConjectureSharp.html#L211">Definition: lines 211–212</a>; <a class="source-ref" href="../source/SzpiroConjectureSharp.html#L243">substitution: lines 243–245</a>.</p>
+</section>
+
+<section aria-labelledby="sharp-rational-conclusions">
+  <h2 id="sharp-rational-conclusions">4. Three rational conclusions</h2>
+  <p>For that same B, the statement asks for:</p>
+  <ol>
+    <li><strong>Invariant bound:</strong> max(|<var>c</var><sub>4</sub>|<sup>3</sup>, <var>c</var><sub>6</sub><sup>2</sup>, 1728|Δ|) ≤ B<sup>12</sup>.</li>
+    <li><strong>Height bound:</strong> <code>faltingsHeightInt W</code> ≤ log B.</li>
+    <li><strong>Local-index product bound:</strong> for every natural <var>k</var> ≥ 1, <code>tamagawaProduct W</code> ≤ (2<var>k</var>)<sup>2<sup><var>k</var></sup></sup> B<sup>12/<var>k</var></sup>. The quotient 12/<var>k</var> is real-valued.</li>
+  </ol>
+  <p>These are bounds on invariants of the equation, not direct bounds on each coefficient <var>a</var><sub>i</sub>. <a class="source-ref" href="../source/SzpiroConjectureSharp.html#L246">Source: lines 246–247</a></p>
+  <p>The height’s exact definition is −½ log area(<var>W</var>), with area(<var>W</var>) = 2∫<sub>ℂ</sub> ‖4<var>z</var><sup>3</sup> + <var>b</var><sub>2</sub><var>z</var><sup>2</sup> + 2<var>b</var><sub>4</sub><var>z</var> + <var>b</var><sub>6</sub>‖<sup>−1</sup>. We retain that normalization without asserting its equivalence to a standard Faltings-height convention. <a class="source-ref" href="../source/SzpiroConjectureSharp.html#L89">Source: lines 89–95</a></p>
+  <p>Likewise, <code>localIndex</code> is the group index of <code>AddSubgroup.closure (nonsingularPoints W)</code>: the subgroup generated by the point set defined through the source’s explicit norm tests. The product multiplies these indices over primes. Calling it the classical Tamagawa-number product would require a further identification. <a class="source-ref" href="../source/SzpiroConjectureSharp.html#L221">Source: lines 221–232</a></p>
+</section>
+
+<section aria-labelledby="sharp-szpiro-status">
+  <h2 id="sharp-szpiro-status">5. The proof remains absent</h2>
+  <p><code>Statement</code> conjoins the number-field and rational claims, then ends with <code>theorem statement : Statement := sorry</code>. Names such as <code>Corollaries</code> organize declarations; they do not supply proofs or establish dependencies on the abc files. This chapter explains the supplied claims only. <a class="source-ref" href="../source/SzpiroConjectureSharp.html#L249">Source: lines 249–253</a>. No Lean compilation or human expert review is claimed.</p>
+</section>

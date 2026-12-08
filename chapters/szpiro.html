@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Szpiro Conjecture · ABC, explained.</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../index.html" aria-label="ABC Explained home">ABC <span>/</span> Explained.</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#catalogue">Source archive</a>
+        <a href="../chapters/rational-abc.html">Read rational abc <span aria-hidden="true">↗</span></a>
+      </nav>
+      <span class="edition">Reading project <span class="edition-dot" aria-hidden="true"></span></span>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+<article class="chapter"><p class="eyebrow">Reading 04 · The supplied Szpiro statement</p>
+<h1>Discriminants, local models and two proposed bounds</h1>
+<p class="chapter-lead">This file states a number-field inequality, a computability claim and a bound over the rationals. Understanding its particular local definitions matters: their names alone do not establish that they agree with the standard arithmetic invariants.</p>
+
+<section aria-labelledby="szpiro-models">
+  <h2 id="szpiro-models">1. Start with a Weierstrass model</h2>
+  <p>The object <var>W</var> is a Mathlib <code>WeierstrassCurve</code>, with coefficients a₁, a₂, a₃, a₄ and a₆. The file uses Mathlib’s discriminant Δ and invariants c₄ and c₆; it does not redefine their formulas. Its inequalities assume Δ ≠ 0. <a class="source-ref" href="../source/SzpiroConjecture.html#L42">Coefficients: lines 42–43</a>; <a class="source-ref" href="../source/SzpiroConjecture.html#L81">number-field hypotheses: lines 81–85</a>; <a class="source-ref" href="../source/SzpiroConjecture.html#L182">rational hypotheses: lines 182–186</a>.</p>
+  <p>At a finite prime <var>v</var> of a number field <var>F</var>, <code>DivAt v x n</code> is the test <code>v.valuation F x ≤ WithZero.exp (−n)</code>. Here <code>WithZero.exp</code> is value-group notation, not the real exponential function. <code>IntegralAt</code> applies the <var>n</var> = 0 test to all five coefficients. <code>IsModelAt</code> asks for an allowed Weierstrass variable change producing a model satisfying those integrality tests. <a class="source-ref" href="../source/SzpiroConjecture.html#L39">Source: lines 39–46</a></p>
+</section>
+
+<section aria-labelledby="szpiro-local-tests">
+  <h2 id="szpiro-local-tests">2. The local discriminant and conductor tests</h2>
+  <p><code>minDiscOrd v W</code> is the infimum of natural numbers <var>j</var> for which some integral model passes the test “its discriminant does <em>not</em> satisfy <code>DivAt</code> at <var>j</var> + 1.” Naming this infimum does not itself prove the candidate set is nonempty. Identifying it with the usual minimal discriminant order requires the appropriate model and valuation facts. <a class="source-ref" href="../source/SzpiroConjecture.html#L48">Source: lines 48–49</a></p>
+  <p>The next definition, <code>condExp</code>, has only three possible values:</p>
+  <ul>
+    <li>0 if <code>minDiscOrd</code> is zero;</li>
+    <li>otherwise 1 if an integral model passes the discriminant test at <code>minDiscOrd + 1</code> and its c₄ fails the first-order divisibility test;</li>
+    <li>otherwise 2.</li>
+  </ul>
+  <p>These are the exact branches. No equality with the full conductor exponent, particularly at primes with wild ramification, is proved here. <a class="source-ref" href="../source/SzpiroConjecture.html#L52">Source: lines 52–55</a></p>
+  <p>Writing <var>d</var> = [<var>F</var> : ℚ], the file forms two normalized logarithmic sums over finite primes:</p>
+  <p class="math-block">D(<var>W</var>) = (1/<var>d</var>) ∑<sub><var>v</var></sub> minDiscOrd(<var>v</var>, <var>W</var>) log N<var>v</var>,<br>T(<var>W</var>) = (1/<var>d</var>) ∑<sub><var>v</var></sub> condExp(<var>v</var>, <var>W</var>) log N<var>v</var>.</p>
+  <p>These abbreviate <code>logMinDisc</code> and <code>logTameCond</code>. In particular, T should not silently be replaced with the logarithm of the full conductor. <a class="source-ref" href="../source/SzpiroConjecture.html#L57">Source: lines 57–63</a></p>
+</section>
+
+<section aria-labelledby="szpiro-field-bound">
+  <h2 id="szpiro-field-bound">3. The number-field inequality</h2>
+  <p>For every natural <var>d</var>, <var>m</var>, every number field of degree <var>d</var>, and every <var>W</var> with Δ ≠ 0, <code>OverField</code> asserts:</p>
+  <p class="math-block">D(<var>W</var>) ≤ (6 + 1/(<var>m</var> + 1)) [T(<var>W</var>) + log |Disc(<var>F</var>)|/<var>d</var>] + C(<var>d</var>, <var>m</var>).</p>
+  <p>Here Disc(<var>F</var>) is the number field’s discriminant, distinct from the model’s Δ. The constant is fixed before the field and model vary. <a class="source-ref" href="../source/SzpiroConjecture.html#L81">Source: lines 81–85</a></p>
+  <p>The file defines tower(0, <var>u</var>) = <var>u</var> and tower(<var>h</var> + 1, <var>u</var>) = 2<sup>tower(<var>h</var>, <var>u</var>)</sup>. Substituting its <code>sharpConstant</code> and index 36<var>m</var> + 40 gives:</p>
+  <p class="math-block">C(<var>d</var>, <var>m</var>) = 7 · tower(100(<var>d</var> + 1), <var>d</var> + 36<var>m</var> + 40) + 72.</p>
+  <p>The first tower argument is its height. <a class="source-ref" href="../source/SzpiroConjecture.html#L11">Tower: lines 11–13</a>; <a class="source-ref" href="../source/SzpiroConjecture.html#L23">sharp constant: line 23</a>; <a class="source-ref" href="../source/SzpiroConjecture.html#L79">index and substitution: lines 79–87</a>; <a class="source-ref" href="../source/SzpiroConjecture.html#L175">chosen bound: lines 175–176</a>.</p>
+  <p><code>ConstantComputable</code> separately asserts that this two-input natural-number function is computable. That is not an efficiency claim. <a class="source-ref" href="../source/SzpiroConjecture.html#L178">Source: lines 178–179</a></p>
+</section>
+
+<section aria-labelledby="szpiro-rational-conductor">
+  <h2 id="szpiro-rational-conductor">4. A separate conductor definition over ℚ</h2>
+  <p>The rational clause uses another construction. At each rational prime <var>p</var>, the file lists Kodaira symbols, assigns component counts, and specifies coefficient-divisibility tests called <code>IsTateForm</code>. It then considers integral <var>p</var>-adic models related to the given curve by a variable change. <a class="source-ref" href="../source/SzpiroConjecture.html#L95">Symbols and counts: lines 95–113</a>; <a class="source-ref" href="../source/SzpiroConjecture.html#L135">tests and models: lines 135–149</a>.</p>
+  <p>A natural number <var>f</var> is a candidate when such a model and symbol satisfy <var>f</var> + componentCount = valuation(Δ) + 1. <code>conductorExponent</code> takes the infimum of these candidates; <code>conductor</code> forms the product ∏<sub><var>p</var></sub> <var>p</var><sup>conductorExponent</sup>. Call this supplied value <var>N</var>. The file supplies no proof of candidate existence, finite support or agreement with the standard conductor. <a class="source-ref" href="../source/SzpiroConjecture.html#L151">Source: lines 151–160</a></p>
+</section>
+
+<section aria-labelledby="szpiro-rational-bound">
+  <h2 id="szpiro-rational-bound">5. The bound on integral invariants</h2>
+  <p>Now <var>W</var> has integer coefficients and Δ ≠ 0. Its <code>IsGloballyMinimal</code> hypothesis says |Δ| is no larger than that of any integral model related by a rational variable change. This compares discriminants, not the sizes of individual coefficients. <a class="source-ref" href="../source/SzpiroConjecture.html#L31">Source: lines 31–33</a></p>
+  <p>For each natural <var>n</var>, set ε = 1/(<var>n</var> + 6), K = integerConstant(<var>n</var> + 5) = tower(3, 12<var>n</var> + 150), and</p>
+  <p class="math-block">B = 6 [K (36<var>N</var>)<sup>1 + ε</sup>]<sup>1 / (2(1 − 5ε))</sup>.</p>
+  <p>This is precisely the chosen <code>sizeRoot</code>. <code>OverRationals</code> requires:</p>
+  <p class="math-block">max{|c₄|<sup>3</sup>, c₆<sup>2</sup>, 1728|Δ|} ≤ B<sup>12</sup>.</p>
+  <p>The integer invariants are viewed as real numbers for the comparison. <a class="source-ref" href="../source/SzpiroConjecture.html#L21">Integer constant: line 21</a>; <a class="source-ref" href="../source/SzpiroConjecture.html#L170">sizeRoot: lines 170–171</a>; <a class="source-ref" href="../source/SzpiroConjecture.html#L182">rational clause: lines 182–186</a>.</p>
+</section>
+
+<section aria-labelledby="szpiro-proof-status">
+  <h2 id="szpiro-proof-status">6. The missing argument</h2>
+  <p><code>Statement</code> conjoins <code>OverField</code>, <code>ConstantComputable</code> and <code>OverRationals</code>, then ends with <code>theorem statement : Statement := sorry</code>. The namespace name <code>Corollaries</code> supplies no proof that abc implies these claims. This prose draft explains the supplied definitions and assertions; it does not verify their mathematical interpretation or prove the bounds. <a class="source-ref" href="../source/SzpiroConjecture.html#L188">Source: lines 188–193</a></p>
+</section>
+</article>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-mark" href="../index.html">ABC / Explained.</a>
+    <p>A mathematical reading notebook. Original work: <a href="../LICENSE">Apache-2.0</a> · <a href="../NOTICE">Source attribution</a>.</p>
+    <a href="../index.html#catalogue">Back to the archive <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

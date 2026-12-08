@@ -166,7 +166,7 @@ def index_body(manifest, project):
   <aside><span class="badge">Draft explanation</span><p>The original proof is not included.</p><p>{review_link}</p></aside>
 </section>
 <section class="panel" aria-labelledby="reading-heading">
-  <div class="panel-header"><div><p class="eyebrow">The current writing pass</p><h2 id="reading-heading">Read the abc chapters</h2></div></div>
+  <div class="panel-header"><div><p class="eyebrow">The current writing pass</p><h2 id="reading-heading">Read the chapters</h2></div></div>
   <ul class="reading-list">{reading_list}</ul>
 </section>
 <section id="catalogue" class="panel" aria-labelledby="catalogue-heading">

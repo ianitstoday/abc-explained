@@ -2,7 +2,9 @@
 
 A reading project for turning Lean mathematics into readable mathematical prose, with a source browser and an honest progress record.
 
-Reading site: <https://ianitstoday.github.io/abc-explained/>.
+**[Open the live reading dashboard →](https://ianitstoday.github.io/abc-explained/)**
+
+[Contribute a chapter or correction](CONTRIBUTING.md) · [Source and review checks](https://github.com/ianitstoday/abc-explained/actions/workflows/checks.yml)
 
 Public repository: <https://github.com/ianitstoday/abc-explained>.
 
@@ -50,7 +52,7 @@ GitHub Actions runs the source checks, builds every chapter, runs the tests and 
 
 ## Scope and next step
 
-The first writing pass covers the three abc statements: rational numbers, number fields and relative inequalities. Further statements can be explained independently. A graph of actual dependencies of the new proof must wait for its proof bodies: similarities in names or repeated definitions do not establish proof dependencies.
+Five chapters cover rational abc, number-field abc, relative abc, Szpiro and sharp Szpiro. Each is a draft with a separate AI source review. Further statements can be explained independently. A graph of actual dependencies of the new proof must wait for its proof bodies: similarities in names or repeated definitions do not establish proof dependencies.
 
 The repository and reading site are public. GitHub Pages serves the committed static site from `main`; `.nojekyll` preserves the generated HTML without a second site generator. No outside messages or paid services are configured.
 
