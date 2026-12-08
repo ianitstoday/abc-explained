@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>SzpiroConjecture.lean · ABC, explained.</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../index.html" aria-label="ABC Explained home">ABC <span>/</span> Explained.</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#catalogue">Source archive</a>
+        <a href="../chapters/rational-abc.html">Read rational abc <span aria-hidden="true">↗</span></a>
+      </nav>
+      <span class="edition">Local pilot <span class="edition-dot" aria-hidden="true"></span></span>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+<header class="hero source-header"><p class="eyebrow">Pinned Lean source</p><h1>SzpiroConjecture.lean</h1><p class="lede">Unchanged from the downloaded archive. The supplied final theorem uses <code>sorry</code>; its proof is missing.</p><p><a href="../sources/statements/SzpiroConjecture.lean">Open raw file</a> · Source inspection only; no Lean compilation recorded.</p><details><summary>File SHA-256</summary><code>5b263260bd27c4c5df723b5ad31f7bdfaf741e150e8454b59d168a8b76e0c77d</code></details></header><div class="source-code" tabindex="0" role="region" aria-label="Lean source with line links"><ol><li id="L1"><a class="line-number" href="#L1" aria-label="Line 1">1</a><code>import Mathlib</code></li>
+<li id="L2"><a class="line-number" href="#L2" aria-label="Line 2">2</a><code> </code></li>
+<li id="L3"><a class="line-number" href="#L3" aria-label="Line 3">3</a><code>set_option autoImplicit false</code></li>
+<li id="L4"><a class="line-number" href="#L4" aria-label="Line 4">4</a><code>set_option relaxedAutoImplicit false</code></li>
+<li id="L5"><a class="line-number" href="#L5" aria-label="Line 5">5</a><code>set_option maxSynthPendingDepth 3</code></li>
+<li id="L6"><a class="line-number" href="#L6" aria-label="Line 6">6</a><code> </code></li>
+<li id="L7"><a class="line-number" href="#L7" aria-label="Line 7">7</a><code>namespace SzpiroConjecture</code></li>
+<li id="L8"><a class="line-number" href="#L8" aria-label="Line 8">8</a><code> </code></li>
+<li id="L9"><a class="line-number" href="#L9" aria-label="Line 9">9</a><code>namespace AbcStatement</code></li>
+<li id="L10"><a class="line-number" href="#L10" aria-label="Line 10">10</a><code> </code></li>
+<li id="L11"><a class="line-number" href="#L11" aria-label="Line 11">11</a><code>def tower : ℕ → ℕ → ℕ</code></li>
+<li id="L12"><a class="line-number" href="#L12" aria-label="Line 12">12</a><code>  | 0, x =&gt; x</code></li>
+<li id="L13"><a class="line-number" href="#L13" aria-label="Line 13">13</a><code>  | h + 1, x =&gt; 2 ^ tower h x</code></li>
+<li id="L14"><a class="line-number" href="#L14" aria-label="Line 14">14</a><code> </code></li>
+<li id="L15"><a class="line-number" href="#L15" aria-label="Line 15">15</a><code>end AbcStatement</code></li>
+<li id="L16"><a class="line-number" href="#L16" aria-label="Line 16">16</a><code> </code></li>
+<li id="L17"><a class="line-number" href="#L17" aria-label="Line 17">17</a><code>namespace Arithmetic.ExplicitConstantsForm</code></li>
+<li id="L18"><a class="line-number" href="#L18" aria-label="Line 18">18</a><code> </code></li>
+<li id="L19"><a class="line-number" href="#L19" aria-label="Line 19">19</a><code>open AbcStatement</code></li>
+<li id="L20"><a class="line-number" href="#L20" aria-label="Line 20">20</a><code> </code></li>
+<li id="L21"><a class="line-number" href="#L21" aria-label="Line 21">21</a><code>def integerConstant (n : ℕ) : ℕ := tower 3 (12 * n + 90)</code></li>
+<li id="L22"><a class="line-number" href="#L22" aria-label="Line 22">22</a><code> </code></li>
+<li id="L23"><a class="line-number" href="#L23" aria-label="Line 23">23</a><code>def sharpConstant (d n : ℕ) : ℕ := tower (100 * (d + 1)) (d + n)</code></li>
+<li id="L24"><a class="line-number" href="#L24" aria-label="Line 24">24</a><code> </code></li>
+<li id="L25"><a class="line-number" href="#L25" aria-label="Line 25">25</a><code>end Arithmetic.ExplicitConstantsForm</code></li>
+<li id="L26"><a class="line-number" href="#L26" aria-label="Line 26">26</a><code> </code></li>
+<li id="L27"><a class="line-number" href="#L27" aria-label="Line 27">27</a><code>namespace Corollaries</code></li>
+<li id="L28"><a class="line-number" href="#L28" aria-label="Line 28">28</a><code> </code></li>
+<li id="L29"><a class="line-number" href="#L29" aria-label="Line 29">29</a><code>open AbcStatement IsDedekindDomain NumberField Real Module</code></li>
+<li id="L30"><a class="line-number" href="#L30" aria-label="Line 30">30</a><code> </code></li>
+<li id="L31"><a class="line-number" href="#L31" aria-label="Line 31">31</a><code>def IsGloballyMinimal (W : WeierstrassCurve ℤ) : Prop :=</code></li>
+<li id="L32"><a class="line-number" href="#L32" aria-label="Line 32">32</a><code>  ∀ (C : WeierstrassCurve.VariableChange ℚ) (W&#x27; : WeierstrassCurve ℤ),</code></li>
+<li id="L33"><a class="line-number" href="#L33" aria-label="Line 33">33</a><code>    W&#x27;.baseChange ℚ = C • W.baseChange ℚ → |W.Δ| ≤ |W&#x27;.Δ|</code></li>
+<li id="L34"><a class="line-number" href="#L34" aria-label="Line 34">34</a><code> </code></li>
+<li id="L35"><a class="line-number" href="#L35" aria-label="Line 35">35</a><code>section NumberField</code></li>
+<li id="L36"><a class="line-number" href="#L36" aria-label="Line 36">36</a><code> </code></li>
+<li id="L37"><a class="line-number" href="#L37" aria-label="Line 37">37</a><code>variable {F : Type} [Field F] [NumberField F]</code></li>
+<li id="L38"><a class="line-number" href="#L38" aria-label="Line 38">38</a><code> </code></li>
+<li id="L39"><a class="line-number" href="#L39" aria-label="Line 39">39</a><code>def DivAt (v : HeightOneSpectrum (𝓞 F)) (x : F) (n : ℕ) : Prop :=</code></li>
+<li id="L40"><a class="line-number" href="#L40" aria-label="Line 40">40</a><code>  v.valuation F x ≤ WithZero.exp (-(n : ℤ))</code></li>
+<li id="L41"><a class="line-number" href="#L41" aria-label="Line 41">41</a><code> </code></li>
+<li id="L42"><a class="line-number" href="#L42" aria-label="Line 42">42</a><code>def IntegralAt (v : HeightOneSpectrum (𝓞 F)) (W : WeierstrassCurve F) : Prop :=</code></li>
+<li id="L43"><a class="line-number" href="#L43" aria-label="Line 43">43</a><code>  DivAt v W.a₁ 0 ∧ DivAt v W.a₂ 0 ∧ DivAt v W.a₃ 0 ∧ DivAt v W.a₄ 0 ∧ DivAt v W.a₆ 0</code></li>
+<li id="L44"><a class="line-number" href="#L44" aria-label="Line 44">44</a><code> </code></li>
+<li id="L45"><a class="line-number" href="#L45" aria-label="Line 45">45</a><code>def IsModelAt (v : HeightOneSpectrum (𝓞 F)) (W W&#x27; : WeierstrassCurve F) : Prop :=</code></li>
+<li id="L46"><a class="line-number" href="#L46" aria-label="Line 46">46</a><code>  (∃ C : WeierstrassCurve.VariableChange F, W&#x27; = C • W) ∧ IntegralAt v W&#x27;</code></li>
+<li id="L47"><a class="line-number" href="#L47" aria-label="Line 47">47</a><code> </code></li>
+<li id="L48"><a class="line-number" href="#L48" aria-label="Line 48">48</a><code>noncomputable def minDiscOrd (v : HeightOneSpectrum (𝓞 F)) (W : WeierstrassCurve F) : ℕ :=</code></li>
+<li id="L49"><a class="line-number" href="#L49" aria-label="Line 49">49</a><code>  sInf {n : ℕ | ∃ W&#x27;, IsModelAt v W W&#x27; ∧ ¬ DivAt v W&#x27;.Δ (n + 1)}</code></li>
+<li id="L50"><a class="line-number" href="#L50" aria-label="Line 50">50</a><code> </code></li>
+<li id="L51"><a class="line-number" href="#L51" aria-label="Line 51">51</a><code>open scoped Classical in</code></li>
+<li id="L52"><a class="line-number" href="#L52" aria-label="Line 52">52</a><code>noncomputable def condExp (v : HeightOneSpectrum (𝓞 F)) (W : WeierstrassCurve F) : ℕ :=</code></li>
+<li id="L53"><a class="line-number" href="#L53" aria-label="Line 53">53</a><code>  if minDiscOrd v W = 0 then 0</code></li>
+<li id="L54"><a class="line-number" href="#L54" aria-label="Line 54">54</a><code>  else if ∃ W&#x27;, IsModelAt v W W&#x27; ∧ ¬ DivAt v W&#x27;.Δ (minDiscOrd v W + 1) ∧ ¬ DivAt v W&#x27;.c₄ 1 then 1</code></li>
+<li id="L55"><a class="line-number" href="#L55" aria-label="Line 55">55</a><code>  else 2</code></li>
+<li id="L56"><a class="line-number" href="#L56" aria-label="Line 56">56</a><code> </code></li>
+<li id="L57"><a class="line-number" href="#L57" aria-label="Line 57">57</a><code>noncomputable def logMinDisc (W : WeierstrassCurve F) : ℝ :=</code></li>
+<li id="L58"><a class="line-number" href="#L58" aria-label="Line 58">58</a><code>  (∑ᶠ v : HeightOneSpectrum (𝓞 F), (minDiscOrd v W : ℝ) * log (Ideal.absNorm v.asIdeal)) /</code></li>
+<li id="L59"><a class="line-number" href="#L59" aria-label="Line 59">59</a><code>    finrank ℚ F</code></li>
+<li id="L60"><a class="line-number" href="#L60" aria-label="Line 60">60</a><code> </code></li>
+<li id="L61"><a class="line-number" href="#L61" aria-label="Line 61">61</a><code>noncomputable def logTameCond (W : WeierstrassCurve F) : ℝ :=</code></li>
+<li id="L62"><a class="line-number" href="#L62" aria-label="Line 62">62</a><code>  (∑ᶠ v : HeightOneSpectrum (𝓞 F), (condExp v W : ℝ) * log (Ideal.absNorm v.asIdeal)) /</code></li>
+<li id="L63"><a class="line-number" href="#L63" aria-label="Line 63">63</a><code>    finrank ℚ F</code></li>
+<li id="L64"><a class="line-number" href="#L64" aria-label="Line 64">64</a><code> </code></li>
+<li id="L65"><a class="line-number" href="#L65" aria-label="Line 65">65</a><code>end NumberField</code></li>
+<li id="L66"><a class="line-number" href="#L66" aria-label="Line 66">66</a><code> </code></li>
+<li id="L67"><a class="line-number" href="#L67" aria-label="Line 67">67</a><code>section NumberFieldReduction</code></li>
+<li id="L68"><a class="line-number" href="#L68" aria-label="Line 68">68</a><code> </code></li>
+<li id="L69"><a class="line-number" href="#L69" aria-label="Line 69">69</a><code>variable {F : Type} [Field F] [NumberField F]</code></li>
+<li id="L70"><a class="line-number" href="#L70" aria-label="Line 70">70</a><code> </code></li>
+<li id="L71"><a class="line-number" href="#L71" aria-label="Line 71">71</a><code>end NumberFieldReduction</code></li>
+<li id="L72"><a class="line-number" href="#L72" aria-label="Line 72">72</a><code> </code></li>
+<li id="L73"><a class="line-number" href="#L73" aria-label="Line 73">73</a><code>end Corollaries</code></li>
+<li id="L74"><a class="line-number" href="#L74" aria-label="Line 74">74</a><code> </code></li>
+<li id="L75"><a class="line-number" href="#L75" aria-label="Line 75">75</a><code>namespace Corollaries</code></li>
+<li id="L76"><a class="line-number" href="#L76" aria-label="Line 76">76</a><code> </code></li>
+<li id="L77"><a class="line-number" href="#L77" aria-label="Line 77">77</a><code>open AbcStatement IsDedekindDomain NumberField Real Module</code></li>
+<li id="L78"><a class="line-number" href="#L78" aria-label="Line 78">78</a><code> </code></li>
+<li id="L79"><a class="line-number" href="#L79" aria-label="Line 79">79</a><code>def szpiroIndex (m : ℕ) : ℕ := 36 * m + 40</code></li>
+<li id="L80"><a class="line-number" href="#L80" aria-label="Line 80">80</a><code> </code></li>
+<li id="L81"><a class="line-number" href="#L81" aria-label="Line 81">81</a><code>def SzpiroFieldSharpWith (C : ℕ → ℕ → ℕ) : Prop :=</code></li>
+<li id="L82"><a class="line-number" href="#L82" aria-label="Line 82">82</a><code>  ∀ (d m : ℕ) (F : Type) [Field F] [NumberField F], finrank ℚ F = d →</code></li>
+<li id="L83"><a class="line-number" href="#L83" aria-label="Line 83">83</a><code>    ∀ W : WeierstrassCurve F, W.Δ ≠ 0 →</code></li>
+<li id="L84"><a class="line-number" href="#L84" aria-label="Line 84">84</a><code>      logMinDisc W ≤</code></li>
+<li id="L85"><a class="line-number" href="#L85" aria-label="Line 85">85</a><code>        (6 + 1 / ((m : ℝ) + 1)) * (logTameCond W + log |(discr F : ℝ)| / d) + C d m</code></li>
+<li id="L86"><a class="line-number" href="#L86" aria-label="Line 86">86</a><code> </code></li>
+<li id="L87"><a class="line-number" href="#L87" aria-label="Line 87">87</a><code>def szpiroFieldSharpConst (C : ℕ → ℕ → ℕ) (d m : ℕ) : ℕ := 7 * C d (szpiroIndex m) + 72</code></li>
+<li id="L88"><a class="line-number" href="#L88" aria-label="Line 88">88</a><code> </code></li>
+<li id="L89"><a class="line-number" href="#L89" aria-label="Line 89">89</a><code>end Corollaries</code></li>
+<li id="L90"><a class="line-number" href="#L90" aria-label="Line 90">90</a><code> </code></li>
+<li id="L91"><a class="line-number" href="#L91" aria-label="Line 91">91</a><code>namespace Corollaries.ConductorCount</code></li>
+<li id="L92"><a class="line-number" href="#L92" aria-label="Line 92">92</a><code> </code></li>
+<li id="L93"><a class="line-number" href="#L93" aria-label="Line 93">93</a><code>open WeierstrassCurve</code></li>
+<li id="L94"><a class="line-number" href="#L94" aria-label="Line 94">94</a><code> </code></li>
+<li id="L95"><a class="line-number" href="#L95" aria-label="Line 95">95</a><code>inductive KodairaSymbol where</code></li>
+<li id="L96"><a class="line-number" href="#L96" aria-label="Line 96">96</a><code>  | typeI (n : ℕ)</code></li>
+<li id="L97"><a class="line-number" href="#L97" aria-label="Line 97">97</a><code>  | typeII</code></li>
+<li id="L98"><a class="line-number" href="#L98" aria-label="Line 98">98</a><code>  | typeIII</code></li>
+<li id="L99"><a class="line-number" href="#L99" aria-label="Line 99">99</a><code>  | typeIV</code></li>
+<li id="L100"><a class="line-number" href="#L100" aria-label="Line 100">100</a><code>  | typeIStar (n : ℕ)</code></li>
+<li id="L101"><a class="line-number" href="#L101" aria-label="Line 101">101</a><code>  | typeIVStar</code></li>
+<li id="L102"><a class="line-number" href="#L102" aria-label="Line 102">102</a><code>  | typeIIIStar</code></li>
+<li id="L103"><a class="line-number" href="#L103" aria-label="Line 103">103</a><code>  | typeIIStar</code></li>
+<li id="L104"><a class="line-number" href="#L104" aria-label="Line 104">104</a><code> </code></li>
+<li id="L105"><a class="line-number" href="#L105" aria-label="Line 105">105</a><code>def KodairaSymbol.componentCount : KodairaSymbol → ℕ</code></li>
+<li id="L106"><a class="line-number" href="#L106" aria-label="Line 106">106</a><code>  | typeI n =&gt; max n 1</code></li>
+<li id="L107"><a class="line-number" href="#L107" aria-label="Line 107">107</a><code>  | typeII =&gt; 1</code></li>
+<li id="L108"><a class="line-number" href="#L108" aria-label="Line 108">108</a><code>  | typeIII =&gt; 2</code></li>
+<li id="L109"><a class="line-number" href="#L109" aria-label="Line 109">109</a><code>  | typeIV =&gt; 3</code></li>
+<li id="L110"><a class="line-number" href="#L110" aria-label="Line 110">110</a><code>  | typeIStar n =&gt; n + 5</code></li>
+<li id="L111"><a class="line-number" href="#L111" aria-label="Line 111">111</a><code>  | typeIVStar =&gt; 7</code></li>
+<li id="L112"><a class="line-number" href="#L112" aria-label="Line 112">112</a><code>  | typeIIIStar =&gt; 8</code></li>
+<li id="L113"><a class="line-number" href="#L113" aria-label="Line 113">113</a><code>  | typeIIStar =&gt; 9</code></li>
+<li id="L114"><a class="line-number" href="#L114" aria-label="Line 114">114</a><code> </code></li>
+<li id="L115"><a class="line-number" href="#L115" aria-label="Line 115">115</a><code>variable {p : ℕ} [Fact p.Prime]</code></li>
+<li id="L116"><a class="line-number" href="#L116" aria-label="Line 116">116</a><code> </code></li>
+<li id="L117"><a class="line-number" href="#L117" aria-label="Line 117">117</a><code>def HasCoefficientOrders (W : WeierstrassCurve ℤ_[p]) (i₁ i₂ i₃ i₄ i₆ : ℕ) : Prop :=</code></li>
+<li id="L118"><a class="line-number" href="#L118" aria-label="Line 118">118</a><code>  (p : ℤ_[p]) ^ i₁ ∣ W.a₁ ∧ (p : ℤ_[p]) ^ i₂ ∣ W.a₂ ∧ (p : ℤ_[p]) ^ i₃ ∣ W.a₃ ∧</code></li>
+<li id="L119"><a class="line-number" href="#L119" aria-label="Line 119">119</a><code>    (p : ℤ_[p]) ^ i₄ ∣ W.a₄ ∧ (p : ℤ_[p]) ^ i₆ ∣ W.a₆</code></li>
+<li id="L120"><a class="line-number" href="#L120" aria-label="Line 120">120</a><code> </code></li>
+<li id="L121"><a class="line-number" href="#L121" aria-label="Line 121">121</a><code>def HasCuspAtOrigin (W : WeierstrassCurve ℤ_[p]) : Prop :=</code></li>
+<li id="L122"><a class="line-number" href="#L122" aria-label="Line 122">122</a><code>  (p : ℤ_[p]) ∣ W.a₃ ∧ (p : ℤ_[p]) ∣ W.a₄ ∧ (p : ℤ_[p]) ∣ W.a₆ ∧ (p : ℤ_[p]) ∣ W.b₂</code></li>
+<li id="L123"><a class="line-number" href="#L123" aria-label="Line 123">123</a><code> </code></li>
+<li id="L124"><a class="line-number" href="#L124" aria-label="Line 124">124</a><code>noncomputable def cubicDisc (W : WeierstrassCurve ℤ_[p]) : ℤ_[p] :=</code></li>
+<li id="L125"><a class="line-number" href="#L125" aria-label="Line 125">125</a><code>  W.a₂ ^ 2 * W.a₄ ^ 2 - 4 * W.a₄ ^ 3 - 4 * W.a₂ ^ 3 * W.a₆ + 18 * W.a₂ * W.a₄ * W.a₆ -</code></li>
+<li id="L126"><a class="line-number" href="#L126" aria-label="Line 126">126</a><code>    27 * W.a₆ ^ 2</code></li>
+<li id="L127"><a class="line-number" href="#L127" aria-label="Line 127">127</a><code> </code></li>
+<li id="L128"><a class="line-number" href="#L128" aria-label="Line 128">128</a><code>def HasStarOrders (W : WeierstrassCurve ℤ_[p]) (n : ℕ) : Prop :=</code></li>
+<li id="L129"><a class="line-number" href="#L129" aria-label="Line 129">129</a><code>  HasCoefficientOrders W 1 1 ((n + 4) / 2) ((n + 5) / 2) (n + 3) ∧ ¬ (p : ℤ_[p]) ^ 2 ∣ W.a₂</code></li>
+<li id="L130"><a class="line-number" href="#L130" aria-label="Line 130">130</a><code> </code></li>
+<li id="L131"><a class="line-number" href="#L131" aria-label="Line 131">131</a><code>def SatisfiesStarCondition (W : WeierstrassCurve ℤ_[p]) (n : ℕ) : Prop :=</code></li>
+<li id="L132"><a class="line-number" href="#L132" aria-label="Line 132">132</a><code>  if Odd n then ¬ (p : ℤ_[p]) ^ (n + 4) ∣ W.b₆</code></li>
+<li id="L133"><a class="line-number" href="#L133" aria-label="Line 133">133</a><code>  else ¬ (p : ℤ_[p]) ^ (n + 5) ∣ W.a₄ ^ 2 - 4 * W.a₂ * W.a₆</code></li>
+<li id="L134"><a class="line-number" href="#L134" aria-label="Line 134">134</a><code> </code></li>
+<li id="L135"><a class="line-number" href="#L135" aria-label="Line 135">135</a><code>def IsTateForm (W : WeierstrassCurve ℤ_[p]) : KodairaSymbol → Prop</code></li>
+<li id="L136"><a class="line-number" href="#L136" aria-label="Line 136">136</a><code>  | .typeI n =&gt; (p : ℤ_[p]) ^ n ∣ W.Δ ∧ ¬ (p : ℤ_[p]) ^ (n + 1) ∣ W.Δ ∧</code></li>
+<li id="L137"><a class="line-number" href="#L137" aria-label="Line 137">137</a><code>      (n = 0 ∨ ¬ (p : ℤ_[p]) ∣ W.c₄)</code></li>
+<li id="L138"><a class="line-number" href="#L138" aria-label="Line 138">138</a><code>  | .typeII =&gt; HasCuspAtOrigin W ∧ ¬ (p : ℤ_[p]) ^ 2 ∣ W.a₆</code></li>
+<li id="L139"><a class="line-number" href="#L139" aria-label="Line 139">139</a><code>  | .typeIII =&gt; HasCuspAtOrigin W ∧ (p : ℤ_[p]) ^ 2 ∣ W.a₆ ∧ ¬ (p : ℤ_[p]) ^ 3 ∣ W.b₈</code></li>
+<li id="L140"><a class="line-number" href="#L140" aria-label="Line 140">140</a><code>  | .typeIV =&gt; HasCuspAtOrigin W ∧ (p : ℤ_[p]) ^ 2 ∣ W.a₆ ∧ (p : ℤ_[p]) ^ 3 ∣ W.b₈ ∧</code></li>
+<li id="L141"><a class="line-number" href="#L141" aria-label="Line 141">141</a><code>      ¬ (p : ℤ_[p]) ^ 3 ∣ W.b₆</code></li>
+<li id="L142"><a class="line-number" href="#L142" aria-label="Line 142">142</a><code>  | .typeIStar 0 =&gt; HasCoefficientOrders W 1 1 2 2 3 ∧ ¬ (p : ℤ_[p]) ^ 7 ∣ cubicDisc W</code></li>
+<li id="L143"><a class="line-number" href="#L143" aria-label="Line 143">143</a><code>  | .typeIStar (n + 1) =&gt; HasStarOrders W (n + 1) ∧ SatisfiesStarCondition W (n + 1)</code></li>
+<li id="L144"><a class="line-number" href="#L144" aria-label="Line 144">144</a><code>  | .typeIVStar =&gt; HasCoefficientOrders W 1 2 2 3 4 ∧ ¬ (p : ℤ_[p]) ^ 5 ∣ W.b₆</code></li>
+<li id="L145"><a class="line-number" href="#L145" aria-label="Line 145">145</a><code>  | .typeIIIStar =&gt; HasCoefficientOrders W 1 2 3 3 5 ∧ ¬ (p : ℤ_[p]) ^ 4 ∣ W.a₄</code></li>
+<li id="L146"><a class="line-number" href="#L146" aria-label="Line 146">146</a><code>  | .typeIIStar =&gt; HasCoefficientOrders W 1 2 3 4 5 ∧ ¬ (p : ℤ_[p]) ^ 6 ∣ W.a₆</code></li>
+<li id="L147"><a class="line-number" href="#L147" aria-label="Line 147">147</a><code> </code></li>
+<li id="L148"><a class="line-number" href="#L148" aria-label="Line 148">148</a><code>def IsModelOf (W : WeierstrassCurve ℤ_[p]) (E : WeierstrassCurve ℚ_[p]) : Prop :=</code></li>
+<li id="L149"><a class="line-number" href="#L149" aria-label="Line 149">149</a><code>  ∃ C : VariableChange ℚ_[p], C • E = W.baseChange ℚ_[p]</code></li>
+<li id="L150"><a class="line-number" href="#L150" aria-label="Line 150">150</a><code> </code></li>
+<li id="L151"><a class="line-number" href="#L151" aria-label="Line 151">151</a><code>def oggValues (E : WeierstrassCurve ℚ_[p]) : Set ℕ :=</code></li>
+<li id="L152"><a class="line-number" href="#L152" aria-label="Line 152">152</a><code>  {f | ∃ (W : WeierstrassCurve ℤ_[p]) (κ : KodairaSymbol), IsModelOf W E ∧ IsTateForm W κ ∧</code></li>
+<li id="L153"><a class="line-number" href="#L153" aria-label="Line 153">153</a><code>    f + κ.componentCount = W.Δ.valuation + 1}</code></li>
+<li id="L154"><a class="line-number" href="#L154" aria-label="Line 154">154</a><code> </code></li>
+<li id="L155"><a class="line-number" href="#L155" aria-label="Line 155">155</a><code>noncomputable def conductorExponent (E : WeierstrassCurve ℚ_[p]) : ℕ := sInf (oggValues E)</code></li>
+<li id="L156"><a class="line-number" href="#L156" aria-label="Line 156">156</a><code> </code></li>
+<li id="L157"><a class="line-number" href="#L157" aria-label="Line 157">157</a><code>noncomputable def conductor (E : WeierstrassCurve ℚ) : ℕ :=</code></li>
+<li id="L158"><a class="line-number" href="#L158" aria-label="Line 158">158</a><code>  ∏ᶠ p : Nat.Primes,</code></li>
+<li id="L159"><a class="line-number" href="#L159" aria-label="Line 159">159</a><code>    haveI : Fact (p : ℕ).Prime := ⟨p.2⟩</code></li>
+<li id="L160"><a class="line-number" href="#L160" aria-label="Line 160">160</a><code>    (p : ℕ) ^ conductorExponent (E.baseChange ℚ_[p])</code></li>
+<li id="L161"><a class="line-number" href="#L161" aria-label="Line 161">161</a><code> </code></li>
+<li id="L162"><a class="line-number" href="#L162" aria-label="Line 162">162</a><code>end Corollaries.ConductorCount</code></li>
+<li id="L163"><a class="line-number" href="#L163" aria-label="Line 163">163</a><code> </code></li>
+<li id="L164"><a class="line-number" href="#L164" aria-label="Line 164">164</a><code>namespace Corollaries</code></li>
+<li id="L165"><a class="line-number" href="#L165" aria-label="Line 165">165</a><code> </code></li>
+<li id="L166"><a class="line-number" href="#L166" aria-label="Line 166">166</a><code>open AbcStatement Real Module NumberField Height UpperHalfPlane CongruenceSubgroup</code></li>
+<li id="L167"><a class="line-number" href="#L167" aria-label="Line 167">167</a><code> </code></li>
+<li id="L168"><a class="line-number" href="#L168" aria-label="Line 168">168</a><code>open scoped MatrixGroups ModularForm Classical</code></li>
+<li id="L169"><a class="line-number" href="#L169" aria-label="Line 169">169</a><code> </code></li>
+<li id="L170"><a class="line-number" href="#L170" aria-label="Line 170">170</a><code>noncomputable def sizeRoot (ε K : ℝ) (N : ℕ) : ℝ :=</code></li>
+<li id="L171"><a class="line-number" href="#L171" aria-label="Line 171">171</a><code>  6 * (K * (36 * (N : ℝ)) ^ (1 + ε)) ^ (1 / (2 * (1 - 5 * ε)))</code></li>
+<li id="L172"><a class="line-number" href="#L172" aria-label="Line 172">172</a><code> </code></li>
+<li id="L173"><a class="line-number" href="#L173" aria-label="Line 173">173</a><code>end Corollaries</code></li>
+<li id="L174"><a class="line-number" href="#L174" aria-label="Line 174">174</a><code> </code></li>
+<li id="L175"><a class="line-number" href="#L175" aria-label="Line 175">175</a><code>def OverField : Prop :=</code></li>
+<li id="L176"><a class="line-number" href="#L176" aria-label="Line 176">176</a><code>  Corollaries.SzpiroFieldSharpWith (Corollaries.szpiroFieldSharpConst Arithmetic.ExplicitConstantsForm.sharpConstant)</code></li>
+<li id="L177"><a class="line-number" href="#L177" aria-label="Line 177">177</a><code> </code></li>
+<li id="L178"><a class="line-number" href="#L178" aria-label="Line 178">178</a><code>def ConstantComputable : Prop :=</code></li>
+<li id="L179"><a class="line-number" href="#L179" aria-label="Line 179">179</a><code>  Computable₂ (Corollaries.szpiroFieldSharpConst Arithmetic.ExplicitConstantsForm.sharpConstant)</code></li>
+<li id="L180"><a class="line-number" href="#L180" aria-label="Line 180">180</a><code> </code></li>
+<li id="L181"><a class="line-number" href="#L181" aria-label="Line 181">181</a><code>open AbcStatement Corollaries Corollaries.ConductorCount Real in</code></li>
+<li id="L182"><a class="line-number" href="#L182" aria-label="Line 182">182</a><code>def OverRationals : Prop :=</code></li>
+<li id="L183"><a class="line-number" href="#L183" aria-label="Line 183">183</a><code>  ∀ (n : ℕ) (W : WeierstrassCurve ℤ) (_hΔ : W.Δ ≠ 0) (_hW : IsGloballyMinimal W)</code></li>
+<li id="L184"><a class="line-number" href="#L184" aria-label="Line 184">184</a><code>    (B : ℝ) (_hB : B = sizeRoot (1 / ((n + 5 : ℕ) + 1)) (Arithmetic.ExplicitConstantsForm.integerConstant (n + 5))</code></li>
+<li id="L185"><a class="line-number" href="#L185" aria-label="Line 185">185</a><code>      (conductor (W.baseChange ℚ))),</code></li>
+<li id="L186"><a class="line-number" href="#L186" aria-label="Line 186">186</a><code>    ((max (max (|W.c₄| ^ 3) (W.c₆ ^ 2)) (1728 * |W.Δ|) : ℤ) : ℝ) ≤ B ^ 12</code></li>
+<li id="L187"><a class="line-number" href="#L187" aria-label="Line 187">187</a><code> </code></li>
+<li id="L188"><a class="line-number" href="#L188" aria-label="Line 188">188</a><code>def Statement : Prop :=</code></li>
+<li id="L189"><a class="line-number" href="#L189" aria-label="Line 189">189</a><code>  OverField ∧</code></li>
+<li id="L190"><a class="line-number" href="#L190" aria-label="Line 190">190</a><code>  ConstantComputable ∧</code></li>
+<li id="L191"><a class="line-number" href="#L191" aria-label="Line 191">191</a><code>  OverRationals</code></li>
+<li id="L192"><a class="line-number" href="#L192" aria-label="Line 192">192</a><code> </code></li>
+<li id="L193"><a class="line-number" href="#L193" aria-label="Line 193">193</a><code>theorem statement : Statement := sorry</code></li>
+<li id="L194"><a class="line-number" href="#L194" aria-label="Line 194">194</a><code> </code></li>
+<li id="L195"><a class="line-number" href="#L195" aria-label="Line 195">195</a><code>end SzpiroConjecture</code></li></ol></div>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-mark" href="../index.html">ABC / Explained.</a>
+    <p>A local research notebook. Explanation review and mathematical proof are separate.</p>
+    <a href="../index.html#catalogue">Back to the archive <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

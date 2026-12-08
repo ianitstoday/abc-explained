@@ -1,0 +1,100 @@
+"""Integrity and honesty checks for the generated reading site."""
+
+from copy import deepcopy
+from pathlib import Path
+from string import Template
+from tempfile import TemporaryDirectory
+import importlib.util
+import json
+import shutil
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("site_build", ROOT / "scripts/build.py")
+site = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(site)
+
+
+class ReadingSiteTests(unittest.TestCase):
+    def test_all_pinned_sources_have_their_supplied_placeholders(self):
+        manifest, project, texts = site.read_inputs()
+        self.assertEqual(len(texts), 41)
+        self.assertEqual(len(project["statements"]), 41)
+        self.assertEqual(manifest["archive_sha256"], "8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796")
+        self.assertIn("theorem statement : Statement := sorry", texts["AbcInequalityRationals"])
+
+    def test_changed_source_or_archive_is_rejected(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            shutil.copytree(ROOT / "sources", root / "sources")
+            shutil.copytree(ROOT / "reviews", root / "reviews")
+            shutil.copy(ROOT / "project.json", root / "project.json")
+            path = root / "sources/statements/AbcInequalityRationals.lean"
+            original = path.read_bytes()
+            path.write_bytes(original.replace(b":= sorry", b":= by trivial"))
+            with self.assertRaisesRegex(ValueError, "differs from archive"):
+                site.read_inputs(root)
+            path.write_bytes(original)
+            archive = root / "sources/statements_only.tar.gz"
+            archive.write_bytes(archive.read_bytes() + b"changed")
+            with self.assertRaisesRegex(ValueError, "archive checksum"):
+                site.read_inputs(root)
+
+    def test_ai_review_cannot_mark_prose_human_reviewed(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            shutil.copytree(ROOT / "sources", root / "sources")
+            project = deepcopy(json.loads((ROOT / "project.json").read_text()))
+            entry = next(e for e in project["statements"] if e["id"] == "AbcInequalityRationals")
+            entry["explanation"] = "reviewed"
+            entry["review"] = "ai_source_reviewed"
+            (root / "project.json").write_text(json.dumps(project))
+            with self.assertRaisesRegex(ValueError, "require recorded human review"):
+                site.read_inputs(root)
+
+    def test_review_does_not_follow_a_changed_chapter(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ["sources", "reviews", "chapters"]:
+                shutil.copytree(ROOT / name, root / name)
+            shutil.copy(ROOT / "project.json", root / "project.json")
+            chapter = root / "chapters/rational-abc.fragment.html"
+            chapter.write_text(chapter.read_text() + "<p>Unreviewed addition.</p>")
+            with self.assertRaisesRegex(ValueError, "Review status needs an evidence file"):
+                site.read_inputs(root)
+
+    def test_broken_source_line_links_are_rejected(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / "source.html"
+            target.write_text('<p id="L15">source</p>')
+            index = root / "index.html"
+            index.write_text('<a href="source.html#L49">missing line</a>')
+            with self.assertRaisesRegex(ValueError, "Missing source anchor"):
+                site.check_local_links(root, [index, target])
+            index.write_text('<a href="source.html#L15">existing line</a>')
+            site.check_local_links(root, [index, target])
+
+    def test_source_code_is_escaped_for_display(self):
+        body = site.source_body("Example", '<script>alert("test")</script>', {"path": "sources/statements/Example.lean", "sha256": "0" * 64})
+        self.assertNotIn("<script>", body)
+        self.assertIn("&lt;script&gt;", body)
+        self.assertIn('id="L1"', body)
+
+    def test_template_navigation_resolves_for_nested_pages(self):
+        template = Template((ROOT / "templates/page.html").read_text())
+        rendered = site.page(template, "Title <escaped>", '<h1 id="chapter">Chapter</h1>', "../")
+        self.assertIn("Title &lt;escaped&gt;", rendered)
+        self.assertIn('href="../assets/site.css"', rendered)
+        self.assertIn('href="../chapters/rational-abc.html"', rendered)
+
+    def test_generated_site_has_all_source_pages_and_valid_links(self):
+        pages = [ROOT / "index.html", ROOT / "chapters/rational-abc.html"]
+        pages.extend(sorted((ROOT / "source").glob("*.html")))
+        self.assertEqual(len(pages), 43)
+        site.check_local_links(ROOT, pages)
+
+
+if __name__ == "__main__":
+    unittest.main()

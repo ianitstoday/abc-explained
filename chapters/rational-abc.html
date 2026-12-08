@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Rational abc · ABC, explained.</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../index.html" aria-label="ABC Explained home">ABC <span>/</span> Explained.</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#catalogue">Source archive</a>
+        <a href="../chapters/rational-abc.html">Read rational abc <span aria-hidden="true">↗</span></a>
+      </nav>
+      <span class="edition">Local pilot <span class="edition-dot" aria-hidden="true"></span></span>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+<article class="chapter"><p class="eyebrow">Reading 01 · The rational abc statement</p>
+<h1>What the rational abc file actually claims</h1>
+<p class="chapter-lead">This short file specifies an inequality for positive whole numbers. It gives an explicit constant for each allowed exponent. It does not contain a proof of that inequality.</p>
+
+<section aria-labelledby="the-triples">
+  <h2 id="the-triples">1. Which numbers does it cover?</h2>
+  <p>Take natural numbers <var>a</var>, <var>b</var> and <var>c</var> such that:</p>
+  <ul>
+    <li><var>a</var> and <var>b</var> are positive;</li>
+    <li>their greatest common divisor is 1;</li>
+    <li><var>a</var> + <var>b</var> = <var>c</var>.</li>
+  </ul>
+  <p>The condition on the greatest common divisor is what <code>a.Coprime b</code> means. Positivity of <var>c</var> follows from the sum. These conditions are the hypotheses of <code>NaturalInequalityAt</code>. Numbers that fail any hypothesis are outside the claim. <a class="source-ref" href="../source/AbcInequalityRationals.html#L17">Source: lines 17–18</a></p>
+</section>
+
+<section aria-labelledby="the-radical">
+  <h2 id="the-radical">2. Count each prime just once</h2>
+  <p>The file defines <code>naturalRadical(m)</code> as the product of the distinct prime factors of <var>m</var>. A prime appears once, however high its exponent in <var>m</var>. For the inequality, write <var>R</var> = rad(<var>abc</var>). <a class="source-ref" href="../source/AbcInequalityRationals.html#L15">Source: line 15</a></p>
+  <p>For example, 1 + 8 = 9 is an eligible triple: gcd(1, 8) = 1. Its product is 72 = 2<sup>3</sup> · 3<sup>2</sup>, so its radical is 2 · 3 = 6. The inequality therefore compares 9 with a constant times a power of 6. This calculation illustrates the definitions; checking this one triple proves nothing about all the other triples.</p>
+</section>
+
+<section aria-labelledby="the-bound">
+  <h2 id="the-bound">3. The constant is specified, not merely promised</h2>
+  <p>For every natural number <var>n</var>, including zero, define:</p>
+  <p class="math-block" aria-label="epsilon n equals one divided by n plus one">ε<sub>n</sub> = 1 / (<var>n</var> + 1).</p>
+  <p>The helper <code>tower</code> starts at <code>tower 0 x = x</code> and adds an outer power of 2 at each step. Thus <code>tower 3 x</code> means 2<sup>2<sup>2<sup><var>x</var></sup></sup></sup>. The file sets:</p>
+  <p class="math-block" aria-label="K n equals two to the power of two to the power of two to the power of twelve n plus ninety">K<sub>n</sub> = 2<sup>2<sup>2<sup>12<var>n</var> + 90</sup></sup></sup>.</p>
+  <p>These are nested powers, not a product of three powers. <a class="source-ref" href="../source/AbcInequalityRationals.html#L28">Source: lines 28–30</a></p>
+  <p>The complete claim is that, for every <var>n</var> and every eligible triple,</p>
+  <p class="math-block" aria-label="c is at most K n times the radical of a b c raised to one plus epsilon n"><var>c</var> ≤ K<sub>n</sub> · rad(<var>abc</var>)<sup>1 + ε<sub>n</sub></sup>.</p>
+  <p>The comparison takes place in the real numbers; the natural-number constant and radical are converted to real numbers before multiplication and exponentiation. <a class="source-ref" href="../source/AbcInequalityRationals.html#L17">Source: lines 17–18</a></p>
+  <p>The order of “for every” matters. Choose <var>n</var>, which fixes ε<sub>n</sub> and K<sub>n</sub>. That same constant must then work for <em>all</em> eligible triples. It cannot be increased separately for a difficult triple. At <var>n</var> = 0 the exponent is 2; at <var>n</var> = 1 it is 3/2. The exponents approach 1 while the stated constants grow. <a class="source-ref" href="../source/AbcInequalityRationals.html#L40">Source: line 40</a></p>
+</section>
+
+<section aria-labelledby="usual-abc">
+  <h2 id="usual-abc">4. Why this would give the usual abc bound</h2>
+  <p><strong>Our conditional deduction:</strong> the usual inequality form of abc permits any real ε &gt; 0 and asks for a constant K<sub>ε</sub> that works for every eligible triple. The supplied statement uses only ε<sub>n</sub> = 1/(<var>n</var> + 1), but that is enough.</p>
+  <p>Given ε &gt; 0, choose <var>n</var> large enough that ε<sub>n</sub> ≤ ε. Since <var>abc</var> is positive, its radical <var>R</var> is at least 1. Increasing the exponent of such an <var>R</var> cannot decrease its value. If the supplied statement holds, then:</p>
+  <p class="math-block"><var>c</var> ≤ K<sub>n</sub> <var>R</var><sup>1 + ε<sub>n</sub></sup> ≤ K<sub>n</sub> <var>R</var><sup>1 + ε</sup>.</p>
+  <p>Set K<sub>ε</sub> = K<sub>n</sub>. The choice depends on ε, not on the triple. This explains the implication from the <a href="../source/AbcInequalityRationals.html#L40">stated discrete bounds</a> to the usual form. It does not prove those discrete bounds. In particular, the supplied claim commits to its specific explicit constants, rather than leaving them unspecified.</p>
+</section>
+
+<section aria-labelledby="the-missing-proof">
+  <h2 id="the-missing-proof">5. Where is the proof?</h2>
+  <p>The final declaration reads:</p>
+  <pre><code>theorem statement : Statement := sorry</code></pre>
+  <p><code>Statement</code> is the inequality described above. <code>sorry</code> occupies the place where a proof would be required. The source supplies no argument establishing the bound. <a class="source-ref" href="../source/AbcInequalityRationals.html#L49">Source: lines 46–49</a></p>
+  <p>This chapter explains the stated proposition and one conditional consequence. It is a prose draft, not a reconstruction or verification of an abc proof. We have not compiled this file, and this explanation has not received human expert review.</p>
+</section>
+</article>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-mark" href="../index.html">ABC / Explained.</a>
+    <p>A local research notebook. Explanation review and mathematical proof are separate.</p>
+    <a href="../index.html#catalogue">Back to the archive <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

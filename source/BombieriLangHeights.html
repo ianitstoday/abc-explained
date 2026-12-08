@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>BombieriLangHeights.lean · ABC, explained.</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../index.html" aria-label="ABC Explained home">ABC <span>/</span> Explained.</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#catalogue">Source archive</a>
+        <a href="../chapters/rational-abc.html">Read rational abc <span aria-hidden="true">↗</span></a>
+      </nav>
+      <span class="edition">Local pilot <span class="edition-dot" aria-hidden="true"></span></span>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+<header class="hero source-header"><p class="eyebrow">Pinned Lean source</p><h1>BombieriLangHeights.lean</h1><p class="lede">Unchanged from the downloaded archive. The supplied final theorem uses <code>sorry</code>; its proof is missing.</p><p><a href="../sources/statements/BombieriLangHeights.lean">Open raw file</a> · Source inspection only; no Lean compilation recorded.</p><details><summary>File SHA-256</summary><code>4d776d2ffe2acb5f7814491a84ed637f51b184c8d282365ca35504c0d821d61d</code></details></header><div class="source-code" tabindex="0" role="region" aria-label="Lean source with line links"><ol><li id="L1"><a class="line-number" href="#L1" aria-label="Line 1">1</a><code>import Mathlib</code></li>
+<li id="L2"><a class="line-number" href="#L2" aria-label="Line 2">2</a><code> </code></li>
+<li id="L3"><a class="line-number" href="#L3" aria-label="Line 3">3</a><code>set_option autoImplicit false</code></li>
+<li id="L4"><a class="line-number" href="#L4" aria-label="Line 4">4</a><code>set_option relaxedAutoImplicit false</code></li>
+<li id="L5"><a class="line-number" href="#L5" aria-label="Line 5">5</a><code>set_option maxSynthPendingDepth 3</code></li>
+<li id="L6"><a class="line-number" href="#L6" aria-label="Line 6">6</a><code> </code></li>
+<li id="L7"><a class="line-number" href="#L7" aria-label="Line 7">7</a><code>namespace BombieriLangHeights</code></li>
+<li id="L8"><a class="line-number" href="#L8" aria-label="Line 8">8</a><code> </code></li>
+<li id="L9"><a class="line-number" href="#L9" aria-label="Line 9">9</a><code>namespace Arithmetic.VojtaInequality.EffectiveForm</code></li>
+<li id="L10"><a class="line-number" href="#L10" aria-label="Line 10">10</a><code> </code></li>
+<li id="L11"><a class="line-number" href="#L11" aria-label="Line 11">11</a><code>open MvPolynomial</code></li>
+<li id="L12"><a class="line-number" href="#L12" aria-label="Line 12">12</a><code> </code></li>
+<li id="L13"><a class="line-number" href="#L13" aria-label="Line 13">13</a><code>def Bounded (g : ℕ) {σ : Type} (P : MvPolynomial σ ℤ) : Prop :=</code></li>
+<li id="L14"><a class="line-number" href="#L14" aria-label="Line 14">14</a><code>  P.totalDegree ≤ g ∧ ∑ a ∈ P.support, (P.coeff a).natAbs ≤ 2 ^ g</code></li>
+<li id="L15"><a class="line-number" href="#L15" aria-label="Line 15">15</a><code> </code></li>
+<li id="L16"><a class="line-number" href="#L16" aria-label="Line 16">16</a><code>def Exceptional (e : ℕ) {σ F : Type} [CommRing F] (t : σ → F) : Prop :=</code></li>
+<li id="L17"><a class="line-number" href="#L17" aria-label="Line 17">17</a><code>  ∃ H : MvPolynomial σ ℤ, H ≠ 0 ∧ Bounded e H ∧ aeval t H = 0</code></li>
+<li id="L18"><a class="line-number" href="#L18" aria-label="Line 18">18</a><code> </code></li>
+<li id="L19"><a class="line-number" href="#L19" aria-label="Line 19">19</a><code>def AlgOfSize (g : ℕ) {τ K : Type} [CommRing K] (y : τ → K) (x : K) : Prop :=</code></li>
+<li id="L20"><a class="line-number" href="#L20" aria-label="Line 20">20</a><code>  Exceptional g fun o : Option τ =&gt; o.elim x y</code></li>
+<li id="L21"><a class="line-number" href="#L21" aria-label="Line 21">21</a><code> </code></li>
+<li id="L22"><a class="line-number" href="#L22" aria-label="Line 22">22</a><code>def QuotOfSize (g : ℕ) {τ K : Type} [CommRing K] (w : τ → K) (x : K) : Prop :=</code></li>
+<li id="L23"><a class="line-number" href="#L23" aria-label="Line 23">23</a><code>  ∃ a b : MvPolynomial τ ℤ, Bounded g a ∧ Bounded g b ∧ aeval w b ≠ 0 ∧ aeval w b * x = aeval w a</code></li>
+<li id="L24"><a class="line-number" href="#L24" aria-label="Line 24">24</a><code> </code></li>
+<li id="L25"><a class="line-number" href="#L25" aria-label="Line 25">25</a><code>def Specialises {τ K F : Type} [CommRing K] [CommRing F] (w : τ → K) (w&#x27; : τ → F) : Prop :=</code></li>
+<li id="L26"><a class="line-number" href="#L26" aria-label="Line 26">26</a><code>  ∀ f : MvPolynomial τ ℤ, aeval w f = 0 → aeval w&#x27; f = 0</code></li>
+<li id="L27"><a class="line-number" href="#L27" aria-label="Line 27">27</a><code> </code></li>
+<li id="L28"><a class="line-number" href="#L28" aria-label="Line 28">28</a><code>end Arithmetic.VojtaInequality.EffectiveForm</code></li>
+<li id="L29"><a class="line-number" href="#L29" aria-label="Line 29">29</a><code> </code></li>
+<li id="L30"><a class="line-number" href="#L30" aria-label="Line 30">30</a><code>namespace Arithmetic.VojtaInequality.SchemeSetting</code></li>
+<li id="L31"><a class="line-number" href="#L31" aria-label="Line 31">31</a><code> </code></li>
+<li id="L32"><a class="line-number" href="#L32" aria-label="Line 32">32</a><code>open MvPolynomial</code></li>
+<li id="L33"><a class="line-number" href="#L33" aria-label="Line 33">33</a><code> </code></li>
+<li id="L34"><a class="line-number" href="#L34" aria-label="Line 34">34</a><code>variable (k : Type) {K : Type} [Field k] [Field K] [Algebra k K]</code></li>
+<li id="L35"><a class="line-number" href="#L35" aria-label="Line 35">35</a><code> </code></li>
+<li id="L36"><a class="line-number" href="#L36" aria-label="Line 36">36</a><code>noncomputable def wedgeD (n : ℕ) (z : Fin n → K) : ⋀[K]^n (Ω[K⁄k]) :=</code></li>
+<li id="L37"><a class="line-number" href="#L37" aria-label="Line 37">37</a><code>  exteriorPower.ιMulti K n fun i =&gt; KaehlerDifferential.D k K (z i)</code></li>
+<li id="L38"><a class="line-number" href="#L38" aria-label="Line 38">38</a><code> </code></li>
+<li id="L39"><a class="line-number" href="#L39" aria-label="Line 39">39</a><code>variable (K) in</code></li>
+<li id="L40"><a class="line-number" href="#L40" aria-label="Line 40">40</a><code>abbrev PluriForm (n m : ℕ) : Type := TensorPower K m (⋀[K]^n (Ω[K⁄k]))</code></li>
+<li id="L41"><a class="line-number" href="#L41" aria-label="Line 41">41</a><code> </code></li>
+<li id="L42"><a class="line-number" href="#L42" aria-label="Line 42">42</a><code>def IsRegularOn (n m : ℕ) (S : Set K) (ω : PluriForm k K n m) : Prop :=</code></li>
+<li id="L43"><a class="line-number" href="#L43" aria-label="Line 43">43</a><code>  ∃ (t : ℕ) (c : Fin t → K) (z : Fin t → Fin m → Fin n → K), (∀ a, c a ∈ S) ∧</code></li>
+<li id="L44"><a class="line-number" href="#L44" aria-label="Line 44">44</a><code>    (∀ a e i, z a e i ∈ S) ∧</code></li>
+<li id="L45"><a class="line-number" href="#L45" aria-label="Line 45">45</a><code>      ω = ∑ a, c a • (PiTensorProduct.tprod K fun e =&gt; wedgeD k n (z a e) : PluriForm k K n m)</code></li>
+<li id="L46"><a class="line-number" href="#L46" aria-label="Line 46">46</a><code> </code></li>
+<li id="L47"><a class="line-number" href="#L47" aria-label="Line 47">47</a><code>variable (K) in</code></li>
+<li id="L48"><a class="line-number" href="#L48" aria-label="Line 48">48</a><code>def HasTrdeg (n : ℕ) : Prop := ∃ s : Fin n → K, IsTranscendenceBasis k s</code></li>
+<li id="L49"><a class="line-number" href="#L49" aria-label="Line 49">49</a><code> </code></li>
+<li id="L50"><a class="line-number" href="#L50" aria-label="Line 50">50</a><code>def IsDivisorial (n : ℕ) (O : ValuationSubring K) : Prop :=</code></li>
+<li id="L51"><a class="line-number" href="#L51" aria-label="Line 51">51</a><code>  (∀ a : k, algebraMap k K a ∈ O) ∧ O ≠ ⊤ ∧ ∃ z : Fin (n - 1) → K, (∀ i, z i ∈ O) ∧</code></li>
+<li id="L52"><a class="line-number" href="#L52" aria-label="Line 52">52</a><code>    ∀ P : MvPolynomial (Fin (n - 1)) k, P ≠ 0 → O.valuation (aeval z P) = 1</code></li>
+<li id="L53"><a class="line-number" href="#L53" aria-label="Line 53">53</a><code> </code></li>
+<li id="L54"><a class="line-number" href="#L54" aria-label="Line 54">54</a><code>def IndependentRatios (n m : ℕ) (ω : Fin (n + 1) → PluriForm k K n m) : Prop :=</code></li>
+<li id="L55"><a class="line-number" href="#L55" aria-label="Line 55">55</a><code>  ω 0 ≠ 0 ∧ ∃ g : Fin n → K, AlgebraicIndependent k g ∧ ∀ i, ω i.succ = g i • ω 0</code></li>
+<li id="L56"><a class="line-number" href="#L56" aria-label="Line 56">56</a><code> </code></li>
+<li id="L57"><a class="line-number" href="#L57" aria-label="Line 57">57</a><code>variable (K) in</code></li>
+<li id="L58"><a class="line-number" href="#L58" aria-label="Line 58">58</a><code>def IsGeneralType (n : ℕ) : Prop :=</code></li>
+<li id="L59"><a class="line-number" href="#L59" aria-label="Line 59">59</a><code>  HasTrdeg k K n ∧ ∃ (m : ℕ) (ω : Fin (n + 1) → PluriForm k K n m), IndependentRatios k n m ω ∧</code></li>
+<li id="L60"><a class="line-number" href="#L60" aria-label="Line 60">60</a><code>    ∀ i (O : ValuationSubring K), IsDivisorial k n O → IsRegularOn k n m (O : Set K) (ω i)</code></li>
+<li id="L61"><a class="line-number" href="#L61" aria-label="Line 61">61</a><code> </code></li>
+<li id="L62"><a class="line-number" href="#L62" aria-label="Line 62">62</a><code>end Arithmetic.VojtaInequality.SchemeSetting</code></li>
+<li id="L63"><a class="line-number" href="#L63" aria-label="Line 63">63</a><code> </code></li>
+<li id="L64"><a class="line-number" href="#L64" aria-label="Line 64">64</a><code>namespace AbcStatement</code></li>
+<li id="L65"><a class="line-number" href="#L65" aria-label="Line 65">65</a><code> </code></li>
+<li id="L66"><a class="line-number" href="#L66" aria-label="Line 66">66</a><code>open NumberField Height IsDedekindDomain Real Module MvPolynomial</code></li>
+<li id="L67"><a class="line-number" href="#L67" aria-label="Line 67">67</a><code> </code></li>
+<li id="L68"><a class="line-number" href="#L68" aria-label="Line 68">68</a><code>structure Pair : Type 1 where</code></li>
+<li id="L69"><a class="line-number" href="#L69" aria-label="Line 69">69</a><code>  K : Type</code></li>
+<li id="L70"><a class="line-number" href="#L70" aria-label="Line 70">70</a><code>  [field : Field K]</code></li>
+<li id="L71"><a class="line-number" href="#L71" aria-label="Line 71">71</a><code>  [charZero : CharZero K]</code></li>
+<li id="L72"><a class="line-number" href="#L72" aria-label="Line 72">72</a><code>  M : ℕ</code></li>
+<li id="L73"><a class="line-number" href="#L73" aria-label="Line 73">73</a><code>  x : Fin (M + 1) → K</code></li>
+<li id="L74"><a class="line-number" href="#L74" aria-label="Line 74">74</a><code>  x_zero : x 0 = 1</code></li>
+<li id="L75"><a class="line-number" href="#L75" aria-label="Line 75">75</a><code>  x_ne : ∀ b, x b ≠ 0</code></li>
+<li id="L76"><a class="line-number" href="#L76" aria-label="Line 76">76</a><code>  adjoin_x : IntermediateField.adjoin ℚ (Set.range x) = ⊤</code></li>
+<li id="L77"><a class="line-number" href="#L77" aria-label="Line 77">77</a><code>  n : ℕ</code></li>
+<li id="L78"><a class="line-number" href="#L78" aria-label="Line 78">78</a><code>  der : Basis (Fin n) K (Derivation ℚ K K)</code></li>
+<li id="L79"><a class="line-number" href="#L79" aria-label="Line 79">79</a><code>  r : ℕ</code></li>
+<li id="L80"><a class="line-number" href="#L80" aria-label="Line 80">80</a><code>  g : Fin r → MvPolynomial (Fin (M + 1)) ℤ</code></li>
+<li id="L81"><a class="line-number" href="#L81" aria-label="Line 81">81</a><code>  deg : Fin r → ℕ</code></li>
+<li id="L82"><a class="line-number" href="#L82" aria-label="Line 82">82</a><code>  homogeneous : ∀ j, (g j).IsHomogeneous (deg j)</code></li>
+<li id="L83"><a class="line-number" href="#L83" aria-label="Line 83">83</a><code>  proper : ∃ j, aeval x (g j) ≠ 0</code></li>
+<li id="L84"><a class="line-number" href="#L84" aria-label="Line 84">84</a><code> </code></li>
+<li id="L85"><a class="line-number" href="#L85" aria-label="Line 85">85</a><code>attribute [instance] Pair.field Pair.charZero</code></li>
+<li id="L86"><a class="line-number" href="#L86" aria-label="Line 86">86</a><code> </code></li>
+<li id="L87"><a class="line-number" href="#L87" aria-label="Line 87">87</a><code>namespace Pair</code></li>
+<li id="L88"><a class="line-number" href="#L88" aria-label="Line 88">88</a><code> </code></li>
+<li id="L89"><a class="line-number" href="#L89" aria-label="Line 89">89</a><code>variable (P : Pair)</code></li>
+<li id="L90"><a class="line-number" href="#L90" aria-label="Line 90">90</a><code> </code></li>
+<li id="L91"><a class="line-number" href="#L91" aria-label="Line 91">91</a><code>def chart (b : Fin (P.M + 1)) : Subalgebra ℚ P.K := Algebra.adjoin ℚ (Set.range fun i =&gt; P.x i / P.x b)</code></li>
+<li id="L92"><a class="line-number" href="#L92" aria-label="Line 92">92</a><code> </code></li>
+<li id="L93"><a class="line-number" href="#L93" aria-label="Line 93">93</a><code>def RegularAt (b : Fin (P.M + 1)) (q : PrimeSpectrum (P.chart b)) (y : P.K) : Prop :=</code></li>
+<li id="L94"><a class="line-number" href="#L94" aria-label="Line 94">94</a><code>  ∃ s : P.chart b, s ∉ q.asIdeal ∧ (s : P.K) * y ∈ P.chart b</code></li>
+<li id="L95"><a class="line-number" href="#L95" aria-label="Line 95">95</a><code> </code></li>
+<li id="L96"><a class="line-number" href="#L96" aria-label="Line 96">96</a><code>def UnitOff (b : Fin (P.M + 1)) (q : PrimeSpectrum (P.chart b)) (u : P.K) : Prop :=</code></li>
+<li id="L97"><a class="line-number" href="#L97" aria-label="Line 97">97</a><code>  u ≠ 0 ∧ ∀ j, ∃ N : ℕ, P.RegularAt b q (aeval (fun i =&gt; P.x i / P.x b) (P.g j) ^ N * u) ∧</code></li>
+<li id="L98"><a class="line-number" href="#L98" aria-label="Line 98">98</a><code>    P.RegularAt b q (aeval (fun i =&gt; P.x i / P.x b) (P.g j) ^ N * u⁻¹)</code></li>
+<li id="L99"><a class="line-number" href="#L99" aria-label="Line 99">99</a><code> </code></li>
+<li id="L100"><a class="line-number" href="#L100" aria-label="Line 100">100</a><code>noncomputable def logJacobian (u : Fin P.n → P.K) : P.K := (Matrix.of fun i j =&gt; P.der j (u i) / u i).det</code></li>
+<li id="L101"><a class="line-number" href="#L101" aria-label="Line 101">101</a><code> </code></li>
+<li id="L102"><a class="line-number" href="#L102" aria-label="Line 102">102</a><code>def IsLogForm (m k : ℕ) (f : P.K) : Prop :=</code></li>
+<li id="L103"><a class="line-number" href="#L103" aria-label="Line 103">103</a><code>  ∀ b q, ∃ (t : ℕ) (c : Fin t → P.K) (u : Fin t → Fin m → Fin P.n → P.K),</code></li>
+<li id="L104"><a class="line-number" href="#L104" aria-label="Line 104">104</a><code>    (∀ a, P.RegularAt b q (c a)) ∧ (∀ a e i, P.UnitOff b q (u a e i)) ∧</code></li>
+<li id="L105"><a class="line-number" href="#L105" aria-label="Line 105">105</a><code>      f / P.x b ^ k = ∑ a, c a * ∏ e, P.logJacobian (u a e)</code></li>
+<li id="L106"><a class="line-number" href="#L106" aria-label="Line 106">106</a><code> </code></li>
+<li id="L107"><a class="line-number" href="#L107" aria-label="Line 107">107</a><code>noncomputable def truncCount {F : Type} [Field F] [NumberField F] (y : Fin (P.M + 1) → F) : ℝ :=</code></li>
+<li id="L108"><a class="line-number" href="#L108" aria-label="Line 108">108</a><code>  (∑ᶠ (v : HeightOneSpectrum (𝓞 F))</code></li>
+<li id="L109"><a class="line-number" href="#L109" aria-label="Line 109">109</a><code>    (_ : ∀ j, ∃ b, v.valuation F (aeval y (P.g j)) &lt; v.valuation F (y b) ^ P.deg j),</code></li>
+<li id="L110"><a class="line-number" href="#L110" aria-label="Line 110">110</a><code>      log (Ideal.absNorm v.asIdeal)) / finrank ℚ F</code></li>
+<li id="L111"><a class="line-number" href="#L111" aria-label="Line 111">111</a><code> </code></li>
+<li id="L112"><a class="line-number" href="#L112" aria-label="Line 112">112</a><code>end Pair</code></li>
+<li id="L113"><a class="line-number" href="#L113" aria-label="Line 113">113</a><code> </code></li>
+<li id="L114"><a class="line-number" href="#L114" aria-label="Line 114">114</a><code>end AbcStatement</code></li>
+<li id="L115"><a class="line-number" href="#L115" aria-label="Line 115">115</a><code> </code></li>
+<li id="L116"><a class="line-number" href="#L116" aria-label="Line 116">116</a><code>noncomputable section</code></li>
+<li id="L117"><a class="line-number" href="#L117" aria-label="Line 117">117</a><code> </code></li>
+<li id="L118"><a class="line-number" href="#L118" aria-label="Line 118">118</a><code>namespace Arithmetic.VojtaInequality.EffectiveForm</code></li>
+<li id="L119"><a class="line-number" href="#L119" aria-label="Line 119">119</a><code> </code></li>
+<li id="L120"><a class="line-number" href="#L120" aria-label="Line 120">120</a><code>open AbcStatement NumberField Height MvPolynomial Module</code></li>
+<li id="L121"><a class="line-number" href="#L121" aria-label="Line 121">121</a><code> </code></li>
+<li id="L122"><a class="line-number" href="#L122" aria-label="Line 122">122</a><code>def PairBounded (g : ℕ) (P : Pair) (T : Fin P.n → Fin (P.M + 1)) : Prop :=</code></li>
+<li id="L123"><a class="line-number" href="#L123" aria-label="Line 123">123</a><code>  P.M + P.r ≤ g ∧ AlgebraicIndependent ℚ (P.x ∘ T) ∧ (∀ b, AlgOfSize g (P.x ∘ T) (P.x b)) ∧ ∀ j, Bounded g (P.g j)</code></li>
+<li id="L124"><a class="line-number" href="#L124" aria-label="Line 124">124</a><code> </code></li>
+<li id="L125"><a class="line-number" href="#L125" aria-label="Line 125">125</a><code>end Arithmetic.VojtaInequality.EffectiveForm</code></li>
+<li id="L126"><a class="line-number" href="#L126" aria-label="Line 126">126</a><code> </code></li>
+<li id="L127"><a class="line-number" href="#L127" aria-label="Line 127">127</a><code>end</code></li>
+<li id="L128"><a class="line-number" href="#L128" aria-label="Line 128">128</a><code> </code></li>
+<li id="L129"><a class="line-number" href="#L129" aria-label="Line 129">129</a><code>noncomputable section</code></li>
+<li id="L130"><a class="line-number" href="#L130" aria-label="Line 130">130</a><code> </code></li>
+<li id="L131"><a class="line-number" href="#L131" aria-label="Line 131">131</a><code>namespace Arithmetic.ExplicitHeights</code></li>
+<li id="L132"><a class="line-number" href="#L132" aria-label="Line 132">132</a><code> </code></li>
+<li id="L133"><a class="line-number" href="#L133" aria-label="Line 133">133</a><code>open AbcStatement NumberField Height MvPolynomial Module Arithmetic.VojtaInequality Arithmetic.VojtaInequality.EffectiveForm</code></li>
+<li id="L134"><a class="line-number" href="#L134" aria-label="Line 134">134</a><code> </code></li>
+<li id="L135"><a class="line-number" href="#L135" aria-label="Line 135">135</a><code>def FormsBounded (g : ℕ) (P : Pair) (T : Fin P.n → Fin (P.M + 1)) (m k : ℕ) {N : ℕ} (f : Fin N → P.K) : Prop :=</code></li>
+<li id="L136"><a class="line-number" href="#L136" aria-label="Line 136">136</a><code>  PairBounded g P T ∧ m + k + N ≤ g ∧ ∀ i, QuotOfSize g P.x (f i / P.logJacobian (P.x ∘ T) ^ m)</code></li>
+<li id="L137"><a class="line-number" href="#L137" aria-label="Line 137">137</a><code> </code></li>
+<li id="L138"><a class="line-number" href="#L138" aria-label="Line 138">138</a><code>def LangBound (Q : ℕ → ∀ (P : Pair) (_ : ℕ), (Fin (P.n + 1) → P.K) → Prop) (A : ℕ → ℕ) (e : ℕ → ℕ → ℕ)</code></li>
+<li id="L139"><a class="line-number" href="#L139" aria-label="Line 139">139</a><code>    (err : ℕ → ℕ → ℝ → ℝ) : Prop :=</code></li>
+<li id="L140"><a class="line-number" href="#L140" aria-label="Line 140">140</a><code>  ∀ (g : ℕ) (P : Pair) (T : Fin P.n → Fin (P.M + 1)) (m : ℕ) (f : Fin (P.n + 1) → P.K), FormsBounded g P T m 0 f →</code></li>
+<li id="L141"><a class="line-number" href="#L141" aria-label="Line 141">141</a><code>    Q g P m f → (AlgebraicIndependent ℚ fun i : Fin P.n =&gt; f i.succ / f 0) →</code></li>
+<li id="L142"><a class="line-number" href="#L142" aria-label="Line 142">142</a><code>    ∀ (F : Type) [Field F] [NumberField F] (y : Fin (P.M + 1) → F), Specialises P.x y →</code></li>
+<li id="L143"><a class="line-number" href="#L143" aria-label="Line 143">143</a><code>      Exceptional (e g (finrank ℚ F)) (y ∘ T) ∨</code></li>
+<li id="L144"><a class="line-number" href="#L144" aria-label="Line 144">144</a><code>        logHeight y / finrank ℚ F ≤ A g * P.truncCount y + err g (finrank ℚ F) (Real.log |(discr F : ℝ)|)</code></li>
+<li id="L145"><a class="line-number" href="#L145" aria-label="Line 145">145</a><code> </code></li>
+<li id="L146"><a class="line-number" href="#L146" aria-label="Line 146">146</a><code>end Arithmetic.ExplicitHeights</code></li>
+<li id="L147"><a class="line-number" href="#L147" aria-label="Line 147">147</a><code> </code></li>
+<li id="L148"><a class="line-number" href="#L148" aria-label="Line 148">148</a><code>end</code></li>
+<li id="L149"><a class="line-number" href="#L149" aria-label="Line 149">149</a><code> </code></li>
+<li id="L150"><a class="line-number" href="#L150" aria-label="Line 150">150</a><code>noncomputable section</code></li>
+<li id="L151"><a class="line-number" href="#L151" aria-label="Line 151">151</a><code> </code></li>
+<li id="L152"><a class="line-number" href="#L152" aria-label="Line 152">152</a><code>namespace Arithmetic.DivisorialModels</code></li>
+<li id="L153"><a class="line-number" href="#L153" aria-label="Line 153">153</a><code> </code></li>
+<li id="L154"><a class="line-number" href="#L154" aria-label="Line 154">154</a><code>open AbcStatement NumberField Height MvPolynomial Module Arithmetic.VojtaInequality Arithmetic.VojtaInequality.EffectiveForm Arithmetic.VojtaInequality.SchemeSetting Arithmetic.ExplicitHeights</code></li>
+<li id="L155"><a class="line-number" href="#L155" aria-label="Line 155">155</a><code> </code></li>
+<li id="L156"><a class="line-number" href="#L156" aria-label="Line 156">156</a><code>def IsDivisorialForm (P : Pair) (m k : ℕ) (f : P.K) : Prop :=</code></li>
+<li id="L157"><a class="line-number" href="#L157" aria-label="Line 157">157</a><code>  ∀ (O : ValuationSubring P.K) (b : Fin (P.M + 1)), IsDivisorial ℚ P.n O → (∀ i, P.x i / P.x b ∈ O) →</code></li>
+<li id="L158"><a class="line-number" href="#L158" aria-label="Line 158">158</a><code>    ∃ u : Fin P.n → P.K, P.logJacobian u ≠ 0 ∧ f / (P.x b ^ k * P.logJacobian u ^ m) ∈ O ∧</code></li>
+<li id="L159"><a class="line-number" href="#L159" aria-label="Line 159">159</a><code>      ((∃ j, O.valuation (aeval (fun i =&gt; P.x i / P.x b) (P.g j)) = 1) → ∀ l, O.valuation (u l) = 1)</code></li>
+<li id="L160"><a class="line-number" href="#L160" aria-label="Line 160">160</a><code> </code></li>
+<li id="L161"><a class="line-number" href="#L161" aria-label="Line 161">161</a><code>variable (G : ℕ → ℕ)</code></li>
+<li id="L162"><a class="line-number" href="#L162" aria-label="Line 162">162</a><code> </code></li>
+<li id="L163"><a class="line-number" href="#L163" aria-label="Line 163">163</a><code>def LangVojtaWith : Prop :=</code></li>
+<li id="L164"><a class="line-number" href="#L164" aria-label="Line 164">164</a><code>  LangBound (fun _ P m f =&gt; ∀ i, IsDivisorialForm P m 0 (f i)) G (fun g _ =&gt; G g) fun g d L =&gt; G (g + d) * (1 + L)</code></li>
+<li id="L165"><a class="line-number" href="#L165" aria-label="Line 165">165</a><code> </code></li>
+<li id="L166"><a class="line-number" href="#L166" aria-label="Line 166">166</a><code>end Arithmetic.DivisorialModels</code></li>
+<li id="L167"><a class="line-number" href="#L167" aria-label="Line 167">167</a><code> </code></li>
+<li id="L168"><a class="line-number" href="#L168" aria-label="Line 168">168</a><code>end</code></li>
+<li id="L169"><a class="line-number" href="#L169" aria-label="Line 169">169</a><code> </code></li>
+<li id="L170"><a class="line-number" href="#L170" aria-label="Line 170">170</a><code>noncomputable section</code></li>
+<li id="L171"><a class="line-number" href="#L171" aria-label="Line 171">171</a><code> </code></li>
+<li id="L172"><a class="line-number" href="#L172" aria-label="Line 172">172</a><code>namespace Arithmetic.HeightTransfer</code></li>
+<li id="L173"><a class="line-number" href="#L173" aria-label="Line 173">173</a><code> </code></li>
+<li id="L174"><a class="line-number" href="#L174" aria-label="Line 174">174</a><code>open MvPolynomial NumberField Module Height IsDedekindDomain VojtaInequality.SchemeSetting VojtaInequality.EffectiveForm</code></li>
+<li id="L175"><a class="line-number" href="#L175" aria-label="Line 175">175</a><code> </code></li>
+<li id="L176"><a class="line-number" href="#L176" aria-label="Line 176">176</a><code>structure Site (M : ℕ) : Type 1 where</code></li>
+<li id="L177"><a class="line-number" href="#L177" aria-label="Line 177">177</a><code>  K : Type</code></li>
+<li id="L178"><a class="line-number" href="#L178" aria-label="Line 178">178</a><code>  [field : Field K]</code></li>
+<li id="L179"><a class="line-number" href="#L179" aria-label="Line 179">179</a><code>  [charZero : CharZero K]</code></li>
+<li id="L180"><a class="line-number" href="#L180" aria-label="Line 180">180</a><code>  n : ℕ</code></li>
+<li id="L181"><a class="line-number" href="#L181" aria-label="Line 181">181</a><code>  x : Fin (M + 1) → K</code></li>
+<li id="L182"><a class="line-number" href="#L182" aria-label="Line 182">182</a><code>  T : Fin n → Fin (M + 1)</code></li>
+<li id="L183"><a class="line-number" href="#L183" aria-label="Line 183">183</a><code>  D : Basis (Fin n) K (Derivation ℚ K K)</code></li>
+<li id="L184"><a class="line-number" href="#L184" aria-label="Line 184">184</a><code>  one : x 0 = 1</code></li>
+<li id="L185"><a class="line-number" href="#L185" aria-label="Line 185">185</a><code>  top : IntermediateField.adjoin ℚ (Set.range x) = ⊤</code></li>
+<li id="L186"><a class="line-number" href="#L186" aria-label="Line 186">186</a><code>  basis : IsTranscendenceBasis ℚ (x ∘ T)</code></li>
+<li id="L187"><a class="line-number" href="#L187" aria-label="Line 187">187</a><code>  dual : ∀ i j, D i (x (T j)) = if i = j then 1 else 0</code></li>
+<li id="L188"><a class="line-number" href="#L188" aria-label="Line 188">188</a><code> </code></li>
+<li id="L189"><a class="line-number" href="#L189" aria-label="Line 189">189</a><code>attribute [instance] Site.field Site.charZero</code></li>
+<li id="L190"><a class="line-number" href="#L190" aria-label="Line 190">190</a><code> </code></li>
+<li id="L191"><a class="line-number" href="#L191" aria-label="Line 191">191</a><code>variable {M r : ℕ}</code></li>
+<li id="L192"><a class="line-number" href="#L192" aria-label="Line 192">192</a><code> </code></li>
+<li id="L193"><a class="line-number" href="#L193" aria-label="Line 193">193</a><code>def Site.Size (X : Site M) (g : ℕ) : Prop := ∀ b, AlgOfSize g (X.x ∘ X.T) (X.x b)</code></li>
+<li id="L194"><a class="line-number" href="#L194" aria-label="Line 194">194</a><code> </code></li>
+<li id="L195"><a class="line-number" href="#L195" aria-label="Line 195">195</a><code>def Site.volume (X : Site M) (u : Fin X.n → X.K) : X.K := (Matrix.of fun i j =&gt; X.D j (u i) / u i).det</code></li>
+<li id="L196"><a class="line-number" href="#L196" aria-label="Line 196">196</a><code> </code></li>
+<li id="L197"><a class="line-number" href="#L197" aria-label="Line 197">197</a><code>def Site.IsSection (X : Site M) (B : Fin r → MvPolynomial (Fin (M + 1)) ℤ) (m k : ℕ) (f : X.K) : Prop :=</code></li>
+<li id="L198"><a class="line-number" href="#L198" aria-label="Line 198">198</a><code>  ∀ (O : ValuationSubring X.K) (b : Fin (M + 1)), IsDivisorial ℚ X.n O → X.x b ≠ 0 → (∀ i, X.x i / X.x b ∈ O) →</code></li>
+<li id="L199"><a class="line-number" href="#L199" aria-label="Line 199">199</a><code>    ∃ u : Fin X.n → X.K, X.volume u ≠ 0 ∧ f / (X.x b ^ k * X.volume u ^ m) ∈ O ∧</code></li>
+<li id="L200"><a class="line-number" href="#L200" aria-label="Line 200">200</a><code>      ((∃ j, O.valuation (aeval (fun i =&gt; X.x i / X.x b) (B j)) = 1) → ∀ l, O.valuation (u l) = 1)</code></li>
+<li id="L201"><a class="line-number" href="#L201" aria-label="Line 201">201</a><code> </code></li>
+<li id="L202"><a class="line-number" href="#L202" aria-label="Line 202">202</a><code>def count (B : Fin r → MvPolynomial (Fin (M + 1)) ℤ) (e : Fin r → ℕ) {F : Type} [Field F] [NumberField F]</code></li>
+<li id="L203"><a class="line-number" href="#L203" aria-label="Line 203">203</a><code>    (y : Fin (M + 1) → F) : ℝ :=</code></li>
+<li id="L204"><a class="line-number" href="#L204" aria-label="Line 204">204</a><code>  ∑ᶠ (v : HeightOneSpectrum (𝓞 F)) (_ : ∀ j, ∃ b, v.valuation F (aeval y (B j)) &lt; v.valuation F (y b) ^ e j),</code></li>
+<li id="L205"><a class="line-number" href="#L205" aria-label="Line 205">205</a><code>    Real.log (Ideal.absNorm v.asIdeal)</code></li>
+<li id="L206"><a class="line-number" href="#L206" aria-label="Line 206">206</a><code> </code></li>
+<li id="L207"><a class="line-number" href="#L207" aria-label="Line 207">207</a><code>def Data (g : ℕ) (B : Fin r → MvPolynomial (Fin (M + 1)) ℤ) (e : Fin r → ℕ) {N : ℕ}</code></li>
+<li id="L208"><a class="line-number" href="#L208" aria-label="Line 208">208</a><code>    (p : Fin N → MvPolynomial (Fin (M + 1)) ℤ) : Prop :=</code></li>
+<li id="L209"><a class="line-number" href="#L209" aria-label="Line 209">209</a><code>  M + r + N ≤ g ∧ (∀ j, (B j).IsHomogeneous (e j) ∧ Bounded g (B j)) ∧ ∀ i, Bounded g (p i)</code></li>
+<li id="L210"><a class="line-number" href="#L210" aria-label="Line 210">210</a><code> </code></li>
+<li id="L211"><a class="line-number" href="#L211" aria-label="Line 211">211</a><code>end Arithmetic.HeightTransfer</code></li>
+<li id="L212"><a class="line-number" href="#L212" aria-label="Line 212">212</a><code> </code></li>
+<li id="L213"><a class="line-number" href="#L213" aria-label="Line 213">213</a><code>end</code></li>
+<li id="L214"><a class="line-number" href="#L214" aria-label="Line 214">214</a><code> </code></li>
+<li id="L215"><a class="line-number" href="#L215" aria-label="Line 215">215</a><code>namespace Arithmetic.Hyperbolic</code></li>
+<li id="L216"><a class="line-number" href="#L216" aria-label="Line 216">216</a><code> </code></li>
+<li id="L217"><a class="line-number" href="#L217" aria-label="Line 217">217</a><code>abbrev Space (n : ℕ) : Type := Fin n → ℂ</code></li>
+<li id="L218"><a class="line-number" href="#L218" aria-label="Line 218">218</a><code> </code></li>
+<li id="L219"><a class="line-number" href="#L219" aria-label="Line 219">219</a><code>end Arithmetic.Hyperbolic</code></li>
+<li id="L220"><a class="line-number" href="#L220" aria-label="Line 220">220</a><code> </code></li>
+<li id="L221"><a class="line-number" href="#L221" aria-label="Line 221">221</a><code>namespace Arithmetic.Hyperbolic</code></li>
+<li id="L222"><a class="line-number" href="#L222" aria-label="Line 222">222</a><code> </code></li>
+<li id="L223"><a class="line-number" href="#L223" aria-label="Line 223">223</a><code>def NoEntireCurve {N : ℕ} (S : Set (Space N)) : Prop := ∀ f : ℂ → Space N, Differentiable ℂ f → (∀ z, f z ∈ S) →</code></li>
+<li id="L224"><a class="line-number" href="#L224" aria-label="Line 224">224</a><code>  ∀ z w i j, f z i * f w j = f z j * f w i</code></li>
+<li id="L225"><a class="line-number" href="#L225" aria-label="Line 225">225</a><code> </code></li>
+<li id="L226"><a class="line-number" href="#L226" aria-label="Line 226">226</a><code>end Arithmetic.Hyperbolic</code></li>
+<li id="L227"><a class="line-number" href="#L227" aria-label="Line 227">227</a><code> </code></li>
+<li id="L228"><a class="line-number" href="#L228" aria-label="Line 228">228</a><code>noncomputable section</code></li>
+<li id="L229"><a class="line-number" href="#L229" aria-label="Line 229">229</a><code> </code></li>
+<li id="L230"><a class="line-number" href="#L230" aria-label="Line 230">230</a><code>open Metric Set Filter Topology</code></li>
+<li id="L231"><a class="line-number" href="#L231" aria-label="Line 231">231</a><code> </code></li>
+<li id="L232"><a class="line-number" href="#L232" aria-label="Line 232">232</a><code>namespace Arithmetic.Hyperbolic</code></li>
+<li id="L233"><a class="line-number" href="#L233" aria-label="Line 233">233</a><code> </code></li>
+<li id="L234"><a class="line-number" href="#L234" aria-label="Line 234">234</a><code>variable {N : ℕ}</code></li>
+<li id="L235"><a class="line-number" href="#L235" aria-label="Line 235">235</a><code> </code></li>
+<li id="L236"><a class="line-number" href="#L236" aria-label="Line 236">236</a><code>inductive Chain (S : Set (Space N)) : ℝ → Space N → Space N → Prop</code></li>
+<li id="L237"><a class="line-number" href="#L237" aria-label="Line 237">237</a><code>  | refl (p : Space N) (c : ℂ) : c ≠ 0 → Chain S 0 p (c • p)</code></li>
+<li id="L238"><a class="line-number" href="#L238" aria-label="Line 238">238</a><code>  | step (L : ℝ) (p : Space N) (X : ℂ → Space N) (a c : ℂ) : DifferentiableOn ℂ X (ball 0 1) →</code></li>
+<li id="L239"><a class="line-number" href="#L239" aria-label="Line 239">239</a><code>      (∀ z ∈ ball (0 : ℂ) 1, X z ∈ S) → ‖a‖ &lt; 1 → c ≠ 0 → Chain S L p (X 0) →</code></li>
+<li id="L240"><a class="line-number" href="#L240" aria-label="Line 240">240</a><code>        Chain S (L + Real.log ((1 + ‖a‖) / (1 - ‖a‖))) p (c • X a)</code></li>
+<li id="L241"><a class="line-number" href="#L241" aria-label="Line 241">241</a><code> </code></li>
+<li id="L242"><a class="line-number" href="#L242" aria-label="Line 242">242</a><code>def HyperbolicModulo (S Δ : Set (Space N)) : Prop := ∀ p ∈ S, ∀ q ∈ S, (∀ ε &gt; 0, ∃ L &lt; ε, Chain S L p q) →</code></li>
+<li id="L243"><a class="line-number" href="#L243" aria-label="Line 243">243</a><code>  (∃ c : ℂ, q = c • p) ∨ (p ∈ Δ ∧ q ∈ Δ)</code></li>
+<li id="L244"><a class="line-number" href="#L244" aria-label="Line 244">244</a><code> </code></li>
+<li id="L245"><a class="line-number" href="#L245" aria-label="Line 245">245</a><code>end Arithmetic.Hyperbolic</code></li>
+<li id="L246"><a class="line-number" href="#L246" aria-label="Line 246">246</a><code> </code></li>
+<li id="L247"><a class="line-number" href="#L247" aria-label="Line 247">247</a><code>end</code></li>
+<li id="L248"><a class="line-number" href="#L248" aria-label="Line 248">248</a><code> </code></li>
+<li id="L249"><a class="line-number" href="#L249" aria-label="Line 249">249</a><code>noncomputable section</code></li>
+<li id="L250"><a class="line-number" href="#L250" aria-label="Line 250">250</a><code> </code></li>
+<li id="L251"><a class="line-number" href="#L251" aria-label="Line 251">251</a><code>open MvPolynomial Arithmetic.VojtaInequality.SchemeSetting Filter CategoryTheory AlgebraicGeometry</code></li>
+<li id="L252"><a class="line-number" href="#L252" aria-label="Line 252">252</a><code> </code></li>
+<li id="L253"><a class="line-number" href="#L253" aria-label="Line 253">253</a><code>namespace Arithmetic.Hyperbolic.Log</code></li>
+<li id="L254"><a class="line-number" href="#L254" aria-label="Line 254">254</a><code> </code></li>
+<li id="L255"><a class="line-number" href="#L255" aria-label="Line 255">255</a><code>variable {k K : Type} [Field k] [Field K] [Algebra k K] {n N s : ℕ}</code></li>
+<li id="L256"><a class="line-number" href="#L256" aria-label="Line 256">256</a><code> </code></li>
+<li id="L257"><a class="line-number" href="#L257" aria-label="Line 257">257</a><code>def OffBoundary (g : Fin s → MvPolynomial (Fin N) k) (d : ℕ) (x : Fin N → K) (O : ValuationSubring K) : Prop :=</code></li>
+<li id="L258"><a class="line-number" href="#L258" aria-label="Line 258">258</a><code>  ∀ b, x b ≠ 0 → (∀ i, x i / x b ∈ O) → ∃ l, 1 ≤ O.valuation (aeval x (g l) / x b ^ d)</code></li>
+<li id="L259"><a class="line-number" href="#L259" aria-label="Line 259">259</a><code> </code></li>
+<li id="L260"><a class="line-number" href="#L260" aria-label="Line 260">260</a><code>def IsLogOn (g : Fin s → MvPolynomial (Fin N) k) (d : ℕ) (x : Fin N → K) (O : ValuationSubring K) {p m : ℕ}</code></li>
+<li id="L261"><a class="line-number" href="#L261" aria-label="Line 261">261</a><code>    (ω : PluriForm k K p m) : Prop := ∃ (t : ℕ) (c : Fin t → K) (z : Fin t → Fin m → Fin p → K), (∀ a, c a ∈ O) ∧</code></li>
+<li id="L262"><a class="line-number" href="#L262" aria-label="Line 262">262</a><code>  (∀ a e i, z a e i ≠ 0 ∧ (OffBoundary g d x O → O.valuation (z a e i) = 1)) ∧</code></li>
+<li id="L263"><a class="line-number" href="#L263" aria-label="Line 263">263</a><code>    ω = ∑ a, (c a / ∏ e, ∏ i, z a e i) • (PiTensorProduct.tprod K fun e =&gt; wedgeD k p (z a e) : PluriForm k K p m)</code></li>
+<li id="L264"><a class="line-number" href="#L264" aria-label="Line 264">264</a><code> </code></li>
+<li id="L265"><a class="line-number" href="#L265" aria-label="Line 265">265</a><code>def IsLogGeneralType (g : Fin s → MvPolynomial (Fin N) k) (d : ℕ) (x : Fin N → K) (n : ℕ) : Prop := HasTrdeg k K n ∧</code></li>
+<li id="L266"><a class="line-number" href="#L266" aria-label="Line 266">266</a><code>  ∃ (m : ℕ) (ω : Fin (n + 1) → PluriForm k K n m), IndependentRatios k n m ω ∧</code></li>
+<li id="L267"><a class="line-number" href="#L267" aria-label="Line 267">267</a><code>    ∀ i (O : ValuationSubring K), (∀ a : k, algebraMap k K a ∈ O) → IsLogOn g d x O (ω i)</code></li>
+<li id="L268"><a class="line-number" href="#L268" aria-label="Line 268">268</a><code> </code></li>
+<li id="L269"><a class="line-number" href="#L269" aria-label="Line 269">269</a><code>end Arithmetic.Hyperbolic.Log</code></li>
+<li id="L270"><a class="line-number" href="#L270" aria-label="Line 270">270</a><code> </code></li>
+<li id="L271"><a class="line-number" href="#L271" aria-label="Line 271">271</a><code>end</code></li>
+<li id="L272"><a class="line-number" href="#L272" aria-label="Line 272">272</a><code> </code></li>
+<li id="L273"><a class="line-number" href="#L273" aria-label="Line 273">273</a><code>noncomputable section</code></li>
+<li id="L274"><a class="line-number" href="#L274" aria-label="Line 274">274</a><code> </code></li>
+<li id="L275"><a class="line-number" href="#L275" aria-label="Line 275">275</a><code>namespace Arithmetic.Brody</code></li>
+<li id="L276"><a class="line-number" href="#L276" aria-label="Line 276">276</a><code> </code></li>
+<li id="L277"><a class="line-number" href="#L277" aria-label="Line 277">277</a><code>open MvPolynomial NumberField Module Height IsDedekindDomain Filter VojtaInequality.EffectiveForm HeightTransfer Hyperbolic</code></li>
+<li id="L278"><a class="line-number" href="#L278" aria-label="Line 278">278</a><code> </code></li>
+<li id="L279"><a class="line-number" href="#L279" aria-label="Line 279">279</a><code>variable {M r s : ℕ}</code></li>
+<li id="L280"><a class="line-number" href="#L280" aria-label="Line 280">280</a><code> </code></li>
+<li id="L281"><a class="line-number" href="#L281" aria-label="Line 281">281</a><code>def value {R : Type} [CommRing R] (θ : R) (y : Fin (M + 1) → R) (P : MvPolynomial (Option (Fin (M + 1))) ℤ) : R :=</code></li>
+<li id="L282"><a class="line-number" href="#L282" aria-label="Line 282">282</a><code>  aeval (fun o : Option (Fin (M + 1)) =&gt; o.elim θ y) P</code></li>
+<li id="L283"><a class="line-number" href="#L283" aria-label="Line 283">283</a><code> </code></li>
+<li id="L284"><a class="line-number" href="#L284" aria-label="Line 284">284</a><code>def IsForm (g e : ℕ) (P : MvPolynomial (Option (Fin (M + 1))) ℤ) : Prop :=</code></li>
+<li id="L285"><a class="line-number" href="#L285" aria-label="Line 285">285</a><code>  P.IsWeightedHomogeneous (fun o =&gt; o.elim 0 fun _ =&gt; 1) e ∧ Bounded g P</code></li>
+<li id="L286"><a class="line-number" href="#L286" aria-label="Line 286">286</a><code> </code></li>
+<li id="L287"><a class="line-number" href="#L287" aria-label="Line 287">287</a><code>def cone {R : Type} [CommRing R] (θ : R) (E : Fin s → MvPolynomial (Option (Fin (M + 1))) ℤ)</code></li>
+<li id="L288"><a class="line-number" href="#L288" aria-label="Line 288">288</a><code>    (B : Fin r → MvPolynomial (Option (Fin (M + 1))) ℤ) : Set (Fin (M + 1) → R) :=</code></li>
+<li id="L289"><a class="line-number" href="#L289" aria-label="Line 289">289</a><code>  {y | y ≠ 0 ∧ (∀ i, value θ y (E i) = 0) ∧ ∃ j, value θ y (B j) ≠ 0}</code></li>
+<li id="L290"><a class="line-number" href="#L290" aria-label="Line 290">290</a><code> </code></li>
+<li id="L291"><a class="line-number" href="#L291" aria-label="Line 291">291</a><code>def boundary {F : Type} [Field F] [NumberField F] (θ : F) (B : Fin r → MvPolynomial (Option (Fin (M + 1))) ℤ)</code></li>
+<li id="L292"><a class="line-number" href="#L292" aria-label="Line 292">292</a><code>    (e : Fin r → ℕ) (y : Fin (M + 1) → F) : ℝ :=</code></li>
+<li id="L293"><a class="line-number" href="#L293" aria-label="Line 293">293</a><code>  ∑ᶠ (v : HeightOneSpectrum (𝓞 F)) (_ : ∀ j, ∃ b, v.valuation F (value θ y (B j)) &lt; v.valuation F (y b) ^ e j),</code></li>
+<li id="L294"><a class="line-number" href="#L294" aria-label="Line 294">294</a><code>    Real.log (Ideal.absNorm v.asIdeal)</code></li>
+<li id="L295"><a class="line-number" href="#L295" aria-label="Line 295">295</a><code> </code></li>
+<li id="L296"><a class="line-number" href="#L296" aria-label="Line 296">296</a><code>end Arithmetic.Brody</code></li>
+<li id="L297"><a class="line-number" href="#L297" aria-label="Line 297">297</a><code> </code></li>
+<li id="L298"><a class="line-number" href="#L298" aria-label="Line 298">298</a><code>end</code></li>
+<li id="L299"><a class="line-number" href="#L299" aria-label="Line 299">299</a><code> </code></li>
+<li id="L300"><a class="line-number" href="#L300" aria-label="Line 300">300</a><code>noncomputable section</code></li>
+<li id="L301"><a class="line-number" href="#L301" aria-label="Line 301">301</a><code> </code></li>
+<li id="L302"><a class="line-number" href="#L302" aria-label="Line 302">302</a><code>namespace Arithmetic.ProjectiveHeights</code></li>
+<li id="L303"><a class="line-number" href="#L303" aria-label="Line 303">303</a><code> </code></li>
+<li id="L304"><a class="line-number" href="#L304" aria-label="Line 304">304</a><code>open MvPolynomial NumberField Module Height VojtaInequality.SchemeSetting VojtaInequality.EffectiveForm HeightTransfer Hyperbolic Brody</code></li>
+<li id="L305"><a class="line-number" href="#L305" aria-label="Line 305">305</a><code> </code></li>
+<li id="L306"><a class="line-number" href="#L306" aria-label="Line 306">306</a><code>def zerosAt {M : ℕ} {R : Type} [CommRing R] (θ : R) (E : Set (MvPolynomial (Option (Fin (M + 1))) ℤ)) :</code></li>
+<li id="L307"><a class="line-number" href="#L307" aria-label="Line 307">307</a><code>    Set (Fin (M + 1) → R) := {y | y ≠ 0 ∧ ∀ P ∈ E, value θ y P = 0}</code></li>
+<li id="L308"><a class="line-number" href="#L308" aria-label="Line 308">308</a><code> </code></li>
+<li id="L309"><a class="line-number" href="#L309" aria-label="Line 309">309</a><code>variable (G : ℕ → ℕ)</code></li>
+<li id="L310"><a class="line-number" href="#L310" aria-label="Line 310">310</a><code> </code></li>
+<li id="L311"><a class="line-number" href="#L311" aria-label="Line 311">311</a><code>def LevelWith : Prop := ∀ (g M r m : ℕ) (B : Fin r → MvPolynomial (Fin (M + 1)) ℤ) (e : Fin r → ℕ) (X : Site M)</code></li>
+<li id="L312"><a class="line-number" href="#L312" aria-label="Line 312">312</a><code>  (f : Fin (X.n + 1) → X.K), Data g B e ![] → X.Size g → 0 &lt; m → m ≤ g → (∃ j, aeval X.x (B j) ≠ 0) →</code></li>
+<li id="L313"><a class="line-number" href="#L313" aria-label="Line 313">313</a><code>  (∀ i, X.IsSection B m 0 (f i)) → (AlgebraicIndependent ℚ fun i : Fin X.n =&gt; f i.succ / f 0) →</code></li>
+<li id="L314"><a class="line-number" href="#L314" aria-label="Line 314">314</a><code>  ∀ (F : Type) [Field F] [NumberField F] (y : Fin (M + 1) → F), Specialises X.x y → Exceptional (G g) (y ∘ X.T) ∨</code></li>
+<li id="L315"><a class="line-number" href="#L315" aria-label="Line 315">315</a><code>    logHeight y ≤ G g * count B e y + G (g + finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|)</code></li>
+<li id="L316"><a class="line-number" href="#L316" aria-label="Line 316">316</a><code> </code></li>
+<li id="L317"><a class="line-number" href="#L317" aria-label="Line 317">317</a><code>def GeneralWith : Prop := ∀ (g M : ℕ) (X : Site M), M ≤ g → X.Size g → IsGeneralType ℚ X.K X.n →</code></li>
+<li id="L318"><a class="line-number" href="#L318" aria-label="Line 318">318</a><code>  ∀ (F : Type) [Field F] [NumberField F] (y : Fin (M + 1) → F), Specialises X.x y → Exceptional (G g) (y ∘ X.T) ∨</code></li>
+<li id="L319"><a class="line-number" href="#L319" aria-label="Line 319">319</a><code>    logHeight y ≤ G (g + finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|)</code></li>
+<li id="L320"><a class="line-number" href="#L320" aria-label="Line 320">320</a><code> </code></li>
+<li id="L321"><a class="line-number" href="#L321" aria-label="Line 321">321</a><code>def SpecialWith : Prop := ∀ g M : ℕ, M ≤ g → ∀ (F : Type) [Field F] [NumberField F] (y : Fin (M + 1) → F), y 0 = 1 →</code></li>
+<li id="L322"><a class="line-number" href="#L322" aria-label="Line 322">322</a><code>  logHeight y ≤ G (g + finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|) ∨ ∃ X : Site M, 0 &lt; X.n ∧ X.Size (G g) ∧</code></li>
+<li id="L323"><a class="line-number" href="#L323" aria-label="Line 323">323</a><code>    Specialises X.x y ∧ (∀ ρ, Bounded g ρ → aeval y ρ = 0 → aeval X.x ρ = 0) ∧ ¬ IsGeneralType ℚ X.K X.n</code></li>
+<li id="L324"><a class="line-number" href="#L324" aria-label="Line 324">324</a><code> </code></li>
+<li id="L325"><a class="line-number" href="#L325" aria-label="Line 325">325</a><code>def HyperbolicWith : Prop := ∀ (g M : ℕ) (E : Set (MvPolynomial (Option (Fin (M + 1))) ℤ)), M ≤ g →</code></li>
+<li id="L326"><a class="line-number" href="#L326" aria-label="Line 326">326</a><code>  (∀ P ∈ E, ∃ a, IsForm g a P) → ∀ (F : Type) [Field F] [NumberField F] (σ : F →+* ℂ) (θ : F), Exceptional g ![θ] →</code></li>
+<li id="L327"><a class="line-number" href="#L327" aria-label="Line 327">327</a><code>    ∀ y ∈ zerosAt θ E, (NoEntireCurve (zerosAt (σ θ) E) ∨ ∃ (s a : ℕ) (h : MvPolynomial (Option (Fin (M + 1))) ℤ),</code></li>
+<li id="L328"><a class="line-number" href="#L328" aria-label="Line 328">328</a><code>      IsForm s a h ∧ value θ y h ≠ 0 ∧ HyperbolicModulo (zerosAt (σ θ) E) {x | value (σ θ) x h = 0}) →</code></li>
+<li id="L329"><a class="line-number" href="#L329" aria-label="Line 329">329</a><code>      logHeight y ≤ G (g + finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|)</code></li>
+<li id="L330"><a class="line-number" href="#L330" aria-label="Line 330">330</a><code> </code></li>
+<li id="L331"><a class="line-number" href="#L331" aria-label="Line 331">331</a><code>def Level : Prop := LevelWith fun g =&gt; ack 19 (g + 5)</code></li>
+<li id="L332"><a class="line-number" href="#L332" aria-label="Line 332">332</a><code> </code></li>
+<li id="L333"><a class="line-number" href="#L333" aria-label="Line 333">333</a><code>def General : Prop := GeneralWith fun g =&gt; ack 19 (g + 5)</code></li>
+<li id="L334"><a class="line-number" href="#L334" aria-label="Line 334">334</a><code> </code></li>
+<li id="L335"><a class="line-number" href="#L335" aria-label="Line 335">335</a><code>def Special : Prop := SpecialWith fun g =&gt; ack 21 (g + 5)</code></li>
+<li id="L336"><a class="line-number" href="#L336" aria-label="Line 336">336</a><code> </code></li>
+<li id="L337"><a class="line-number" href="#L337" aria-label="Line 337">337</a><code>def Hyperbolic : Prop := HyperbolicWith fun g =&gt; ack 21 (g + 6)</code></li>
+<li id="L338"><a class="line-number" href="#L338" aria-label="Line 338">338</a><code> </code></li>
+<li id="L339"><a class="line-number" href="#L339" aria-label="Line 339">339</a><code>end Arithmetic.ProjectiveHeights</code></li>
+<li id="L340"><a class="line-number" href="#L340" aria-label="Line 340">340</a><code> </code></li>
+<li id="L341"><a class="line-number" href="#L341" aria-label="Line 341">341</a><code>end</code></li>
+<li id="L342"><a class="line-number" href="#L342" aria-label="Line 342">342</a><code> </code></li>
+<li id="L343"><a class="line-number" href="#L343" aria-label="Line 343">343</a><code>noncomputable section</code></li>
+<li id="L344"><a class="line-number" href="#L344" aria-label="Line 344">344</a><code> </code></li>
+<li id="L345"><a class="line-number" href="#L345" aria-label="Line 345">345</a><code>namespace Arithmetic.LogarithmicHeights</code></li>
+<li id="L346"><a class="line-number" href="#L346" aria-label="Line 346">346</a><code> </code></li>
+<li id="L347"><a class="line-number" href="#L347" aria-label="Line 347">347</a><code>open MvPolynomial NumberField Module Height VojtaInequality.SchemeSetting VojtaInequality.EffectiveForm HeightTransfer Hyperbolic Brody</code></li>
+<li id="L348"><a class="line-number" href="#L348" aria-label="Line 348">348</a><code> </code></li>
+<li id="L349"><a class="line-number" href="#L349" aria-label="Line 349">349</a><code>def LogGeneral {M r : ℕ} (X : Site M) (B : Fin r → MvPolynomial (Fin (M + 1)) ℤ) (e : ℕ) : Prop :=</code></li>
+<li id="L350"><a class="line-number" href="#L350" aria-label="Line 350">350</a><code>  Log.IsLogGeneralType (fun j =&gt; map (algebraMap ℤ ℚ) (B j)) e X.x X.n</code></li>
+<li id="L351"><a class="line-number" href="#L351" aria-label="Line 351">351</a><code> </code></li>
+<li id="L352"><a class="line-number" href="#L352" aria-label="Line 352">352</a><code>variable (G : ℕ → ℕ)</code></li>
+<li id="L353"><a class="line-number" href="#L353" aria-label="Line 353">353</a><code> </code></li>
+<li id="L354"><a class="line-number" href="#L354" aria-label="Line 354">354</a><code>def GeneralWith : Prop := ∀ (g M r e : ℕ) (B : Fin r → MvPolynomial (Fin (M + 1)) ℤ) (X : Site M),</code></li>
+<li id="L355"><a class="line-number" href="#L355" aria-label="Line 355">355</a><code>  Data g B (fun _ =&gt; e) ![] → X.Size g → (∃ j, aeval X.x (B j) ≠ 0) → LogGeneral X B e →</code></li>
+<li id="L356"><a class="line-number" href="#L356" aria-label="Line 356">356</a><code>  ∀ (F : Type) [Field F] [NumberField F] (y : Fin (M + 1) → F), Specialises X.x y → Exceptional (G g) (y ∘ X.T) ∨</code></li>
+<li id="L357"><a class="line-number" href="#L357" aria-label="Line 357">357</a><code>    logHeight y ≤ G g * count B (fun _ =&gt; e) y + G (g + finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|)</code></li>
+<li id="L358"><a class="line-number" href="#L358" aria-label="Line 358">358</a><code> </code></li>
+<li id="L359"><a class="line-number" href="#L359" aria-label="Line 359">359</a><code>def SpecialWith : Prop := ∀ (g M r e : ℕ) (B : Fin r → MvPolynomial (Fin (M + 1)) ℤ), Data g B (fun _ =&gt; e) ![] →</code></li>
+<li id="L360"><a class="line-number" href="#L360" aria-label="Line 360">360</a><code>  ∀ (F : Type) [Field F] [NumberField F] (y : Fin (M + 1) → F), y 0 = 1 → (∃ j, aeval y (B j) ≠ 0) →</code></li>
+<li id="L361"><a class="line-number" href="#L361" aria-label="Line 361">361</a><code>    logHeight y ≤ G g * count B (fun _ =&gt; e) y + G (g + finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|) ∨</code></li>
+<li id="L362"><a class="line-number" href="#L362" aria-label="Line 362">362</a><code>      ∃ X : Site M, 0 &lt; X.n ∧ X.Size (G g) ∧ Specialises X.x y ∧</code></li>
+<li id="L363"><a class="line-number" href="#L363" aria-label="Line 363">363</a><code>        (∀ ρ, Bounded g ρ → aeval y ρ = 0 → aeval X.x ρ = 0) ∧ ¬ LogGeneral X B e</code></li>
+<li id="L364"><a class="line-number" href="#L364" aria-label="Line 364">364</a><code> </code></li>
+<li id="L365"><a class="line-number" href="#L365" aria-label="Line 365">365</a><code>def HyperbolicWith : Prop := ∀ (g M r s e a&#x27; t : ℕ) (E : Fin s → MvPolynomial (Option (Fin (M + 1))) ℤ) (a : Fin s → ℕ)</code></li>
+<li id="L366"><a class="line-number" href="#L366" aria-label="Line 366">366</a><code>  (B : Fin r → MvPolynomial (Option (Fin (M + 1))) ℤ) (h : MvPolynomial (Option (Fin (M + 1))) ℤ), M + r ≤ g →</code></li>
+<li id="L367"><a class="line-number" href="#L367" aria-label="Line 367">367</a><code>  (∀ i, IsForm g (a i) (E i)) → (∀ j, IsForm g e (B j)) → IsForm t a&#x27; h →</code></li>
+<li id="L368"><a class="line-number" href="#L368" aria-label="Line 368">368</a><code>  ∀ (F : Type) [Field F] [NumberField F] (σ : F →+* ℂ) (θ : 𝓞 F), Exceptional g ![(θ : F)] →</code></li>
+<li id="L369"><a class="line-number" href="#L369" aria-label="Line 369">369</a><code>    HyperbolicModulo (cone (σ θ) E B) {x | value (σ θ) x h = 0} → ∀ y ∈ cone (θ : F) E B, value (θ : F) y h ≠ 0 →</code></li>
+<li id="L370"><a class="line-number" href="#L370" aria-label="Line 370">370</a><code>      logHeight y ≤ G g * boundary (θ : F) B (fun _ =&gt; e) y + G (g + finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|)</code></li>
+<li id="L371"><a class="line-number" href="#L371" aria-label="Line 371">371</a><code> </code></li>
+<li id="L372"><a class="line-number" href="#L372" aria-label="Line 372">372</a><code>def General : Prop := GeneralWith fun g =&gt; ack 19 (g + 5)</code></li>
+<li id="L373"><a class="line-number" href="#L373" aria-label="Line 373">373</a><code> </code></li>
+<li id="L374"><a class="line-number" href="#L374" aria-label="Line 374">374</a><code>def Special : Prop := SpecialWith fun g =&gt; ack 21 (g + 5)</code></li>
+<li id="L375"><a class="line-number" href="#L375" aria-label="Line 375">375</a><code> </code></li>
+<li id="L376"><a class="line-number" href="#L376" aria-label="Line 376">376</a><code>def Hyperbolic : Prop := HyperbolicWith fun g =&gt; ack 21 (g + 5)</code></li>
+<li id="L377"><a class="line-number" href="#L377" aria-label="Line 377">377</a><code> </code></li>
+<li id="L378"><a class="line-number" href="#L378" aria-label="Line 378">378</a><code>end Arithmetic.LogarithmicHeights</code></li>
+<li id="L379"><a class="line-number" href="#L379" aria-label="Line 379">379</a><code> </code></li>
+<li id="L380"><a class="line-number" href="#L380" aria-label="Line 380">380</a><code>end</code></li>
+<li id="L381"><a class="line-number" href="#L381" aria-label="Line 381">381</a><code> </code></li>
+<li id="L382"><a class="line-number" href="#L382" aria-label="Line 382">382</a><code>namespace Arithmetic.VojtaInequality.SchemeSetting</code></li>
+<li id="L383"><a class="line-number" href="#L383" aria-label="Line 383">383</a><code> </code></li>
+<li id="L384"><a class="line-number" href="#L384" aria-label="Line 384">384</a><code>abbrev SearchProcedure : Type := List (Bool × List ℕ)</code></li>
+<li id="L385"><a class="line-number" href="#L385" aria-label="Line 385">385</a><code> </code></li>
+<li id="L386"><a class="line-number" href="#L386" aria-label="Line 386">386</a><code>namespace SearchProcedure</code></li>
+<li id="L387"><a class="line-number" href="#L387" aria-label="Line 387">387</a><code> </code></li>
+<li id="L388"><a class="line-number" href="#L388" aria-label="Line 388">388</a><code>def val {R : Type} [CommRing R] (x : ℕ → R) (p : SearchProcedure) : R :=</code></li>
+<li id="L389"><a class="line-number" href="#L389" aria-label="Line 389">389</a><code>  (p.map fun m =&gt; (if m.1 then -1 else 1) * (m.2.map x).prod).sum</code></li>
+<li id="L390"><a class="line-number" href="#L390" aria-label="Line 390">390</a><code> </code></li>
+<li id="L391"><a class="line-number" href="#L391" aria-label="Line 391">391</a><code>end SearchProcedure</code></li>
+<li id="L392"><a class="line-number" href="#L392" aria-label="Line 392">392</a><code> </code></li>
+<li id="L393"><a class="line-number" href="#L393" aria-label="Line 393">393</a><code>end Arithmetic.VojtaInequality.SchemeSetting</code></li>
+<li id="L394"><a class="line-number" href="#L394" aria-label="Line 394">394</a><code> </code></li>
+<li id="L395"><a class="line-number" href="#L395" aria-label="Line 395">395</a><code>namespace Arithmetic.SearchHeights</code></li>
+<li id="L396"><a class="line-number" href="#L396" aria-label="Line 396">396</a><code> </code></li>
+<li id="L397"><a class="line-number" href="#L397" aria-label="Line 397">397</a><code>open NumberField Module Height VojtaInequality.SchemeSetting</code></li>
+<li id="L398"><a class="line-number" href="#L398" aria-label="Line 398">398</a><code> </code></li>
+<li id="L399"><a class="line-number" href="#L399" aria-label="Line 399">399</a><code>def zerosOf {R : Type} [CommRing R] (θ : R) (N : ℕ) (G : List SearchProcedure) : Set (Fin N → R) :=</code></li>
+<li id="L400"><a class="line-number" href="#L400" aria-label="Line 400">400</a><code>  {y | ∀ c ∈ G, c.val ((θ :: List.ofFn y).getD · 0) = 0}</code></li>
+<li id="L401"><a class="line-number" href="#L401" aria-label="Line 401">401</a><code> </code></li>
+<li id="L402"><a class="line-number" href="#L402" aria-label="Line 402">402</a><code>def HyperbolicAlgorithm : Prop := ∃ f : (ℕ × SearchProcedure × List SearchProcedure × List SearchProcedure) × ℕ →. ℕ, Partrec f ∧</code></li>
+<li id="L403"><a class="line-number" href="#L403" aria-label="Line 403">403</a><code>  ∀ (N : ℕ) (w : SearchProcedure) (G H : List SearchProcedure) (θ : ℂ), Irreducible (w.val fun _ =&gt; (Polynomial.X : Polynomial ℚ)) →</code></li>
+<li id="L404"><a class="line-number" href="#L404" aria-label="Line 404">404</a><code>    w.val (fun _ =&gt; θ) = 0 → (∀ c : ℂ, ∀ y ∈ zerosOf θ N G, c • y ∈ zerosOf θ N G) →</code></li>
+<li id="L405"><a class="line-number" href="#L405" aria-label="Line 405">405</a><code>    (∀ c : ℂ, ∀ y ∈ zerosOf θ N H, c • y ∈ zerosOf θ N H) →</code></li>
+<li id="L406"><a class="line-number" href="#L406" aria-label="Line 406">406</a><code>    Hyperbolic.HyperbolicModulo (zerosOf θ N G \ {0}) (zerosOf θ N H) → ∀ d, ∃ C ∈ f ((N, w, G, H), d),</code></li>
+<li id="L407"><a class="line-number" href="#L407" aria-label="Line 407">407</a><code>      ∀ (F : Type) [Field F] [NumberField F] (t : F), finrank ℚ F = d → w.val (fun _ =&gt; t) = 0 →</code></li>
+<li id="L408"><a class="line-number" href="#L408" aria-label="Line 408">408</a><code>        ∀ y ∈ zerosOf t N G \ zerosOf t N H, logHeight y ≤ C * (1 + Real.log |(discr F : ℝ)|)</code></li>
+<li id="L409"><a class="line-number" href="#L409" aria-label="Line 409">409</a><code> </code></li>
+<li id="L410"><a class="line-number" href="#L410" aria-label="Line 410">410</a><code>end Arithmetic.SearchHeights</code></li>
+<li id="L411"><a class="line-number" href="#L411" aria-label="Line 411">411</a><code> </code></li>
+<li id="L412"><a class="line-number" href="#L412" aria-label="Line 412">412</a><code>def LogFormsAreDivisorial : Prop := ∀ (P : AbcStatement.Pair) (m k : ℕ) (f : P.K),</code></li>
+<li id="L413"><a class="line-number" href="#L413" aria-label="Line 413">413</a><code>  P.IsLogForm m k f → Arithmetic.DivisorialModels.IsDivisorialForm P m k f</code></li>
+<li id="L414"><a class="line-number" href="#L414" aria-label="Line 414">414</a><code> </code></li>
+<li id="L415"><a class="line-number" href="#L415" aria-label="Line 415">415</a><code>def WithForms : Prop :=</code></li>
+<li id="L416"><a class="line-number" href="#L416" aria-label="Line 416">416</a><code>  (Arithmetic.DivisorialModels.LangVojtaWith fun g =&gt; ack 17 (g + 5)) ∧ LogFormsAreDivisorial</code></li>
+<li id="L417"><a class="line-number" href="#L417" aria-label="Line 417">417</a><code> </code></li>
+<li id="L418"><a class="line-number" href="#L418" aria-label="Line 418">418</a><code>def FromEquations : Prop :=</code></li>
+<li id="L419"><a class="line-number" href="#L419" aria-label="Line 419">419</a><code>  Arithmetic.ProjectiveHeights.Level ∧ Arithmetic.ProjectiveHeights.General ∧ Arithmetic.ProjectiveHeights.Special ∧ Arithmetic.ProjectiveHeights.Hyperbolic ∧</code></li>
+<li id="L420"><a class="line-number" href="#L420" aria-label="Line 420">420</a><code>    Arithmetic.LogarithmicHeights.General ∧ Arithmetic.LogarithmicHeights.Special ∧ Arithmetic.LogarithmicHeights.Hyperbolic</code></li>
+<li id="L421"><a class="line-number" href="#L421" aria-label="Line 421">421</a><code> </code></li>
+<li id="L422"><a class="line-number" href="#L422" aria-label="Line 422">422</a><code>def ExplicitlyComputed : Prop := Arithmetic.SearchHeights.HyperbolicAlgorithm</code></li>
+<li id="L423"><a class="line-number" href="#L423" aria-label="Line 423">423</a><code> </code></li>
+<li id="L424"><a class="line-number" href="#L424" aria-label="Line 424">424</a><code>def Statement : Prop := WithForms ∧ FromEquations ∧ ExplicitlyComputed</code></li>
+<li id="L425"><a class="line-number" href="#L425" aria-label="Line 425">425</a><code> </code></li>
+<li id="L426"><a class="line-number" href="#L426" aria-label="Line 426">426</a><code>theorem statement : Statement := sorry</code></li>
+<li id="L427"><a class="line-number" href="#L427" aria-label="Line 427">427</a><code> </code></li>
+<li id="L428"><a class="line-number" href="#L428" aria-label="Line 428">428</a><code>end BombieriLangHeights</code></li></ol></div>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-mark" href="../index.html">ABC / Explained.</a>
+    <p>A local research notebook. Explanation review and mathematical proof are separate.</p>
+    <a href="../index.html#catalogue">Back to the archive <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

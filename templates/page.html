@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>${title}</title>
+  <link rel="stylesheet" href="${root}assets/site.css">
+  <script src="${root}assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="${root}index.html" aria-label="ABC Explained home">ABC <span>/</span> Explained.</a>
+      <nav aria-label="Main navigation">
+        <a href="${root}index.html#catalogue">Source archive</a>
+        <a href="${root}chapters/rational-abc.html">Read rational abc <span aria-hidden="true">↗</span></a>
+      </nav>
+      <span class="edition">Local pilot <span class="edition-dot" aria-hidden="true"></span></span>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+${body}
+  </main>
+  <footer class="site-footer">
+    <a class="footer-mark" href="${root}index.html">ABC / Explained.</a>
+    <p>A local research notebook. Explanation review and mathematical proof are separate.</p>
+    <a href="${root}index.html#catalogue">Back to the archive <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

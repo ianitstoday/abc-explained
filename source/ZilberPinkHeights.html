@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ZilberPinkHeights.lean · ABC, explained.</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../index.html" aria-label="ABC Explained home">ABC <span>/</span> Explained.</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#catalogue">Source archive</a>
+        <a href="../chapters/rational-abc.html">Read rational abc <span aria-hidden="true">↗</span></a>
+      </nav>
+      <span class="edition">Local pilot <span class="edition-dot" aria-hidden="true"></span></span>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+<header class="hero source-header"><p class="eyebrow">Pinned Lean source</p><h1>ZilberPinkHeights.lean</h1><p class="lede">Unchanged from the downloaded archive. The supplied final theorem uses <code>sorry</code>; its proof is missing.</p><p><a href="../sources/statements/ZilberPinkHeights.lean">Open raw file</a> · Source inspection only; no Lean compilation recorded.</p><details><summary>File SHA-256</summary><code>0afd981ec05554a46e72ee968bbe6fb37c12c1820c3668d79bf3634ffbb1bf66</code></details></header><div class="source-code" tabindex="0" role="region" aria-label="Lean source with line links"><ol><li id="L1"><a class="line-number" href="#L1" aria-label="Line 1">1</a><code>import Mathlib</code></li>
+<li id="L2"><a class="line-number" href="#L2" aria-label="Line 2">2</a><code> </code></li>
+<li id="L3"><a class="line-number" href="#L3" aria-label="Line 3">3</a><code>set_option autoImplicit false</code></li>
+<li id="L4"><a class="line-number" href="#L4" aria-label="Line 4">4</a><code>set_option relaxedAutoImplicit false</code></li>
+<li id="L5"><a class="line-number" href="#L5" aria-label="Line 5">5</a><code>set_option maxSynthPendingDepth 3</code></li>
+<li id="L6"><a class="line-number" href="#L6" aria-label="Line 6">6</a><code> </code></li>
+<li id="L7"><a class="line-number" href="#L7" aria-label="Line 7">7</a><code>noncomputable section</code></li>
+<li id="L8"><a class="line-number" href="#L8" aria-label="Line 8">8</a><code> </code></li>
+<li id="L9"><a class="line-number" href="#L9" aria-label="Line 9">9</a><code>namespace ZilberPinkHeights</code></li>
+<li id="L10"><a class="line-number" href="#L10" aria-label="Line 10">10</a><code> </code></li>
+<li id="L11"><a class="line-number" href="#L11" aria-label="Line 11">11</a><code>namespace PureShimura</code></li>
+<li id="L12"><a class="line-number" href="#L12" aria-label="Line 12">12</a><code> </code></li>
+<li id="L13"><a class="line-number" href="#L13" aria-label="Line 13">13</a><code>open Matrix Complex</code></li>
+<li id="L14"><a class="line-number" href="#L14" aria-label="Line 14">14</a><code> </code></li>
+<li id="L15"><a class="line-number" href="#L15" aria-label="Line 15">15</a><code>structure LieLattice (n : ℕ) where</code></li>
+<li id="L16"><a class="line-number" href="#L16" aria-label="Line 16">16</a><code>  c : Fin n → Matrix (Fin n) (Fin n) ℤ</code></li>
+<li id="L17"><a class="line-number" href="#L17" aria-label="Line 17">17</a><code>  alt : ∀ i j k, c i k j = - c j k i</code></li>
+<li id="L18"><a class="line-number" href="#L18" aria-label="Line 18">18</a><code>  jac : ∀ i j, c i * c j - c j * c i = ∑ k, c i k j • c k</code></li>
+<li id="L19"><a class="line-number" href="#L19" aria-label="Line 19">19</a><code> </code></li>
+<li id="L20"><a class="line-number" href="#L20" aria-label="Line 20">20</a><code>variable {n : ℕ} (L : LieLattice n)</code></li>
+<li id="L21"><a class="line-number" href="#L21" aria-label="Line 21">21</a><code> </code></li>
+<li id="L22"><a class="line-number" href="#L22" aria-label="Line 22">22</a><code>def adjointMatrix (R : Type) [CommRing R] (x : Fin n → R) : Matrix (Fin n) (Fin n) R :=</code></li>
+<li id="L23"><a class="line-number" href="#L23" aria-label="Line 23">23</a><code>  ∑ i, x i • (L.c i).map (Int.cast : ℤ → R)</code></li>
+<li id="L24"><a class="line-number" href="#L24" aria-label="Line 24">24</a><code> </code></li>
+<li id="L25"><a class="line-number" href="#L25" aria-label="Line 25">25</a><code>def killingMatrix (R : Type) [CommRing R] : Matrix (Fin n) (Fin n) R :=</code></li>
+<li id="L26"><a class="line-number" href="#L26" aria-label="Line 26">26</a><code>  Matrix.of fun i j =&gt; (((L.c i * L.c j).trace : ℤ) : R)</code></li>
+<li id="L27"><a class="line-number" href="#L27" aria-label="Line 27">27</a><code> </code></li>
+<li id="L28"><a class="line-number" href="#L28" aria-label="Line 28">28</a><code>def periodPoints : Set (Fin n → ℝ) :=</code></li>
+<li id="L29"><a class="line-number" href="#L29" aria-label="Line 29">29</a><code>  {J | adjointMatrix L ℝ J ^ 3 = - adjointMatrix L ℝ J ∧ (-(killingMatrix L ℝ * (1 + (2 : ℝ) • adjointMatrix L ℝ J ^ 2))).PosDef}</code></li>
+<li id="L30"><a class="line-number" href="#L30" aria-label="Line 30">30</a><code> </code></li>
+<li id="L31"><a class="line-number" href="#L31" aria-label="Line 31">31</a><code>variable (J₀ : Fin n → ℝ)</code></li>
+<li id="L32"><a class="line-number" href="#L32" aria-label="Line 32">32</a><code> </code></li>
+<li id="L33"><a class="line-number" href="#L33" aria-label="Line 33">33</a><code>def hermitianDomain : Set (Fin n → ℝ) := connectedComponentIn (periodPoints L) J₀</code></li>
+<li id="L34"><a class="line-number" href="#L34" aria-label="Line 34">34</a><code> </code></li>
+<li id="L35"><a class="line-number" href="#L35" aria-label="Line 35">35</a><code>def complexDimension : ℕ := (adjointMatrix L ℝ J₀).rank / 2</code></li>
+<li id="L36"><a class="line-number" href="#L36" aria-label="Line 36">36</a><code> </code></li>
+<li id="L37"><a class="line-number" href="#L37" aria-label="Line 37">37</a><code>abbrev FrameMatrix := Fin n → Fin (complexDimension L J₀) → ℂ</code></li>
+<li id="L38"><a class="line-number" href="#L38" aria-label="Line 38">38</a><code> </code></li>
+<li id="L39"><a class="line-number" href="#L39" aria-label="Line 39">39</a><code>def IsFrame (J : Fin n → ℝ) (B : FrameMatrix L J₀) : Prop :=</code></li>
+<li id="L40"><a class="line-number" href="#L40" aria-label="Line 40">40</a><code>  J ∈ hermitianDomain L J₀ ∧ (adjointMatrix L ℝ J).map ofReal * Matrix.of B = I • Matrix.of B ∧ (Matrix.of B).rank = complexDimension L J₀</code></li>
+<li id="L41"><a class="line-number" href="#L41" aria-label="Line 41">41</a><code> </code></li>
+<li id="L42"><a class="line-number" href="#L42" aria-label="Line 42">42</a><code>def arithmeticAction (γ : GL (Fin n) ℤ) (J : Fin n → ℝ) : Fin n → ℝ := (γ.1.map (Int.cast : ℤ → ℝ)) *ᵥ J</code></li>
+<li id="L43"><a class="line-number" href="#L43" aria-label="Line 43">43</a><code> </code></li>
+<li id="L44"><a class="line-number" href="#L44" aria-label="Line 44">44</a><code>def IsAut (γ : GL (Fin n) ℤ) : Prop :=</code></li>
+<li id="L45"><a class="line-number" href="#L45" aria-label="Line 45">45</a><code>  (∀ x, γ.1 * adjointMatrix L ℤ x = adjointMatrix L ℤ (γ.1 *ᵥ x) * γ.1) ∧ arithmeticAction γ &#x27;&#x27; hermitianDomain L J₀ = hermitianDomain L J₀</code></li>
+<li id="L46"><a class="line-number" href="#L46" aria-label="Line 46">46</a><code> </code></li>
+<li id="L47"><a class="line-number" href="#L47" aria-label="Line 47">47</a><code>variable (Γ : Subgroup (GL (Fin n) ℤ))</code></li>
+<li id="L48"><a class="line-number" href="#L48" aria-label="Line 48">48</a><code> </code></li>
+<li id="L49"><a class="line-number" href="#L49" aria-label="Line 49">49</a><code>structure IsForm (k : ℕ) (f : FrameMatrix L J₀ → ℂ) : Prop where</code></li>
+<li id="L50"><a class="line-number" href="#L50" aria-label="Line 50">50</a><code>  holo : AnalyticOn ℂ f {B | ∃ J, IsFrame L J₀ J B}</code></li>
+<li id="L51"><a class="line-number" href="#L51" aria-label="Line 51">51</a><code>  wt : ∀ J B, IsFrame L J₀ J B → ∀ g : Matrix (Fin (complexDimension L J₀)) (Fin (complexDimension L J₀)) ℂ, g.det ≠ 0 →</code></li>
+<li id="L52"><a class="line-number" href="#L52" aria-label="Line 52">52</a><code>    f (Matrix.of B * g) * g.det ^ k = f B</code></li>
+<li id="L53"><a class="line-number" href="#L53" aria-label="Line 53">53</a><code>  inv : ∀ γ ∈ Γ, ∀ J B, IsFrame L J₀ J B →</code></li>
+<li id="L54"><a class="line-number" href="#L54" aria-label="Line 54">54</a><code>    f (γ.1.map (Int.cast : ℤ → ℂ) * Matrix.of B) = f B</code></li>
+<li id="L55"><a class="line-number" href="#L55" aria-label="Line 55">55</a><code>  bdd : ∃ C : ℝ, ∀ J B, IsFrame L J₀ J B →</code></li>
+<li id="L56"><a class="line-number" href="#L56" aria-label="Line 56">56</a><code>    ‖f B‖ ^ 2 * ‖((Matrix.of B)ᴴ * killingMatrix L ℂ * Matrix.of B).det‖ ^ k ≤ C</code></li>
+<li id="L57"><a class="line-number" href="#L57" aria-label="Line 57">57</a><code> </code></li>
+<li id="L58"><a class="line-number" href="#L58" aria-label="Line 58">58</a><code>def Closed (W : Set (Fin n → ℝ)) : Prop :=</code></li>
+<li id="L59"><a class="line-number" href="#L59" aria-label="Line 59">59</a><code>  ∃ T : Set (FrameMatrix L J₀ → ℂ), (∀ f ∈ T, ∃ k, IsForm L J₀ Γ k f) ∧</code></li>
+<li id="L60"><a class="line-number" href="#L60" aria-label="Line 60">60</a><code>    W = {J ∈ hermitianDomain L J₀ | ∀ f ∈ T, ∀ B, IsFrame L J₀ J B → f B = 0}</code></li>
+<li id="L61"><a class="line-number" href="#L61" aria-label="Line 61">61</a><code> </code></li>
+<li id="L62"><a class="line-number" href="#L62" aria-label="Line 62">62</a><code>def Subvariety (W : Set (Fin n → ℝ)) : Prop :=</code></li>
+<li id="L63"><a class="line-number" href="#L63" aria-label="Line 63">63</a><code>  Closed L J₀ Γ W ∧ W.Nonempty ∧</code></li>
+<li id="L64"><a class="line-number" href="#L64" aria-label="Line 64">64</a><code>    ∀ A B, Closed L J₀ Γ A → Closed L J₀ Γ B → W ⊆ A ∪ B → W ⊆ A ∨ W ⊆ B</code></li>
+<li id="L65"><a class="line-number" href="#L65" aria-label="Line 65">65</a><code> </code></li>
+<li id="L66"><a class="line-number" href="#L66" aria-label="Line 66">66</a><code>def chains (W : Set (Fin n → ℝ)) : Set ℕ :=</code></li>
+<li id="L67"><a class="line-number" href="#L67" aria-label="Line 67">67</a><code>  {m | ∃ c : Fin (m + 1) → Set (Fin n → ℝ), StrictMono c ∧ ∀ i, Subvariety L J₀ Γ (c i) ∧ c i ⊆ W}</code></li>
+<li id="L68"><a class="line-number" href="#L68" aria-label="Line 68">68</a><code> </code></li>
+<li id="L69"><a class="line-number" href="#L69" aria-label="Line 69">69</a><code>def krullDimension (W : Set (Fin n → ℝ)) : ℕ := sSup (chains L J₀ Γ W)</code></li>
+<li id="L70"><a class="line-number" href="#L70" aria-label="Line 70">70</a><code> </code></li>
+<li id="L71"><a class="line-number" href="#L71" aria-label="Line 71">71</a><code>def domain (U : Submodule ℚ (Fin n → ℚ)) : Set (Fin n → ℝ) :=</code></li>
+<li id="L72"><a class="line-number" href="#L72" aria-label="Line 72">72</a><code>  {J ∈ hermitianDomain L J₀ | J ∈ Submodule.span ℝ ((fun (x : Fin n → ℚ) (i : Fin n) =&gt; (x i : ℝ)) &#x27;&#x27; (U : Set (Fin n → ℚ)))}</code></li>
+<li id="L73"><a class="line-number" href="#L73" aria-label="Line 73">73</a><code> </code></li>
+<li id="L74"><a class="line-number" href="#L74" aria-label="Line 74">74</a><code>def Special (S : Set (Fin n → ℝ)) : Prop :=</code></li>
+<li id="L75"><a class="line-number" href="#L75" aria-label="Line 75">75</a><code>  ∃ U : Submodule ℚ (Fin n → ℚ), (∀ x ∈ U, ∀ y ∈ U, adjointMatrix L ℚ x *ᵥ y ∈ U) ∧</code></li>
+<li id="L76"><a class="line-number" href="#L76" aria-label="Line 76">76</a><code>    (domain L J₀ U).Nonempty ∧ S = {J | ∃ γ ∈ Γ, ∃ J&#x27; ∈ domain L J₀ U, J = arithmeticAction γ J&#x27;}</code></li>
+<li id="L77"><a class="line-number" href="#L77" aria-label="Line 77">77</a><code> </code></li>
+<li id="L78"><a class="line-number" href="#L78" aria-label="Line 78">78</a><code>def defect (W : Set (Fin n → ℝ)) : ℤ :=</code></li>
+<li id="L79"><a class="line-number" href="#L79" aria-label="Line 79">79</a><code>  (sInf {m | ∃ S, Special L J₀ Γ S ∧ W ⊆ S ∧ krullDimension L J₀ Γ S = m} : ℕ) - (krullDimension L J₀ Γ W : ℤ)</code></li>
+<li id="L80"><a class="line-number" href="#L80" aria-label="Line 80">80</a><code> </code></li>
+<li id="L81"><a class="line-number" href="#L81" aria-label="Line 81">81</a><code>def Optimal (V W : Set (Fin n → ℝ)) : Prop :=</code></li>
+<li id="L82"><a class="line-number" href="#L82" aria-label="Line 82">82</a><code>  Subvariety L J₀ Γ W ∧ W ⊆ V ∧</code></li>
+<li id="L83"><a class="line-number" href="#L83" aria-label="Line 83">83</a><code>    ∀ W&#x27;, Subvariety L J₀ Γ W&#x27; → W ⊂ W&#x27; → W&#x27; ⊆ V → defect L J₀ Γ W &lt; defect L J₀ Γ W&#x27;</code></li>
+<li id="L84"><a class="line-number" href="#L84" aria-label="Line 84">84</a><code> </code></li>
+<li id="L85"><a class="line-number" href="#L85" aria-label="Line 85">85</a><code>end PureShimura</code></li>
+<li id="L86"><a class="line-number" href="#L86" aria-label="Line 86">86</a><code> </code></li>
+<li id="L87"><a class="line-number" href="#L87" aria-label="Line 87">87</a><code>namespace OptimalSubvarieties</code></li>
+<li id="L88"><a class="line-number" href="#L88" aria-label="Line 88">88</a><code> </code></li>
+<li id="L89"><a class="line-number" href="#L89" aria-label="Line 89">89</a><code>open Matrix Complex</code></li>
+<li id="L90"><a class="line-number" href="#L90" aria-label="Line 90">90</a><code> </code></li>
+<li id="L91"><a class="line-number" href="#L91" aria-label="Line 91">91</a><code>attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra</code></li>
+<li id="L92"><a class="line-number" href="#L92" aria-label="Line 92">92</a><code> </code></li>
+<li id="L93"><a class="line-number" href="#L93" aria-label="Line 93">93</a><code>section</code></li>
+<li id="L94"><a class="line-number" href="#L94" aria-label="Line 94">94</a><code> </code></li>
+<li id="L95"><a class="line-number" href="#L95" aria-label="Line 95">95</a><code>variable {A : Type} (X : Set A) (𝓕 : Set (A → ℂ)) (SpecialSet : Set A → Prop)</code></li>
+<li id="L96"><a class="line-number" href="#L96" aria-label="Line 96">96</a><code> </code></li>
+<li id="L97"><a class="line-number" href="#L97" aria-label="Line 97">97</a><code>def Closed (W : Set A) : Prop := ∃ T ⊆ 𝓕, W = {p ∈ X | ∀ f ∈ T, f p = 0}</code></li>
+<li id="L98"><a class="line-number" href="#L98" aria-label="Line 98">98</a><code> </code></li>
+<li id="L99"><a class="line-number" href="#L99" aria-label="Line 99">99</a><code>def Subvariety (W : Set A) : Prop :=</code></li>
+<li id="L100"><a class="line-number" href="#L100" aria-label="Line 100">100</a><code>  Closed X 𝓕 W ∧ W.Nonempty ∧ ∀ Y Z, Closed X 𝓕 Y → Closed X 𝓕 Z → W ⊆ Y ∪ Z → W ⊆ Y ∨ W ⊆ Z</code></li>
+<li id="L101"><a class="line-number" href="#L101" aria-label="Line 101">101</a><code> </code></li>
+<li id="L102"><a class="line-number" href="#L102" aria-label="Line 102">102</a><code>def chains (W : Set A) : Set ℕ :=</code></li>
+<li id="L103"><a class="line-number" href="#L103" aria-label="Line 103">103</a><code>  {n | ∃ c : Fin (n + 1) → Set A, StrictMono c ∧ ∀ i, Subvariety X 𝓕 (c i) ∧ c i ⊆ W}</code></li>
+<li id="L104"><a class="line-number" href="#L104" aria-label="Line 104">104</a><code> </code></li>
+<li id="L105"><a class="line-number" href="#L105" aria-label="Line 105">105</a><code>def krullDimension (W : Set A) : ℕ := sSup (chains X 𝓕 W)</code></li>
+<li id="L106"><a class="line-number" href="#L106" aria-label="Line 106">106</a><code> </code></li>
+<li id="L107"><a class="line-number" href="#L107" aria-label="Line 107">107</a><code>def defect (W : Set A) : ℤ := (sInf {n | ∃ S, SpecialSet S ∧ W ⊆ S ∧ krullDimension X 𝓕 S = n} : ℕ) - (krullDimension X 𝓕 W : ℤ)</code></li>
+<li id="L108"><a class="line-number" href="#L108" aria-label="Line 108">108</a><code> </code></li>
+<li id="L109"><a class="line-number" href="#L109" aria-label="Line 109">109</a><code>def Optimal (V W : Set A) : Prop := Subvariety X 𝓕 W ∧ W ⊆ V ∧</code></li>
+<li id="L110"><a class="line-number" href="#L110" aria-label="Line 110">110</a><code>  ∀ W&#x27;, Subvariety X 𝓕 W&#x27; → W ⊂ W&#x27; → W&#x27; ⊆ V → defect X 𝓕 SpecialSet W &lt; defect X 𝓕 SpecialSet W&#x27;</code></li>
+<li id="L111"><a class="line-number" href="#L111" aria-label="Line 111">111</a><code> </code></li>
+<li id="L112"><a class="line-number" href="#L112" aria-label="Line 112">112</a><code>def hull (R : A → A → Prop) (D : Set A) : Set A := {q | ∃ p ∈ D, R p q}</code></li>
+<li id="L113"><a class="line-number" href="#L113" aria-label="Line 113">113</a><code> </code></li>
+<li id="L114"><a class="line-number" href="#L114" aria-label="Line 114">114</a><code>end</code></li>
+<li id="L115"><a class="line-number" href="#L115" aria-label="Line 115">115</a><code> </code></li>
+<li id="L116"><a class="line-number" href="#L116" aria-label="Line 116">116</a><code>def exponentialCharacter (t : ℂ) : ℂ := exp (2 * Real.pi * I * t)</code></li>
+<li id="L117"><a class="line-number" href="#L117" aria-label="Line 117">117</a><code> </code></li>
+<li id="L118"><a class="line-number" href="#L118" aria-label="Line 118">118</a><code>def spanOver (K : Type) [Field K] {ι : Type} (B : Set (ι → ℚ)) : Submodule K (ι → K) :=</code></li>
+<li id="L119"><a class="line-number" href="#L119" aria-label="Line 119">119</a><code>  Submodule.span K ((fun b i =&gt; (b i : K)) &#x27;&#x27; B)</code></li>
+<li id="L120"><a class="line-number" href="#L120" aria-label="Line 120">120</a><code> </code></li>
+<li id="L121"><a class="line-number" href="#L121" aria-label="Line 121">121</a><code>end OptimalSubvarieties</code></li>
+<li id="L122"><a class="line-number" href="#L122" aria-label="Line 122">122</a><code> </code></li>
+<li id="L123"><a class="line-number" href="#L123" aria-label="Line 123">123</a><code>namespace MixedShimura</code></li>
+<li id="L124"><a class="line-number" href="#L124" aria-label="Line 124">124</a><code> </code></li>
+<li id="L125"><a class="line-number" href="#L125" aria-label="Line 125">125</a><code>open Matrix Complex PureShimura</code></li>
+<li id="L126"><a class="line-number" href="#L126" aria-label="Line 126">126</a><code> </code></li>
+<li id="L127"><a class="line-number" href="#L127" aria-label="Line 127">127</a><code>variable {n : ℕ}</code></li>
+<li id="L128"><a class="line-number" href="#L128" aria-label="Line 128">128</a><code> </code></li>
+<li id="L129"><a class="line-number" href="#L129" aria-label="Line 129">129</a><code>def cast (R : Type) [Field R] (x : Fin n → ℚ) : Fin n → R := fun i =&gt; (x i : R)</code></li>
+<li id="L130"><a class="line-number" href="#L130" aria-label="Line 130">130</a><code> </code></li>
+<li id="L131"><a class="line-number" href="#L131" aria-label="Line 131">131</a><code>def gradedPart (L : LieLattice n) (w : Fin n → ℚ) (R : Type) [Field R] (k : ℕ) : Set (Fin n → R) :=</code></li>
+<li id="L132"><a class="line-number" href="#L132" aria-label="Line 132">132</a><code>  {x | adjointMatrix L R (cast R w) *ᵥ x = (k : R) • x}</code></li>
+<li id="L133"><a class="line-number" href="#L133" aria-label="Line 133">133</a><code> </code></li>
+<li id="L134"><a class="line-number" href="#L134" aria-label="Line 134">134</a><code>structure Datum (n : ℕ) where</code></li>
+<li id="L135"><a class="line-number" href="#L135" aria-label="Line 135">135</a><code>  L : LieLattice n</code></li>
+<li id="L136"><a class="line-number" href="#L136" aria-label="Line 136">136</a><code>  w : Fin n → ℚ</code></li>
+<li id="L137"><a class="line-number" href="#L137" aria-label="Line 137">137</a><code>  u : Submodule ℚ (Fin n → ℚ)</code></li>
+<li id="L138"><a class="line-number" href="#L138" aria-label="Line 138">138</a><code>  deg : adjointMatrix L ℚ w * (adjointMatrix L ℚ w - 1) * (adjointMatrix L ℚ w - 2) = 0</code></li>
+<li id="L139"><a class="line-number" href="#L139" aria-label="Line 139">139</a><code>  cen : ∀ x ∈ gradedPart L w ℚ 0, x ⬝ᵥ killingMatrix L ℚ *ᵥ w = 0 → ∀ s ∈ gradedPart L w ℚ 2, adjointMatrix L ℚ x *ᵥ s = 0</code></li>
+<li id="L140"><a class="line-number" href="#L140" aria-label="Line 140">140</a><code>  low : (u : Set (Fin n → ℚ)) ⊆ gradedPart L w ℚ 2</code></li>
+<li id="L141"><a class="line-number" href="#L141" aria-label="Line 141">141</a><code> </code></li>
+<li id="L142"><a class="line-number" href="#L142" aria-label="Line 142">142</a><code>variable (D : Datum n)</code></li>
+<li id="L143"><a class="line-number" href="#L143" aria-label="Line 143">143</a><code> </code></li>
+<li id="L144"><a class="line-number" href="#L144" aria-label="Line 144">144</a><code>def Pure (J : Fin n → ℝ) : Prop :=</code></li>
+<li id="L145"><a class="line-number" href="#L145" aria-label="Line 145">145</a><code>  J ∈ gradedPart D.L D.w ℝ 0 ∧</code></li>
+<li id="L146"><a class="line-number" href="#L146" aria-label="Line 146">146</a><code>  (∀ x ∈ gradedPart D.L D.w ℝ 0, (adjointMatrix D.L ℝ J ^ 3) *ᵥ x = -(adjointMatrix D.L ℝ J *ᵥ x) ∧ (x ≠ 0 → x ⬝ᵥ killingMatrix D.L ℝ *ᵥ cast ℝ D.w = 0 →</code></li>
+<li id="L147"><a class="line-number" href="#L147" aria-label="Line 147">147</a><code>    x ⬝ᵥ (killingMatrix D.L ℝ * (1 + (2 : ℝ) • adjointMatrix D.L ℝ J ^ 2)) *ᵥ x &lt; 0)) ∧</code></li>
+<li id="L148"><a class="line-number" href="#L148" aria-label="Line 148">148</a><code>  (∃ χ : Fin n → ℝ, ∀ v ∈ gradedPart D.L D.w ℝ 1, ((4 : ℝ) • adjointMatrix D.L ℝ J ^ 2) *ᵥ v = -v ∧</code></li>
+<li id="L149"><a class="line-number" href="#L149" aria-label="Line 149">149</a><code>    (v ≠ 0 → 0 &lt; χ ⬝ᵥ adjointMatrix D.L ℝ v *ᵥ adjointMatrix D.L ℝ J *ᵥ v)) ∧</code></li>
+<li id="L150"><a class="line-number" href="#L150" aria-label="Line 150">150</a><code>  ∀ s ∈ gradedPart D.L D.w ℝ 2, adjointMatrix D.L ℝ J *ᵥ s = 0</code></li>
+<li id="L151"><a class="line-number" href="#L151" aria-label="Line 151">151</a><code> </code></li>
+<li id="L152"><a class="line-number" href="#L152" aria-label="Line 152">152</a><code>def periodPoints : Set (Fin n → ℂ) :=</code></li>
+<li id="L153"><a class="line-number" href="#L153" aria-label="Line 153">153</a><code>  {μ | ∃ J v s, Pure D J ∧ v ∈ gradedPart D.L D.w ℝ 1 ∧ s ∈ gradedPart D.L D.w ℂ 2 ∧</code></li>
+<li id="L154"><a class="line-number" href="#L154" aria-label="Line 154">154</a><code>    μ = ((1 + adjointMatrix D.L ℂ s) * (1 + adjointMatrix D.L ℝ v + (2 : ℝ)⁻¹ • adjointMatrix D.L ℝ v ^ 2).map ofReal) *ᵥ</code></li>
+<li id="L155"><a class="line-number" href="#L155" aria-label="Line 155">155</a><code>      fun i =&gt; -I * J i - D.w i / 2}</code></li>
+<li id="L156"><a class="line-number" href="#L156" aria-label="Line 156">156</a><code> </code></li>
+<li id="L157"><a class="line-number" href="#L157" aria-label="Line 157">157</a><code>variable (μ₀ : Fin n → ℂ)</code></li>
+<li id="L158"><a class="line-number" href="#L158" aria-label="Line 158">158</a><code> </code></li>
+<li id="L159"><a class="line-number" href="#L159" aria-label="Line 159">159</a><code>def hermitianDomain : Set (Fin n → ℂ) := connectedComponentIn (periodPoints D) μ₀</code></li>
+<li id="L160"><a class="line-number" href="#L160" aria-label="Line 160">160</a><code> </code></li>
+<li id="L161"><a class="line-number" href="#L161" aria-label="Line 161">161</a><code>def complexDimension : ℕ := n - (adjointMatrix D.L ℂ μ₀ + 1).rank</code></li>
+<li id="L162"><a class="line-number" href="#L162" aria-label="Line 162">162</a><code> </code></li>
+<li id="L163"><a class="line-number" href="#L163" aria-label="Line 163">163</a><code>abbrev FrameMatrix := Fin n → Fin (complexDimension D μ₀) → ℂ</code></li>
+<li id="L164"><a class="line-number" href="#L164" aria-label="Line 164">164</a><code> </code></li>
+<li id="L165"><a class="line-number" href="#L165" aria-label="Line 165">165</a><code>def IsFrame (μ : Fin n → ℂ) (B : FrameMatrix D μ₀) : Prop :=</code></li>
+<li id="L166"><a class="line-number" href="#L166" aria-label="Line 166">166</a><code>  μ ∈ hermitianDomain D μ₀ ∧ (adjointMatrix D.L ℂ μ)ᵀ * Matrix.of B = -Matrix.of B ∧ (Matrix.of B).rank = complexDimension D μ₀</code></li>
+<li id="L167"><a class="line-number" href="#L167" aria-label="Line 167">167</a><code> </code></li>
+<li id="L168"><a class="line-number" href="#L168" aria-label="Line 168">168</a><code>def IsAut (a : Matrix (Fin n) (Fin n) ℝ) : Prop :=</code></li>
+<li id="L169"><a class="line-number" href="#L169" aria-label="Line 169">169</a><code>  a.det ≠ 0 ∧ (∀ x, a * adjointMatrix D.L ℝ x = adjointMatrix D.L ℝ (a *ᵥ x) * a) ∧ (∀ s ∈ gradedPart D.L D.w ℝ 2, a *ᵥ s = s) ∧</code></li>
+<li id="L170"><a class="line-number" href="#L170" aria-label="Line 170">170</a><code>    (fun μ =&gt; a.map ofReal *ᵥ μ) &#x27;&#x27; hermitianDomain D μ₀ = hermitianDomain D μ₀</code></li>
+<li id="L171"><a class="line-number" href="#L171" aria-label="Line 171">171</a><code> </code></li>
+<li id="L172"><a class="line-number" href="#L172" aria-label="Line 172">172</a><code>def Arithmetic (Γ : Subgroup (GL (Fin n) ℤ)) : Prop :=</code></li>
+<li id="L173"><a class="line-number" href="#L173" aria-label="Line 173">173</a><code>  (∀ γ ∈ Γ, IsAut D μ₀ (γ.1.map (Int.cast : ℤ → ℝ))) ∧ ∃ T : Set (GL (Fin n) ℤ), T.Finite ∧</code></li>
+<li id="L174"><a class="line-number" href="#L174" aria-label="Line 174">174</a><code>    ∀ γ : GL (Fin n) ℤ, IsAut D μ₀ (γ.1.map (Int.cast : ℤ → ℝ)) → ∃ t ∈ T, t⁻¹ * γ ∈ Γ</code></li>
+<li id="L175"><a class="line-number" href="#L175" aria-label="Line 175">175</a><code> </code></li>
+<li id="L176"><a class="line-number" href="#L176" aria-label="Line 176">176</a><code>variable (Γ : Subgroup (GL (Fin n) ℤ))</code></li>
+<li id="L177"><a class="line-number" href="#L177" aria-label="Line 177">177</a><code> </code></li>
+<li id="L178"><a class="line-number" href="#L178" aria-label="Line 178">178</a><code>structure IsForm (k : ℕ) (χ : Fin n → ℚ) (f : FrameMatrix D μ₀ → ℂ) : Prop where</code></li>
+<li id="L179"><a class="line-number" href="#L179" aria-label="Line 179">179</a><code>  holo : AnalyticOn ℂ f {B | ∃ μ, IsFrame D μ₀ μ B}</code></li>
+<li id="L180"><a class="line-number" href="#L180" aria-label="Line 180">180</a><code>  wt : ∀ μ B, IsFrame D μ₀ μ B → ∀ g : Matrix (Fin (complexDimension D μ₀)) (Fin (complexDimension D μ₀)) ℂ, g.det ≠ 0 →</code></li>
+<li id="L181"><a class="line-number" href="#L181" aria-label="Line 181">181</a><code>    f (Matrix.of B * g) * g.det ^ k = f B</code></li>
+<li id="L182"><a class="line-number" href="#L182" aria-label="Line 182">182</a><code>  inv : ∀ γ ∈ Γ, ∀ μ B, IsFrame D μ₀ μ B → f ((γ.1.map (Int.cast : ℤ → ℂ))ᵀ * Matrix.of B) = f B</code></li>
+<li id="L183"><a class="line-number" href="#L183" aria-label="Line 183">183</a><code>  index : ∀ s ∈ gradedPart D.L D.w ℂ 2, ∀ μ B, IsFrame D μ₀ μ B →</code></li>
+<li id="L184"><a class="line-number" href="#L184" aria-label="Line 184">184</a><code>    f ((1 + adjointMatrix D.L ℂ s)ᵀ * Matrix.of B) = OptimalSubvarieties.exponentialCharacter (cast ℂ χ ⬝ᵥ s) * f B</code></li>
+<li id="L185"><a class="line-number" href="#L185" aria-label="Line 185">185</a><code>  bdd : ∀ μ B, IsFrame D μ₀ μ B → ∃ C : ℝ, ∀ a, IsAut D μ₀ a → ‖f ((a.map ofReal)ᵀ * Matrix.of B)‖ ≤ C</code></li>
+<li id="L186"><a class="line-number" href="#L186" aria-label="Line 186">186</a><code> </code></li>
+<li id="L187"><a class="line-number" href="#L187" aria-label="Line 187">187</a><code>def forms : Set ((Fin n → ℂ) → ℂ) :=</code></li>
+<li id="L188"><a class="line-number" href="#L188" aria-label="Line 188">188</a><code>  {F | ∃ (k : ℕ) (s : Finset (Fin n → ℚ)) (f : (Fin n → ℚ) → FrameMatrix D μ₀ → ℂ),</code></li>
+<li id="L189"><a class="line-number" href="#L189" aria-label="Line 189">189</a><code>    (∀ χ ∈ s, IsForm D μ₀ Γ k χ (f χ) ∧ ∀ χ&#x27; ∈ s, ∀ x ∈ D.u, χ ⬝ᵥ x = χ&#x27; ⬝ᵥ x) ∧</code></li>
+<li id="L190"><a class="line-number" href="#L190" aria-label="Line 190">190</a><code>      ∀ μ B, IsFrame D μ₀ μ B → (F μ = 0 ↔ ∑ χ ∈ s, f χ B = 0)}</code></li>
+<li id="L191"><a class="line-number" href="#L191" aria-label="Line 191">191</a><code> </code></li>
+<li id="L192"><a class="line-number" href="#L192" aria-label="Line 192">192</a><code>def OrbitEquivalent (μ μ&#x27; : Fin n → ℂ) : Prop := ∃ γ ∈ Γ, ∃ s ∈ OptimalSubvarieties.spanOver ℂ (D.u : Set (Fin n → ℚ)),</code></li>
+<li id="L193"><a class="line-number" href="#L193" aria-label="Line 193">193</a><code>  μ&#x27; = (γ.1.map (Int.cast : ℤ → ℂ) * (1 + adjointMatrix D.L ℂ s)) *ᵥ μ</code></li>
+<li id="L194"><a class="line-number" href="#L194" aria-label="Line 194">194</a><code> </code></li>
+<li id="L195"><a class="line-number" href="#L195" aria-label="Line 195">195</a><code>def domain (U : Submodule ℚ (Fin n → ℚ)) : Set (Fin n → ℂ) :=</code></li>
+<li id="L196"><a class="line-number" href="#L196" aria-label="Line 196">196</a><code>  {μ ∈ hermitianDomain D μ₀ | μ ∈ OptimalSubvarieties.spanOver ℂ (U : Set (Fin n → ℚ))}</code></li>
+<li id="L197"><a class="line-number" href="#L197" aria-label="Line 197">197</a><code> </code></li>
+<li id="L198"><a class="line-number" href="#L198" aria-label="Line 198">198</a><code>def Special (S : Set (Fin n → ℂ)) : Prop :=</code></li>
+<li id="L199"><a class="line-number" href="#L199" aria-label="Line 199">199</a><code>  ∃ U : Submodule ℚ (Fin n → ℚ), (∀ x ∈ U, ∀ y ∈ U, adjointMatrix D.L ℚ x *ᵥ y ∈ U) ∧ D.u ≤ U ∧</code></li>
+<li id="L200"><a class="line-number" href="#L200" aria-label="Line 200">200</a><code>    (domain D μ₀ U).Nonempty ∧ S = OptimalSubvarieties.hull (OrbitEquivalent D Γ) (domain D μ₀ U)</code></li>
+<li id="L201"><a class="line-number" href="#L201" aria-label="Line 201">201</a><code> </code></li>
+<li id="L202"><a class="line-number" href="#L202" aria-label="Line 202">202</a><code>end MixedShimura</code></li>
+<li id="L203"><a class="line-number" href="#L203" aria-label="Line 203">203</a><code> </code></li>
+<li id="L204"><a class="line-number" href="#L204" aria-label="Line 204">204</a><code>namespace PureShimuraBounds</code></li>
+<li id="L205"><a class="line-number" href="#L205" aria-label="Line 205">205</a><code> </code></li>
+<li id="L206"><a class="line-number" href="#L206" aria-label="Line 206">206</a><code>open PureShimura MvPolynomial</code></li>
+<li id="L207"><a class="line-number" href="#L207" aria-label="Line 207">207</a><code> </code></li>
+<li id="L208"><a class="line-number" href="#L208" aria-label="Line 208">208</a><code>def iteratedTower : ℕ → ℕ → ℕ</code></li>
+<li id="L209"><a class="line-number" href="#L209" aria-label="Line 209">209</a><code>  | 0, x =&gt; x</code></li>
+<li id="L210"><a class="line-number" href="#L210" aria-label="Line 210">210</a><code>  | k + 1, x =&gt; 2 ^ iteratedTower k x</code></li>
+<li id="L211"><a class="line-number" href="#L211" aria-label="Line 211">211</a><code> </code></li>
+<li id="L212"><a class="line-number" href="#L212" aria-label="Line 212">212</a><code>variable {n : ℕ} (L : LieLattice n) (J₀ : Fin n → ℝ) (Γ : Subgroup (GL (Fin n) ℤ))</code></li>
+<li id="L213"><a class="line-number" href="#L213" aria-label="Line 213">213</a><code> </code></li>
+<li id="L214"><a class="line-number" href="#L214" aria-label="Line 214">214</a><code>def Small (s : ℕ) : Prop := n ≤ s ∧ ∀ i j k, |L.c i j k| ≤ s</code></li>
+<li id="L215"><a class="line-number" href="#L215" aria-label="Line 215">215</a><code> </code></li>
+<li id="L216"><a class="line-number" href="#L216" aria-label="Line 216">216</a><code>def Index (s : ℕ) : Prop := (∀ γ ∈ Γ, IsAut L J₀ γ) ∧</code></li>
+<li id="L217"><a class="line-number" href="#L217" aria-label="Line 217">217</a><code>  ∃ T : Finset (GL (Fin n) ℤ), T.card ≤ s ∧ ∀ γ, IsAut L J₀ γ → ∃ t ∈ T, t⁻¹ * γ ∈ Γ</code></li>
+<li id="L218"><a class="line-number" href="#L218" aria-label="Line 218">218</a><code> </code></li>
+<li id="L219"><a class="line-number" href="#L219" aria-label="Line 219">219</a><code>def Comp (W Z : Set (Fin n → ℝ)) : Prop := Maximal (fun Y =&gt; Subvariety L J₀ Γ Y ∧ Y ⊆ Z) W</code></li>
+<li id="L220"><a class="line-number" href="#L220" aria-label="Line 220">220</a><code> </code></li>
+<li id="L221"><a class="line-number" href="#L221" aria-label="Line 221">221</a><code>def congruenceSubgroup (M : ℕ) : Subgroup (GL (Fin n) ℤ) :=</code></li>
+<li id="L222"><a class="line-number" href="#L222" aria-label="Line 222">222</a><code>  Subgroup.closure {γ | IsAut L J₀ γ ∧ ∀ i j, (M : ℤ) ∣ (γ.1 - 1) i j}</code></li>
+<li id="L223"><a class="line-number" href="#L223" aria-label="Line 223">223</a><code> </code></li>
+<li id="L224"><a class="line-number" href="#L224" aria-label="Line 224">224</a><code>def SizeAtMost {κ : Type} (R : ℕ) (P : MvPolynomial κ ℤ) : Prop := P.totalDegree ≤ R ∧ ∀ m, |P.coeff m| ≤ R</code></li>
+<li id="L225"><a class="line-number" href="#L225" aria-label="Line 225">225</a><code> </code></li>
+<li id="L226"><a class="line-number" href="#L226" aria-label="Line 226">226</a><code>variable {r : ℕ} (θ : Fin r → FrameMatrix L J₀ → ℂ)</code></li>
+<li id="L227"><a class="line-number" href="#L227" aria-label="Line 227">227</a><code> </code></li>
+<li id="L228"><a class="line-number" href="#L228" aria-label="Line 228">228</a><code>def cone (W : Set (Fin n → ℝ)) : Set (Fin r → ℂ) :=</code></li>
+<li id="L229"><a class="line-number" href="#L229" aria-label="Line 229">229</a><code>  {x | ∃ J ∈ W, ∃ B, IsFrame L J₀ J B ∧ ∃ s : ℂ, s ≠ 0 ∧ x = fun i =&gt; s * θ i B}</code></li>
+<li id="L230"><a class="line-number" href="#L230" aria-label="Line 230">230</a><code> </code></li>
+<li id="L231"><a class="line-number" href="#L231" aria-label="Line 231">231</a><code>def CutOutOverField (K : Set ℂ) (δ : ℝ) (V : Set (Fin n → ℝ)) : Prop :=</code></li>
+<li id="L232"><a class="line-number" href="#L232" aria-label="Line 232">232</a><code>  ∃ 𝒢 : Set (MvPolynomial (Fin r) ℂ), (∀ P ∈ 𝒢, (P.totalDegree : ℝ) ≤ δ ∧ ∀ m, P.coeff m ∈ K) ∧</code></li>
+<li id="L233"><a class="line-number" href="#L233" aria-label="Line 233">233</a><code>    V = {J ∈ hermitianDomain L J₀ | ∀ P ∈ 𝒢, ∀ x ∈ cone L J₀ θ {J}, eval x P = 0}</code></li>
+<li id="L234"><a class="line-number" href="#L234" aria-label="Line 234">234</a><code> </code></li>
+<li id="L235"><a class="line-number" href="#L235" aria-label="Line 235">235</a><code>def FinitelyGeneratedOfDegree (D : ℕ) (K : IntermediateField ℚ ℂ) : Prop :=</code></li>
+<li id="L236"><a class="line-number" href="#L236" aria-label="Line 236">236</a><code>  ∃ (m : ℕ) (t : Fin m → ℂ) (K₀ : IntermediateField (IntermediateField.adjoin ℚ (Set.range t)) ℂ),</code></li>
+<li id="L237"><a class="line-number" href="#L237" aria-label="Line 237">237</a><code>    AlgebraicIndependent ℚ t ∧ FiniteDimensional (IntermediateField.adjoin ℚ (Set.range t)) K₀ ∧</code></li>
+<li id="L238"><a class="line-number" href="#L238" aria-label="Line 238">238</a><code>      Module.finrank (IntermediateField.adjoin ℚ (Set.range t)) K₀ ≤ D ∧ K₀.restrictScalars ℚ = K</code></li>
+<li id="L239"><a class="line-number" href="#L239" aria-label="Line 239">239</a><code> </code></li>
+<li id="L240"><a class="line-number" href="#L240" aria-label="Line 240">240</a><code>def ComplexityAtMost (ω : ℝ) (S : Set (Fin n → ℝ)) : Prop :=</code></li>
+<li id="L241"><a class="line-number" href="#L241" aria-label="Line 241">241</a><code>  ∃ A : Set (Fin n → ℤ), (∀ a ∈ A, ∀ i, (|a i| : ℝ) ≤ ω) ∧</code></li>
+<li id="L242"><a class="line-number" href="#L242" aria-label="Line 242">242</a><code>    let U := Submodule.span ℚ ((fun (a : Fin n → ℤ) i =&gt; (a i : ℚ)) &#x27;&#x27; A)</code></li>
+<li id="L243"><a class="line-number" href="#L243" aria-label="Line 243">243</a><code>    (∀ x ∈ U, ∀ y ∈ U, Matrix.mulVec (adjointMatrix L ℚ x) y ∈ U) ∧ S = {J | ∃ γ ∈ Γ, ∃ J&#x27; ∈ domain L J₀ U, J = arithmeticAction γ J&#x27;}</code></li>
+<li id="L244"><a class="line-number" href="#L244" aria-label="Line 244">244</a><code> </code></li>
+<li id="L245"><a class="line-number" href="#L245" aria-label="Line 245">245</a><code>def FewOptimal (K : Set ℂ) (ω ω&#x27; : ℝ) (V : Set (Fin n → ℝ)) : Prop :=</code></li>
+<li id="L246"><a class="line-number" href="#L246" aria-label="Line 246">246</a><code>  {W | Optimal L J₀ Γ V W}.Finite ∧ ({W | Optimal L J₀ Γ V W}.ncard : ℝ) ≤ ω ∧</code></li>
+<li id="L247"><a class="line-number" href="#L247" aria-label="Line 247">247</a><code>    ∀ W, Optimal L J₀ Γ V W → (∃ Z, CutOutOverField L J₀ θ K ω Z ∧ Comp L J₀ Γ W Z) ∧</code></li>
+<li id="L248"><a class="line-number" href="#L248" aria-label="Line 248">248</a><code>      ∃ S, IsLeast {S | Special L J₀ Γ S ∧ W ⊆ S} S ∧ ComplexityAtMost L J₀ Γ ω&#x27; S</code></li>
+<li id="L249"><a class="line-number" href="#L249" aria-label="Line 249">249</a><code> </code></li>
+<li id="L250"><a class="line-number" href="#L250" aria-label="Line 250">250</a><code>def ackermannBound (s : ℕ) : ℕ := ack 20 (s + 9)</code></li>
+<li id="L251"><a class="line-number" href="#L251" aria-label="Line 251">251</a><code> </code></li>
+<li id="L252"><a class="line-number" href="#L252" aria-label="Line 252">252</a><code>def towerBound (n κ δ e : ℕ) : ℕ := iteratedTower (n ^ 2 + 99) (δ + e + κ)</code></li>
+<li id="L253"><a class="line-number" href="#L253" aria-label="Line 253">253</a><code> </code></li>
+<li id="L254"><a class="line-number" href="#L254" aria-label="Line 254">254</a><code>def ForAllData (P : ∀ {n : ℕ} (_ : LieLattice n) (_ : Fin n → ℝ) (_ _ : ℕ), Prop) : Prop :=</code></li>
+<li id="L255"><a class="line-number" href="#L255" aria-label="Line 255">255</a><code>  ∀ (n : ℕ) (L : LieLattice n) (J₀ : Fin n → ℝ) (M s : ℕ), J₀ ∈ periodPoints L → Small L s → 0 &lt; M → 3 ∣ M → M ≤ s → P L J₀ M s</code></li>
+<li id="L256"><a class="line-number" href="#L256" aria-label="Line 256">256</a><code> </code></li>
+<li id="L257"><a class="line-number" href="#L257" aria-label="Line 257">257</a><code>end PureShimuraBounds</code></li>
+<li id="L258"><a class="line-number" href="#L258" aria-label="Line 258">258</a><code> </code></li>
+<li id="L259"><a class="line-number" href="#L259" aria-label="Line 259">259</a><code>namespace PureShimuraBounds</code></li>
+<li id="L260"><a class="line-number" href="#L260" aria-label="Line 260">260</a><code> </code></li>
+<li id="L261"><a class="line-number" href="#L261" aria-label="Line 261">261</a><code>open PureShimura MvPolynomial</code></li>
+<li id="L262"><a class="line-number" href="#L262" aria-label="Line 262">262</a><code> </code></li>
+<li id="L263"><a class="line-number" href="#L263" aria-label="Line 263">263</a><code>variable {n : ℕ} (L : LieLattice n) (J₀ : Fin n → ℝ) {r : ℕ} (θ : Fin r → FrameMatrix L J₀ → ℂ)</code></li>
+<li id="L264"><a class="line-number" href="#L264" aria-label="Line 264">264</a><code> </code></li>
+<li id="L265"><a class="line-number" href="#L265" aria-label="Line 265">265</a><code>def CutOutOverIntegers (b : ℕ) (S : Set (Fin n → ℝ)) : Prop :=</code></li>
+<li id="L266"><a class="line-number" href="#L266" aria-label="Line 266">266</a><code>  ∃ η : ℂ, (∃ P : MvPolynomial Unit ℤ, P ≠ 0 ∧ SizeAtMost b P ∧ aeval (fun _ =&gt; η) P = 0) ∧</code></li>
+<li id="L267"><a class="line-number" href="#L267" aria-label="Line 267">267</a><code>    ∃ 𝓔 : Set (MvPolynomial (Option (Fin r)) ℤ), (∀ P ∈ 𝓔, SizeAtMost b P) ∧</code></li>
+<li id="L268"><a class="line-number" href="#L268" aria-label="Line 268">268</a><code>      S = {J ∈ hermitianDomain L J₀ | ∀ P ∈ 𝓔, ∀ x ∈ cone L J₀ θ {J}, aeval (fun o =&gt; o.elim η x) P = 0}</code></li>
+<li id="L269"><a class="line-number" href="#L269" aria-label="Line 269">269</a><code> </code></li>
+<li id="L270"><a class="line-number" href="#L270" aria-label="Line 270">270</a><code>end PureShimuraBounds</code></li>
+<li id="L271"><a class="line-number" href="#L271" aria-label="Line 271">271</a><code> </code></li>
+<li id="L272"><a class="line-number" href="#L272" aria-label="Line 272">272</a><code>namespace PureShimuraBounds</code></li>
+<li id="L273"><a class="line-number" href="#L273" aria-label="Line 273">273</a><code> </code></li>
+<li id="L274"><a class="line-number" href="#L274" aria-label="Line 274">274</a><code>open PureShimura MvPolynomial</code></li>
+<li id="L275"><a class="line-number" href="#L275" aria-label="Line 275">275</a><code> </code></li>
+<li id="L276"><a class="line-number" href="#L276" aria-label="Line 276">276</a><code>variable {n : ℕ} (L : LieLattice n) (J₀ : Fin n → ℝ) {r : ℕ} (θ : Fin r → FrameMatrix L J₀ → ℂ) (Γ : Subgroup (GL (Fin n) ℤ))</code></li>
+<li id="L277"><a class="line-number" href="#L277" aria-label="Line 277">277</a><code> </code></li>
+<li id="L278"><a class="line-number" href="#L278" aria-label="Line 278">278</a><code>structure ProjectiveModel (R : ℕ) (ζ : ℂ) : Prop where</code></li>
+<li id="L279"><a class="line-number" href="#L279" aria-label="Line 279">279</a><code>  card : r ≤ R</code></li>
+<li id="L280"><a class="line-number" href="#L280" aria-label="Line 280">280</a><code>  form : ∃ k, 0 &lt; k ∧ k ≤ R ∧ (∀ i, IsForm L J₀ Γ k (θ i)) ∧</code></li>
+<li id="L281"><a class="line-number" href="#L281" aria-label="Line 281">281</a><code>    ∀ j f, IsForm L J₀ Γ (k * j) f → ∀ x ∈ cone L J₀ θ (hermitianDomain L J₀), ∃ (e : ℕ) (P Q : MvPolynomial (Fin r) ℂ),</code></li>
+<li id="L282"><a class="line-number" href="#L282" aria-label="Line 282">282</a><code>      P.IsHomogeneous (e + j) ∧ Q.IsHomogeneous e ∧ eval x Q ≠ 0 ∧</code></li>
+<li id="L283"><a class="line-number" href="#L283" aria-label="Line 283">283</a><code>        ∀ J B, IsFrame L J₀ J B → f B * eval (θ · B) Q = eval (θ · B) P</code></li>
+<li id="L284"><a class="line-number" href="#L284" aria-label="Line 284">284</a><code>  ne : 0 ∉ cone L J₀ θ (hermitianDomain L J₀)</code></li>
+<li id="L285"><a class="line-number" href="#L285" aria-label="Line 285">285</a><code>  sep : ∀ J ∈ hermitianDomain L J₀, ∀ J&#x27; ∈ hermitianDomain L J₀, cone L J₀ θ {J} = cone L J₀ θ {J&#x27;} → ∃ γ ∈ Γ, J&#x27; = arithmeticAction γ J</code></li>
+<li id="L286"><a class="line-number" href="#L286" aria-label="Line 286">286</a><code>  alg : ∃ P : MvPolynomial Unit ℤ, P ≠ 0 ∧ SizeAtMost R P ∧ aeval (fun _ =&gt; ζ) P = 0</code></li>
+<li id="L287"><a class="line-number" href="#L287" aria-label="Line 287">287</a><code>  eqn : ∃ 𝓔 𝓧 : Set (MvPolynomial (Option (Fin r)) ℤ), (∀ P ∈ 𝓔 ∪ 𝓧, SizeAtMost R P) ∧ cone L J₀ θ (hermitianDomain L J₀) =</code></li>
+<li id="L288"><a class="line-number" href="#L288" aria-label="Line 288">288</a><code>    {x | (∀ P ∈ 𝓔, aeval (fun o =&gt; o.elim ζ x) P = 0) ∧ ∃ P ∈ 𝓧, aeval (fun o =&gt; o.elim ζ x) P ≠ 0}</code></li>
+<li id="L289"><a class="line-number" href="#L289" aria-label="Line 289">289</a><code> </code></li>
+<li id="L290"><a class="line-number" href="#L290" aria-label="Line 290">290</a><code>def ModelBound (ζ : ℂ) (C : ℕ → ℕ → ℕ) (κ : ℕ) : Prop :=</code></li>
+<li id="L291"><a class="line-number" href="#L291" aria-label="Line 291">291</a><code>  ∀ V, Closed L J₀ Γ V →</code></li>
+<li id="L292"><a class="line-number" href="#L292" aria-label="Line 292">292</a><code>    (∃ (δ D : ℕ) (K : IntermediateField ℚ ℂ), FinitelyGeneratedOfDegree D K ∧ ζ ∈ K ∧ CutOutOverField L J₀ θ K δ V) ∧</code></li>
+<li id="L293"><a class="line-number" href="#L293" aria-label="Line 293">293</a><code>    ∀ (δ D e : ℕ) (K : IntermediateField ℚ ℂ), 0 &lt; e → FinitelyGeneratedOfDegree D K → ζ ∈ K → CutOutOverField L J₀ θ K δ V →</code></li>
+<li id="L294"><a class="line-number" href="#L294" aria-label="Line 294">294</a><code>      FewOptimal L J₀ Γ θ K (C δ e * (D : ℝ) ^ (1 / (e : ℝ))) ((C δ 1 * D : ℝ) ^ κ) V</code></li>
+<li id="L295"><a class="line-number" href="#L295" aria-label="Line 295">295</a><code> </code></li>
+<li id="L296"><a class="line-number" href="#L296" aria-label="Line 296">296</a><code>end PureShimuraBounds</code></li>
+<li id="L297"><a class="line-number" href="#L297" aria-label="Line 297">297</a><code> </code></li>
+<li id="L298"><a class="line-number" href="#L298" aria-label="Line 298">298</a><code>namespace PureShimuraBounds</code></li>
+<li id="L299"><a class="line-number" href="#L299" aria-label="Line 299">299</a><code> </code></li>
+<li id="L300"><a class="line-number" href="#L300" aria-label="Line 300">300</a><code>open PureShimura MvPolynomial</code></li>
+<li id="L301"><a class="line-number" href="#L301" aria-label="Line 301">301</a><code> </code></li>
+<li id="L302"><a class="line-number" href="#L302" aria-label="Line 302">302</a><code>variable {n : ℕ} (L : LieLattice n) (J₀ : Fin n → ℝ) {r : ℕ} (θ : Fin r → FrameMatrix L J₀ → ℂ) (Γ : Subgroup (GL (Fin n) ℤ))</code></li>
+<li id="L303"><a class="line-number" href="#L303" aria-label="Line 303">303</a><code> </code></li>
+<li id="L304"><a class="line-number" href="#L304" aria-label="Line 304">304</a><code>def OptimalHeights (c : ℕ → ℕ) : Prop :=</code></li>
+<li id="L305"><a class="line-number" href="#L305" aria-label="Line 305">305</a><code>  ∀ V, Closed L J₀ Γ V → ∀ b, CutOutOverIntegers L J₀ θ b V →</code></li>
+<li id="L306"><a class="line-number" href="#L306" aria-label="Line 306">306</a><code>    {W | Optimal L J₀ Γ V W}.Finite ∧ {W | Optimal L J₀ Γ V W}.ncard ≤ c b ∧ ∀ W, Optimal L J₀ Γ V W → CutOutOverIntegers L J₀ θ (c b) W ∧</code></li>
+<li id="L307"><a class="line-number" href="#L307" aria-label="Line 307">307</a><code>      (krullDimension L J₀ Γ W = 0 → ∀ x ∈ cone L J₀ θ W, ∀ i j,</code></li>
+<li id="L308"><a class="line-number" href="#L308" aria-label="Line 308">308</a><code>        ∃ P : MvPolynomial Unit ℤ, P ≠ 0 ∧ SizeAtMost (c b) P ∧ aeval (fun _ =&gt; x i / x j) P = 0)</code></li>
+<li id="L309"><a class="line-number" href="#L309" aria-label="Line 309">309</a><code> </code></li>
+<li id="L310"><a class="line-number" href="#L310" aria-label="Line 310">310</a><code>def ModelHeights : Prop := ForAllData fun {n} L J₀ M s =&gt; ∀ Γ, Index L J₀ Γ s → ∃ (r : ℕ) (θ : Fin r → FrameMatrix L J₀ → ℂ), ∃ ζ,</code></li>
+<li id="L311"><a class="line-number" href="#L311" aria-label="Line 311">311</a><code>  ProjectiveModel L J₀ θ (Γ ⊓ congruenceSubgroup L J₀ M) (ackermannBound s) ζ ∧ ModelBound L J₀ θ Γ ζ (towerBound n (ackermannBound (ackermannBound s))) (ackermannBound (ackermannBound s)) ∧</code></li>
+<li id="L312"><a class="line-number" href="#L312" aria-label="Line 312">312</a><code>    OptimalHeights L J₀ θ Γ fun b =&gt; ackermannBound^[12] (b + s)</code></li>
+<li id="L313"><a class="line-number" href="#L313" aria-label="Line 313">313</a><code> </code></li>
+<li id="L314"><a class="line-number" href="#L314" aria-label="Line 314">314</a><code>end PureShimuraBounds</code></li>
+<li id="L315"><a class="line-number" href="#L315" aria-label="Line 315">315</a><code> </code></li>
+<li id="L316"><a class="line-number" href="#L316" aria-label="Line 316">316</a><code>namespace PureShimuraBounds</code></li>
+<li id="L317"><a class="line-number" href="#L317" aria-label="Line 317">317</a><code> </code></li>
+<li id="L318"><a class="line-number" href="#L318" aria-label="Line 318">318</a><code>open PureShimura</code></li>
+<li id="L319"><a class="line-number" href="#L319" aria-label="Line 319">319</a><code> </code></li>
+<li id="L320"><a class="line-number" href="#L320" aria-label="Line 320">320</a><code>def AnyModelBounds : Prop := ForAllData fun {n} L J₀ M s =&gt; ∀ Γ, Index L J₀ Γ s → ∀ (r : ℕ) (θ : Fin r → FrameMatrix L J₀ → ℂ) ζ,</code></li>
+<li id="L321"><a class="line-number" href="#L321" aria-label="Line 321">321</a><code>  ProjectiveModel L J₀ θ (Γ ⊓ congruenceSubgroup L J₀ M) s ζ → ∃ ξ, ProjectiveModel L J₀ θ (Γ ⊓ congruenceSubgroup L J₀ M) (ackermannBound s) ξ ∧</code></li>
+<li id="L322"><a class="line-number" href="#L322" aria-label="Line 322">322</a><code>    ModelBound L J₀ θ Γ ξ (towerBound n (ackermannBound (ackermannBound s))) (ackermannBound (ackermannBound s)) ∧</code></li>
+<li id="L323"><a class="line-number" href="#L323" aria-label="Line 323">323</a><code>      OptimalHeights L J₀ θ Γ fun b =&gt; ackermannBound^[12] (b + s)</code></li>
+<li id="L324"><a class="line-number" href="#L324" aria-label="Line 324">324</a><code> </code></li>
+<li id="L325"><a class="line-number" href="#L325" aria-label="Line 325">325</a><code>end PureShimuraBounds</code></li>
+<li id="L326"><a class="line-number" href="#L326" aria-label="Line 326">326</a><code> </code></li>
+<li id="L327"><a class="line-number" href="#L327" aria-label="Line 327">327</a><code>namespace MixedShimuraBounds</code></li>
+<li id="L328"><a class="line-number" href="#L328" aria-label="Line 328">328</a><code> </code></li>
+<li id="L329"><a class="line-number" href="#L329" aria-label="Line 329">329</a><code>open Matrix PureShimura MixedShimura</code></li>
+<li id="L330"><a class="line-number" href="#L330" aria-label="Line 330">330</a><code> </code></li>
+<li id="L331"><a class="line-number" href="#L331" aria-label="Line 331">331</a><code>variable {n : ℕ}</code></li>
+<li id="L332"><a class="line-number" href="#L332" aria-label="Line 332">332</a><code> </code></li>
+<li id="L333"><a class="line-number" href="#L333" aria-label="Line 333">333</a><code>def HeightAtMost (s : ℕ) (x : Fin n → ℚ) : Prop := ∀ i, (x i).num.natAbs ≤ s ∧ (x i).den ≤ s</code></li>
+<li id="L334"><a class="line-number" href="#L334" aria-label="Line 334">334</a><code> </code></li>
+<li id="L335"><a class="line-number" href="#L335" aria-label="Line 335">335</a><code>variable (D : Datum n) (μ₀ : Fin n → ℂ) (Γ : Subgroup (GL (Fin n) ℤ))</code></li>
+<li id="L336"><a class="line-number" href="#L336" aria-label="Line 336">336</a><code> </code></li>
+<li id="L337"><a class="line-number" href="#L337" aria-label="Line 337">337</a><code>def Small (s : ℕ) : Prop :=</code></li>
+<li id="L338"><a class="line-number" href="#L338" aria-label="Line 338">338</a><code>  n ≤ s ∧ (∀ i j k, |D.L.c i j k| ≤ s) ∧ HeightAtMost s D.w ∧ D.u ≤ Submodule.span ℚ {x ∈ D.u | HeightAtMost s x}</code></li>
+<li id="L339"><a class="line-number" href="#L339" aria-label="Line 339">339</a><code> </code></li>
+<li id="L340"><a class="line-number" href="#L340" aria-label="Line 340">340</a><code>def Index (s : ℕ) : Prop :=</code></li>
+<li id="L341"><a class="line-number" href="#L341" aria-label="Line 341">341</a><code>  (∀ γ ∈ Γ, MixedShimura.IsAut D μ₀ (γ.1.map (Int.cast : ℤ → ℝ))) ∧ ∃ T : Finset (GL (Fin n) ℤ), T.card ≤ s ∧</code></li>
+<li id="L342"><a class="line-number" href="#L342" aria-label="Line 342">342</a><code>    ∀ γ : GL (Fin n) ℤ, MixedShimura.IsAut D μ₀ (γ.1.map (Int.cast : ℤ → ℝ)) → ∃ t ∈ T, t⁻¹ * γ ∈ Γ</code></li>
+<li id="L343"><a class="line-number" href="#L343" aria-label="Line 343">343</a><code> </code></li>
+<li id="L344"><a class="line-number" href="#L344" aria-label="Line 344">344</a><code>def OptimalWithin (V W : Set (Fin n → ℂ)) : Prop := OptimalSubvarieties.Optimal (MixedShimura.hermitianDomain D μ₀) (MixedShimura.forms D μ₀ Γ) (MixedShimura.Special D μ₀ Γ) V W</code></li>
+<li id="L345"><a class="line-number" href="#L345" aria-label="Line 345">345</a><code> </code></li>
+<li id="L346"><a class="line-number" href="#L346" aria-label="Line 346">346</a><code>end MixedShimuraBounds</code></li>
+<li id="L347"><a class="line-number" href="#L347" aria-label="Line 347">347</a><code> </code></li>
+<li id="L348"><a class="line-number" href="#L348" aria-label="Line 348">348</a><code>namespace MixedShimuraBounds.Models</code></li>
+<li id="L349"><a class="line-number" href="#L349" aria-label="Line 349">349</a><code> </code></li>
+<li id="L350"><a class="line-number" href="#L350" aria-label="Line 350">350</a><code>open Matrix PureShimura MixedShimura MvPolynomial</code></li>
+<li id="L351"><a class="line-number" href="#L351" aria-label="Line 351">351</a><code> </code></li>
+<li id="L352"><a class="line-number" href="#L352" aria-label="Line 352">352</a><code>def SizeAtMost {κ : Type} (R : ℕ) (P : MvPolynomial κ ℤ) : Prop := P.totalDegree ≤ R ∧ ∀ m, |P.coeff m| ≤ R</code></li>
+<li id="L353"><a class="line-number" href="#L353" aria-label="Line 353">353</a><code> </code></li>
+<li id="L354"><a class="line-number" href="#L354" aria-label="Line 354">354</a><code>def AlgebraicOfSize (R : ℕ) (η : ℂ) : Prop := ∃ P : MvPolynomial Unit ℤ, P ≠ 0 ∧ SizeAtMost R P ∧ aeval (fun _ =&gt; η) P = 0</code></li>
+<li id="L355"><a class="line-number" href="#L355" aria-label="Line 355">355</a><code> </code></li>
+<li id="L356"><a class="line-number" href="#L356" aria-label="Line 356">356</a><code>variable {n : ℕ} (D : Datum n) (μ₀ : Fin n → ℂ) (Λ : Subgroup (GL (Fin n) ℤ)) {κ : Type} [Fintype κ] (θ : (Fin n → ℂ) → κ → ℂ)</code></li>
+<li id="L357"><a class="line-number" href="#L357" aria-label="Line 357">357</a><code> </code></li>
+<li id="L358"><a class="line-number" href="#L358" aria-label="Line 358">358</a><code>def cone (W : Set (Fin n → ℂ)) : Set (κ → ℂ) := {x | ∃ μ ∈ W, ∃ s : ℂ, s ≠ 0 ∧ x = s • θ μ}</code></li>
+<li id="L359"><a class="line-number" href="#L359" aria-label="Line 359">359</a><code> </code></li>
+<li id="L360"><a class="line-number" href="#L360" aria-label="Line 360">360</a><code>structure Model (R : ℕ) : Prop where</code></li>
+<li id="L361"><a class="line-number" href="#L361" aria-label="Line 361">361</a><code>  card : Fintype.card κ ≤ R</code></li>
+<li id="L362"><a class="line-number" href="#L362" aria-label="Line 362">362</a><code>  form : ∀ μ₁ ∈ MixedShimura.hermitianDomain D μ₀, ∃ k ≤ R, ∃ (χ : κ → Fin n → ℚ) (f : κ → MixedShimura.FrameMatrix D μ₀ → ℂ),</code></li>
+<li id="L363"><a class="line-number" href="#L363" aria-label="Line 363">363</a><code>    (∀ i, HeightAtMost R (χ i) ∧ MixedShimura.IsForm D μ₀ Λ k (χ i) (f i)) ∧</code></li>
+<li id="L364"><a class="line-number" href="#L364" aria-label="Line 364">364</a><code>      ∀ μ B, MixedShimura.IsFrame D μ₀ μ B → ∃ s : ℂ, (μ = μ₁ → s ≠ 0) ∧ ∀ i, f i B = s * θ μ i</code></li>
+<li id="L365"><a class="line-number" href="#L365" aria-label="Line 365">365</a><code>  ne : 0 ∉ cone θ (MixedShimura.hermitianDomain D μ₀)</code></li>
+<li id="L366"><a class="line-number" href="#L366" aria-label="Line 366">366</a><code>  sep : ∀ μ ∈ MixedShimura.hermitianDomain D μ₀, ∀ μ&#x27; ∈ MixedShimura.hermitianDomain D μ₀, cone θ {μ} = cone θ {μ&#x27;} → ∃ γ ∈ Λ, μ&#x27; = γ.1.map Int.cast *ᵥ μ</code></li>
+<li id="L367"><a class="line-number" href="#L367" aria-label="Line 367">367</a><code>  cl : ∀ V, OptimalSubvarieties.Closed (MixedShimura.hermitianDomain D μ₀) (MixedShimura.forms D μ₀ Λ) V → ∃ 𝒢 : Set (MvPolynomial κ ℂ),</code></li>
+<li id="L368"><a class="line-number" href="#L368" aria-label="Line 368">368</a><code>    V = {μ ∈ MixedShimura.hermitianDomain D μ₀ | ∀ P ∈ 𝒢, ∀ x ∈ cone θ {μ}, eval x P = 0}</code></li>
+<li id="L369"><a class="line-number" href="#L369" aria-label="Line 369">369</a><code>  eqn : ∃ ζ, AlgebraicOfSize R ζ ∧ ∃ 𝓔 𝓧 : Set (MvPolynomial (Option κ) ℤ), (∀ P ∈ 𝓔 ∪ 𝓧, SizeAtMost R P) ∧ cone θ (MixedShimura.hermitianDomain D μ₀) =</code></li>
+<li id="L370"><a class="line-number" href="#L370" aria-label="Line 370">370</a><code>    {x | (∀ P ∈ 𝓔, aeval (fun o =&gt; o.elim ζ x) P = 0) ∧ ∃ P ∈ 𝓧, aeval (fun o =&gt; o.elim ζ x) P ≠ 0}</code></li>
+<li id="L371"><a class="line-number" href="#L371" aria-label="Line 371">371</a><code> </code></li>
+<li id="L372"><a class="line-number" href="#L372" aria-label="Line 372">372</a><code>def CutOutOverIntegers (b : ℕ) (S : Set (Fin n → ℂ)) : Prop :=</code></li>
+<li id="L373"><a class="line-number" href="#L373" aria-label="Line 373">373</a><code>  ∃ η, AlgebraicOfSize b η ∧ ∃ 𝓔 : Set (MvPolynomial (Option κ) ℤ), (∀ P ∈ 𝓔, SizeAtMost b P) ∧</code></li>
+<li id="L374"><a class="line-number" href="#L374" aria-label="Line 374">374</a><code>    S = {μ ∈ MixedShimura.hermitianDomain D μ₀ | ∀ P ∈ 𝓔, ∀ x ∈ cone θ {μ}, aeval (fun o =&gt; o.elim η x) P = 0}</code></li>
+<li id="L375"><a class="line-number" href="#L375" aria-label="Line 375">375</a><code> </code></li>
+<li id="L376"><a class="line-number" href="#L376" aria-label="Line 376">376</a><code>def Eqns (c : ℕ → ℕ) : Prop := ∀ (ω : ℕ) (U : Submodule ℚ (Fin n → ℚ)), (∀ x ∈ U, ∀ y ∈ U, adjointMatrix D.L ℚ x *ᵥ y ∈ U) →</code></li>
+<li id="L377"><a class="line-number" href="#L377" aria-label="Line 377">377</a><code>  U ≤ Submodule.span ℚ {x ∈ U | HeightAtMost ω x} →</code></li>
+<li id="L378"><a class="line-number" href="#L378" aria-label="Line 378">378</a><code>    CutOutOverIntegers D μ₀ θ (c ω) {μ | ∃ γ ∈ Λ, ∃ μ&#x27; ∈ MixedShimura.domain D μ₀ U, μ = γ.1.map Int.cast *ᵥ μ&#x27;}</code></li>
+<li id="L379"><a class="line-number" href="#L379" aria-label="Line 379">379</a><code> </code></li>
+<li id="L380"><a class="line-number" href="#L380" aria-label="Line 380">380</a><code>def HeightsAtMost (c : ℕ → ℕ) : Prop := ∀ Γ, Λ ≤ Γ → MixedShimura.Arithmetic D μ₀ Γ → ∀ V b, OptimalSubvarieties.Closed (MixedShimura.hermitianDomain D μ₀) (MixedShimura.forms D μ₀ Γ) V →</code></li>
+<li id="L381"><a class="line-number" href="#L381" aria-label="Line 381">381</a><code>  CutOutOverIntegers D μ₀ θ b V → {W | OptimalWithin D μ₀ Γ V W}.Finite ∧ {W | OptimalWithin D μ₀ Γ V W}.ncard ≤ c b ∧ ∀ W, OptimalWithin D μ₀ Γ V W → CutOutOverIntegers D μ₀ θ (c b) W</code></li>
+<li id="L382"><a class="line-number" href="#L382" aria-label="Line 382">382</a><code> </code></li>
+<li id="L383"><a class="line-number" href="#L383" aria-label="Line 383">383</a><code>def ackermannBound (s : ℕ) : ℕ := ack 26 (s + 1)</code></li>
+<li id="L384"><a class="line-number" href="#L384" aria-label="Line 384">384</a><code> </code></li>
+<li id="L385"><a class="line-number" href="#L385" aria-label="Line 385">385</a><code>def Heights : Prop := ∀ (n : ℕ) (D : Datum n) (μ₀ : Fin n → ℂ) (N s : ℕ), μ₀ ∈ MixedShimura.periodPoints D → Small D s → 0 &lt; N → N ≤ s →</code></li>
+<li id="L386"><a class="line-number" href="#L386" aria-label="Line 386">386</a><code>  ∃ (Λ : Subgroup (GL (Fin n) ℤ)) (κ : Type) (_ : Fintype κ) (θ : (Fin n → ℂ) → κ → ℂ), Index D μ₀ Λ (ackermannBound s) ∧</code></li>
+<li id="L387"><a class="line-number" href="#L387" aria-label="Line 387">387</a><code>    (∀ γ ∈ Λ, ∀ i j, (N : ℤ) ∣ (γ.1 - 1) i j) ∧ Model D μ₀ Λ θ (ackermannBound s) ∧</code></li>
+<li id="L388"><a class="line-number" href="#L388" aria-label="Line 388">388</a><code>      Eqns D μ₀ Λ θ (fun ω =&gt; ackermannBound (ω + s)) ∧ HeightsAtMost D μ₀ Λ θ fun b =&gt; ackermannBound (b + s)</code></li>
+<li id="L389"><a class="line-number" href="#L389" aria-label="Line 389">389</a><code> </code></li>
+<li id="L390"><a class="line-number" href="#L390" aria-label="Line 390">390</a><code>end MixedShimuraBounds.Models</code></li>
+<li id="L391"><a class="line-number" href="#L391" aria-label="Line 391">391</a><code> </code></li>
+<li id="L392"><a class="line-number" href="#L392" aria-label="Line 392">392</a><code>def Statement : Prop :=</code></li>
+<li id="L393"><a class="line-number" href="#L393" aria-label="Line 393">393</a><code>  PureShimuraBounds.ModelHeights ∧ PureShimuraBounds.AnyModelBounds ∧ MixedShimuraBounds.Models.Heights</code></li>
+<li id="L394"><a class="line-number" href="#L394" aria-label="Line 394">394</a><code> </code></li>
+<li id="L395"><a class="line-number" href="#L395" aria-label="Line 395">395</a><code>theorem statement : Statement := sorry</code></li>
+<li id="L396"><a class="line-number" href="#L396" aria-label="Line 396">396</a><code> </code></li>
+<li id="L397"><a class="line-number" href="#L397" aria-label="Line 397">397</a><code>end ZilberPinkHeights</code></li></ol></div>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-mark" href="../index.html">ABC / Explained.</a>
+    <p>A local research notebook. Explanation review and mathematical proof are separate.</p>
+    <a href="../index.html#catalogue">Back to the archive <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

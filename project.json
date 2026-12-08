@@ -1,0 +1,346 @@
+{
+  "name": "ABC, explained.",
+  "description": "A local reading project connecting precise Lean statements with mathematical prose.",
+  "scope": "The supplied archive contains statements with missing proofs. This pilot explains the claims; it does not reconstruct an unpublished proof.",
+  "statements": [
+    {
+      "id": "AbcInequalityFields",
+      "title": "abc over number fields",
+      "area": "abc and Diophantine approximation",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "AbcInequalityRationals",
+      "title": "abc over the rational numbers",
+      "area": "abc and Diophantine approximation",
+      "explanation": "draft",
+      "review": "ai_source_reviewed",
+      "chapter": "chapters/rational-abc.html"
+    },
+    {
+      "id": "AbcInequalityRelative",
+      "title": "Relative abc inequalities",
+      "area": "abc and Diophantine approximation",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "ArtinHolomorphy",
+      "title": "Artin Holomorphy",
+      "area": "L-functions and number fields",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "BogomolovMiyaokaYau",
+      "title": "Arithmetic Bogomolov–Miyaoka–Yau",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "BombieriLangConjecture",
+      "title": "Bombieri–Lang conjecture",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "BombieriLangHeights",
+      "title": "Bombieri–Lang heights",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "BombieriLangHypersurface",
+      "title": "Bombieri–Lang hypersurfaces",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "ClassGroupsAndFields",
+      "title": "Class groups and number fields",
+      "area": "L-functions and number fields",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "DedekindConjecture",
+      "title": "Dedekind Conjecture",
+      "area": "L-functions and number fields",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "EffectiveFaltings",
+      "title": "Effective Faltings",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "EffectiveFaltingsCosets",
+      "title": "Effective Faltings Cosets",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "EffectiveMordell",
+      "title": "Effective Mordell",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "EffectiveMordellSharp",
+      "title": "Effective Mordell Sharp",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "EffectiveRidout",
+      "title": "Effective Ridout",
+      "area": "abc and Diophantine approximation",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "EffectiveRoth",
+      "title": "Effective Roth",
+      "area": "abc and Diophantine approximation",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "EffectiveShafarevich",
+      "title": "Effective Shafarevich",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "EffectiveSubspace",
+      "title": "Effective Subspace",
+      "area": "abc and Diophantine approximation",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "ErdosSzemeredi",
+      "title": "Erdős–Szemerédi",
+      "area": "Recurrences and polynomial problems",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "ExtendedRiemannHypothesis",
+      "title": "Extended Riemann Hypothesis",
+      "area": "L-functions and number fields",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "FourTermEquation",
+      "title": "Four Term Equation",
+      "area": "abc and Diophantine approximation",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "FueterPolyaConjecture",
+      "title": "Fueter–Pólya conjecture",
+      "area": "Recurrences and polynomial problems",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "FueterPolyaExplicit",
+      "title": "Explicit Fueter–Pólya statements",
+      "area": "Recurrences and polynomial problems",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "HeightConjecture",
+      "title": "Height Conjecture",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "LangSilvermanConjecture",
+      "title": "Lang Silverman Conjecture",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "MordellPlaneCurves",
+      "title": "Mordell Plane Curves",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "PolynomialValues",
+      "title": "Polynomial Values",
+      "area": "Recurrences and polynomial problems",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "SerreUniformityQuestion",
+      "title": "Serre Uniformity Question",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "ShafarevichVarieties",
+      "title": "Shafarevich Varieties",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "SharpMordellConjecture",
+      "title": "Sharp Mordell Conjecture",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "SkolemPositivity",
+      "title": "Skolem Positivity",
+      "area": "Recurrences and polynomial problems",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "SkolemProblem",
+      "title": "Skolem Problem",
+      "area": "Recurrences and polynomial problems",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "SzpiroConjecture",
+      "title": "Szpiro Conjecture",
+      "area": "abc and Diophantine approximation",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "SzpiroConjectureSharp",
+      "title": "Szpiro Conjecture Sharp",
+      "area": "abc and Diophantine approximation",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "TorsionConjecture",
+      "title": "Torsion Conjecture",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "UniformBombieriLang",
+      "title": "Uniform Bombieri–Lang",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "UniformMordellCount",
+      "title": "Uniform Mordell Count",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "UniformMordellCountSharp",
+      "title": "Uniform Mordell Count Sharp",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "VojtaConjecture",
+      "title": "Vojta Conjecture",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "ZilberPinkConjecture",
+      "title": "Zilber–Pink conjecture",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    },
+    {
+      "id": "ZilberPinkHeights",
+      "title": "Zilber–Pink heights",
+      "area": "Curves and arithmetic geometry",
+      "explanation": "not_started",
+      "review": "not_reviewed",
+      "chapter": null
+    }
+  ],
+  "reviews": [
+    {
+      "statement": "AbcInequalityRationals",
+      "kind": "ai_source_reviewed",
+      "reviewer": "Independent AI source reviewer",
+      "reviewed_at": "2026-12-08T04:53:35.563232+00:00",
+      "path": "reviews/rational-abc-review.md",
+      "chapter_sha256": "549efca36f325ae648dae037ffb0fcdf4cd0a229c385b0cf003f66c0523a8560",
+      "source_sha256": "3272d992967acfe7799c9d401e6b77ae1fe6ff5dc43827cfd61ddfb9d7e8f1af"
+    }
+  ]
+}

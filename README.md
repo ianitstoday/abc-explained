@@ -1,0 +1,57 @@
+# ABC, explained.
+
+A local pilot for turning Lean mathematics into readable mathematical prose, with a source browser and an honest progress record.
+
+Open [index.html](index.html) in a browser. The first chapter explains the rational abc statement and links each definition to its original Lean lines.
+
+## What is available
+
+The saved `statements_only.tar.gz` release contains 41 Lean statement files. Each supplied final theorem has a `sorry` proof placeholder. This repository explains the statements; it does not supply or reconstruct an unpublished abc proof.
+
+- `sources/statements_only.tar.gz`: original downloaded archive.
+- `sources/statements/`: original Lean files, unchanged.
+- `sources/manifest.json`: retrieval details, SHA-256 checksums and line counts.
+- `project.json`: the single progress ledger.
+- `chapters/rational-abc.fragment.html`: editable pilot chapter.
+- `reviews/`: AI source reviews, labelled separately from human review.
+- `scripts/build.py`: Python standard-library site generator and source-integrity checks.
+- `index.html`, `source/*.html`, `chapters/rational-abc.html`: generated pages.
+
+## Build and check
+
+Use Python 3.10 or later. No packages, build service or API keys are needed.
+
+```sh
+python3 scripts/build.py
+python3 -m unittest discover -s tests
+```
+
+The generated pages also work directly from the filesystem. An optional local web server is:
+
+```sh
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+Then visit <http://127.0.0.1:8765>. This serves only on your computer. Do not run the server from a folder containing unrelated private files.
+
+## How work is recorded
+
+An explanation can be **not started**, **draft**, or **reviewed**. A separate field records **not reviewed**, **AI source reviewed**, or **human reviewed**. A human-reviewed status needs a recorded reviewer and evidence; AI review never counts as human review.
+
+Source proof availability is a different fact. A prose draft, a successful source compilation, or an integrity check does not fill a `sorry`. No Lean compilation, axiom audit or kernel verification has been performed in this pilot.
+
+For a contribution, choose one statement, preserve its assumptions and quantifiers, explain its definitions, add line links, and distinguish deductions from source assertions. Request a separate mathematical review. Record the review and regenerate the site. A future proof release should be saved as a new source snapshot with new provenance, rather than replacing this archive.
+
+## Scope and next step
+
+The first useful unit is the rational abc chapter. Further statements can be explained independently. A graph of actual dependencies of the new proof must wait for its proof bodies: similarities in names or repeated definitions do not establish proof dependencies.
+
+This remains a local repository with no remote, publication, outside messages or paid services configured.
+
+## Attribution and source terms
+
+The source statements were downloaded from <https://alpo.ge/statements_only.tar.gz>, linked in [Levent Alpöge’s announcement](https://x.com/__alpoge__/status/2130080183470411888). Preserve the source manifest when citing this snapshot.
+
+No license file was included in the supplied archive. Keeping a local study copy does not establish permission to redistribute it. This pilot assigns no license to the upstream statements and is not affiliated with their author.
+
+The collaboration model was inspired by [mccorvie/riemann-masullo](https://github.com/mccorvie/riemann-masullo). [Lean Blueprint](https://github.com/PatrickMassot/leanblueprint) is an existing option if this grows into a longer mathematical manuscript. The present pilot uses static HTML and the Python standard library.

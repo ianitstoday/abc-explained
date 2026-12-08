@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>EffectiveRoth.lean · ABC, explained.</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../index.html" aria-label="ABC Explained home">ABC <span>/</span> Explained.</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#catalogue">Source archive</a>
+        <a href="../chapters/rational-abc.html">Read rational abc <span aria-hidden="true">↗</span></a>
+      </nav>
+      <span class="edition">Local pilot <span class="edition-dot" aria-hidden="true"></span></span>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+<header class="hero source-header"><p class="eyebrow">Pinned Lean source</p><h1>EffectiveRoth.lean</h1><p class="lede">Unchanged from the downloaded archive. The supplied final theorem uses <code>sorry</code>; its proof is missing.</p><p><a href="../sources/statements/EffectiveRoth.lean">Open raw file</a> · Source inspection only; no Lean compilation recorded.</p><details><summary>File SHA-256</summary><code>c7f5da17aac794d893f722db38bf2534de79d57581eecdd2e53d6f3cf576f548</code></details></header><div class="source-code" tabindex="0" role="region" aria-label="Lean source with line links"><ol><li id="L1"><a class="line-number" href="#L1" aria-label="Line 1">1</a><code>import Mathlib</code></li>
+<li id="L2"><a class="line-number" href="#L2" aria-label="Line 2">2</a><code> </code></li>
+<li id="L3"><a class="line-number" href="#L3" aria-label="Line 3">3</a><code>set_option autoImplicit false</code></li>
+<li id="L4"><a class="line-number" href="#L4" aria-label="Line 4">4</a><code>set_option relaxedAutoImplicit false</code></li>
+<li id="L5"><a class="line-number" href="#L5" aria-label="Line 5">5</a><code>set_option maxSynthPendingDepth 3</code></li>
+<li id="L6"><a class="line-number" href="#L6" aria-label="Line 6">6</a><code>set_option linter.unusedVariables false</code></li>
+<li id="L7"><a class="line-number" href="#L7" aria-label="Line 7">7</a><code> </code></li>
+<li id="L8"><a class="line-number" href="#L8" aria-label="Line 8">8</a><code>namespace EffectiveRoth</code></li>
+<li id="L9"><a class="line-number" href="#L9" aria-label="Line 9">9</a><code> </code></li>
+<li id="L10"><a class="line-number" href="#L10" aria-label="Line 10">10</a><code>namespace ExplicitBounds.RothTheorem</code></li>
+<li id="L11"><a class="line-number" href="#L11" aria-label="Line 11">11</a><code> </code></li>
+<li id="L12"><a class="line-number" href="#L12" aria-label="Line 12">12</a><code>def rothExplicitThreshold (e n : ℕ) : ℕ :=</code></li>
+<li id="L13"><a class="line-number" href="#L13" aria-label="Line 13">13</a><code>  2 ^ (2 ^ 64 * (n + 1) ^ 6 * (Nat.log 2 (e * (n + 1)) + 2) ^ 5)</code></li>
+<li id="L14"><a class="line-number" href="#L14" aria-label="Line 14">14</a><code> </code></li>
+<li id="L15"><a class="line-number" href="#L15" aria-label="Line 15">15</a><code>def rpow_lt_abs_sub_of_rothExplicitThreshold : Prop := ∀ (n : ℕ) (f : Polynomial ℤ) (hf : 2 ≤ f.natDegree)</code></li>
+<li id="L16"><a class="line-number" href="#L16" aria-label="Line 16">16</a><code>    (hirr : Irreducible (f.map (Int.castRingHom ℚ))) (α : ℝ) (hα : Polynomial.aeval α f = 0)</code></li>
+<li id="L17"><a class="line-number" href="#L17" aria-label="Line 17">17</a><code>    (x y : ℤ) (hy : 0 &lt; y)</code></li>
+<li id="L18"><a class="line-number" href="#L18" aria-label="Line 18">18</a><code>    (hC : rothExplicitThreshold f.natDegree n * (1 + Real.log (∑ i ∈ f.support, |(f.coeff i : ℝ)|)) ≤</code></li>
+<li id="L19"><a class="line-number" href="#L19" aria-label="Line 19">19</a><code>      Real.log y),</code></li>
+<li id="L20"><a class="line-number" href="#L20" aria-label="Line 20">20</a><code>    (y : ℝ) ^ (-2 - 1 / ((n : ℝ) + 1)) &lt; |α - x / y|</code></li>
+<li id="L21"><a class="line-number" href="#L21" aria-label="Line 21">21</a><code> </code></li>
+<li id="L22"><a class="line-number" href="#L22" aria-label="Line 22">22</a><code>end ExplicitBounds.RothTheorem</code></li>
+<li id="L23"><a class="line-number" href="#L23" aria-label="Line 23">23</a><code> </code></li>
+<li id="L24"><a class="line-number" href="#L24" aria-label="Line 24">24</a><code>def Statement : Prop :=</code></li>
+<li id="L25"><a class="line-number" href="#L25" aria-label="Line 25">25</a><code>  ExplicitBounds.RothTheorem.rpow_lt_abs_sub_of_rothExplicitThreshold</code></li>
+<li id="L26"><a class="line-number" href="#L26" aria-label="Line 26">26</a><code> </code></li>
+<li id="L27"><a class="line-number" href="#L27" aria-label="Line 27">27</a><code>theorem statement : Statement := sorry</code></li>
+<li id="L28"><a class="line-number" href="#L28" aria-label="Line 28">28</a><code> </code></li>
+<li id="L29"><a class="line-number" href="#L29" aria-label="Line 29">29</a><code>end EffectiveRoth</code></li></ol></div>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-mark" href="../index.html">ABC / Explained.</a>
+    <p>A local research notebook. Explanation review and mathematical proof are separate.</p>
+    <a href="../index.html#catalogue">Back to the archive <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ExtendedRiemannHypothesis.lean · ABC, explained.</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../index.html" aria-label="ABC Explained home">ABC <span>/</span> Explained.</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#catalogue">Source archive</a>
+        <a href="../chapters/rational-abc.html">Read rational abc <span aria-hidden="true">↗</span></a>
+      </nav>
+      <span class="edition">Local pilot <span class="edition-dot" aria-hidden="true"></span></span>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+<header class="hero source-header"><p class="eyebrow">Pinned Lean source</p><h1>ExtendedRiemannHypothesis.lean</h1><p class="lede">Unchanged from the downloaded archive. The supplied final theorem uses <code>sorry</code>; its proof is missing.</p><p><a href="../sources/statements/ExtendedRiemannHypothesis.lean">Open raw file</a> · Source inspection only; no Lean compilation recorded.</p><details><summary>File SHA-256</summary><code>babfb014ca22748a77c0146d93eb6f8bcc41b66f978052f0078a31bb8d8c477f</code></details></header><div class="source-code" tabindex="0" role="region" aria-label="Lean source with line links"><ol><li id="L1"><a class="line-number" href="#L1" aria-label="Line 1">1</a><code>import Mathlib</code></li>
+<li id="L2"><a class="line-number" href="#L2" aria-label="Line 2">2</a><code> </code></li>
+<li id="L3"><a class="line-number" href="#L3" aria-label="Line 3">3</a><code>set_option autoImplicit false</code></li>
+<li id="L4"><a class="line-number" href="#L4" aria-label="Line 4">4</a><code>set_option relaxedAutoImplicit false</code></li>
+<li id="L5"><a class="line-number" href="#L5" aria-label="Line 5">5</a><code> </code></li>
+<li id="L6"><a class="line-number" href="#L6" aria-label="Line 6">6</a><code>namespace ExtendedRiemannHypothesis</code></li>
+<li id="L7"><a class="line-number" href="#L7" aria-label="Line 7">7</a><code> </code></li>
+<li id="L8"><a class="line-number" href="#L8" aria-label="Line 8">8</a><code>def Statement : Prop :=</code></li>
+<li id="L9"><a class="line-number" href="#L9" aria-label="Line 9">9</a><code>  ∀ (F : Type) [Field F] [NumberField F],</code></li>
+<li id="L10"><a class="line-number" href="#L10" aria-label="Line 10">10</a><code>    ∃ Z : ℂ → ℂ, Differentiable ℂ Z ∧</code></li>
+<li id="L11"><a class="line-number" href="#L11" aria-label="Line 11">11</a><code>      (∀ s : ℂ, 1 &lt; s.re → Z s = (s - 1) * NumberField.dedekindZeta F s) ∧</code></li>
+<li id="L12"><a class="line-number" href="#L12" aria-label="Line 12">12</a><code>      (∀ s : ℂ, 0 &lt; s.re → Z s = 0 → s.re = 1 / 2)</code></li>
+<li id="L13"><a class="line-number" href="#L13" aria-label="Line 13">13</a><code> </code></li>
+<li id="L14"><a class="line-number" href="#L14" aria-label="Line 14">14</a><code>theorem statement : Statement := sorry</code></li>
+<li id="L15"><a class="line-number" href="#L15" aria-label="Line 15">15</a><code> </code></li>
+<li id="L16"><a class="line-number" href="#L16" aria-label="Line 16">16</a><code>end ExtendedRiemannHypothesis</code></li></ol></div>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-mark" href="../index.html">ABC / Explained.</a>
+    <p>A local research notebook. Explanation review and mathematical proof are separate.</p>
+    <a href="../index.html#catalogue">Back to the archive <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>PolynomialValues.lean · ABC, explained.</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../index.html" aria-label="ABC Explained home">ABC <span>/</span> Explained.</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#catalogue">Source archive</a>
+        <a href="../chapters/rational-abc.html">Read rational abc <span aria-hidden="true">↗</span></a>
+      </nav>
+      <span class="edition">Local pilot <span class="edition-dot" aria-hidden="true"></span></span>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+<header class="hero source-header"><p class="eyebrow">Pinned Lean source</p><h1>PolynomialValues.lean</h1><p class="lede">Unchanged from the downloaded archive. The supplied final theorem uses <code>sorry</code>; its proof is missing.</p><p><a href="../sources/statements/PolynomialValues.lean">Open raw file</a> · Source inspection only; no Lean compilation recorded.</p><details><summary>File SHA-256</summary><code>d354dfbd3fbecd32f074da5291bb9b642f463c50a55f3ad24ce0c7504d61107a</code></details></header><div class="source-code" tabindex="0" role="region" aria-label="Lean source with line links"><ol><li id="L1"><a class="line-number" href="#L1" aria-label="Line 1">1</a><code>import Mathlib</code></li>
+<li id="L2"><a class="line-number" href="#L2" aria-label="Line 2">2</a><code> </code></li>
+<li id="L3"><a class="line-number" href="#L3" aria-label="Line 3">3</a><code>set_option autoImplicit false</code></li>
+<li id="L4"><a class="line-number" href="#L4" aria-label="Line 4">4</a><code>set_option relaxedAutoImplicit false</code></li>
+<li id="L5"><a class="line-number" href="#L5" aria-label="Line 5">5</a><code>set_option maxSynthPendingDepth 3</code></li>
+<li id="L6"><a class="line-number" href="#L6" aria-label="Line 6">6</a><code> </code></li>
+<li id="L7"><a class="line-number" href="#L7" aria-label="Line 7">7</a><code>noncomputable section</code></li>
+<li id="L8"><a class="line-number" href="#L8" aria-label="Line 8">8</a><code>namespace PolynomialValues</code></li>
+<li id="L9"><a class="line-number" href="#L9" aria-label="Line 9">9</a><code> </code></li>
+<li id="L10"><a class="line-number" href="#L10" aria-label="Line 10">10</a><code>namespace Arithmetic.Deduction.BinaryValues</code></li>
+<li id="L11"><a class="line-number" href="#L11" aria-label="Line 11">11</a><code>open MvPolynomial</code></li>
+<li id="L12"><a class="line-number" href="#L12" aria-label="Line 12">12</a><code> </code></li>
+<li id="L13"><a class="line-number" href="#L13" aria-label="Line 13">13</a><code>abbrev BinaryPolynomial : Type := MvPolynomial (Fin 2) ℚ</code></li>
+<li id="L14"><a class="line-number" href="#L14" aria-label="Line 14">14</a><code> </code></li>
+<li id="L15"><a class="line-number" href="#L15" aria-label="Line 15">15</a><code>def evaluation (f : BinaryPolynomial) (z : ℚ × ℚ) : ℚ := eval ![z.1, z.2] f</code></li>
+<li id="L16"><a class="line-number" href="#L16" aria-label="Line 16">16</a><code> </code></li>
+<li id="L17"><a class="line-number" href="#L17" aria-label="Line 17">17</a><code>def integerEvaluation (f : BinaryPolynomial) (z : ℤ × ℤ) : ℚ := evaluation f ((z.1 : ℚ), (z.2 : ℚ))</code></li>
+<li id="L18"><a class="line-number" href="#L18" aria-label="Line 18">18</a><code> </code></li>
+<li id="L19"><a class="line-number" href="#L19" aria-label="Line 19">19</a><code>def LandauFew (f : BinaryPolynomial) : Prop := ∃ C : ℝ, ∀ N : ℝ, 2 ≤ N → ∀ T : Finset ℚ,</code></li>
+<li id="L20"><a class="line-number" href="#L20" aria-label="Line 20">20</a><code>  (∀ r ∈ T, r ∈ Set.range (integerEvaluation f) ∧ |(r : ℝ)| ≤ N) → (T.card : ℝ) ≤ C * N / Real.sqrt (Real.log N)</code></li>
+<li id="L21"><a class="line-number" href="#L21" aria-label="Line 21">21</a><code> </code></li>
+<li id="L22"><a class="line-number" href="#L22" aria-label="Line 22">22</a><code>def FewIfBelow : Prop := ∀ f : BinaryPolynomial, BddBelow (Set.range (integerEvaluation f)) → LandauFew f</code></li>
+<li id="L23"><a class="line-number" href="#L23" aria-label="Line 23">23</a><code> </code></li>
+<li id="L24"><a class="line-number" href="#L24" aria-label="Line 24">24</a><code>end Arithmetic.Deduction.BinaryValues</code></li>
+<li id="L25"><a class="line-number" href="#L25" aria-label="Line 25">25</a><code> </code></li>
+<li id="L26"><a class="line-number" href="#L26" aria-label="Line 26">26</a><code>namespace Arithmetic.Deduction.SectorPacking</code></li>
+<li id="L27"><a class="line-number" href="#L27" aria-label="Line 27">27</a><code>open MvPolynomial Arithmetic.Deduction.BinaryValues</code></li>
+<li id="L28"><a class="line-number" href="#L28" aria-label="Line 28">28</a><code> </code></li>
+<li id="L29"><a class="line-number" href="#L29" aria-label="Line 29">29</a><code>def SectorPacking : Prop := ∀ (α : ℝ) (f : MvPolynomial (Fin 2) ℝ), 0 &lt; α →</code></li>
+<li id="L30"><a class="line-number" href="#L30" aria-label="Line 30">30</a><code>  Set.BijOn (fun z : ℕ × ℕ =&gt; eval ![(z.1 : ℝ), (z.2 : ℝ)] f) {z | (z.2 : ℝ) ≤ α * z.1} (Set.range (Nat.cast : ℕ → ℝ)) →</code></li>
+<li id="L31"><a class="line-number" href="#L31" aria-label="Line 31">31</a><code>    f.totalDegree = 2 ∧ ¬ Irrational α</code></li>
+<li id="L32"><a class="line-number" href="#L32" aria-label="Line 32">32</a><code> </code></li>
+<li id="L33"><a class="line-number" href="#L33" aria-label="Line 33">33</a><code>end Arithmetic.Deduction.SectorPacking</code></li>
+<li id="L34"><a class="line-number" href="#L34" aria-label="Line 34">34</a><code> </code></li>
+<li id="L35"><a class="line-number" href="#L35" aria-label="Line 35">35</a><code>namespace Arithmetic.Deduction.AnySector</code></li>
+<li id="L36"><a class="line-number" href="#L36" aria-label="Line 36">36</a><code>open MvPolynomial Arithmetic.Deduction.BinaryValues Arithmetic.Deduction.SectorPacking</code></li>
+<li id="L37"><a class="line-number" href="#L37" aria-label="Line 37">37</a><code> </code></li>
+<li id="L38"><a class="line-number" href="#L38" aria-label="Line 38">38</a><code>def sector (s t : ℝ) : Set (ℝ × ℝ) :=</code></li>
+<li id="L39"><a class="line-number" href="#L39" aria-label="Line 39">39</a><code>  {z | ∃ r θ : ℝ, 0 ≤ r ∧ s ≤ θ ∧ θ ≤ t ∧ z = (r * Real.cos θ, r * Real.sin θ)}</code></li>
+<li id="L40"><a class="line-number" href="#L40" aria-label="Line 40">40</a><code> </code></li>
+<li id="L41"><a class="line-number" href="#L41" aria-label="Line 41">41</a><code>def DegreeTwo : Prop := ∀ (s t : ℝ) (f : MvPolynomial (Fin 2) ℝ), s &lt; t →</code></li>
+<li id="L42"><a class="line-number" href="#L42" aria-label="Line 42">42</a><code>  Set.BijOn (fun z : ℤ × ℤ =&gt; eval ![(z.1 : ℝ), (z.2 : ℝ)] f) {z | ((z.1 : ℝ), (z.2 : ℝ)) ∈ sector s t}</code></li>
+<li id="L43"><a class="line-number" href="#L43" aria-label="Line 43">43</a><code>    (Set.range (Nat.cast : ℕ → ℝ)) → f.totalDegree = 2</code></li>
+<li id="L44"><a class="line-number" href="#L44" aria-label="Line 44">44</a><code> </code></li>
+<li id="L45"><a class="line-number" href="#L45" aria-label="Line 45">45</a><code>end Arithmetic.Deduction.AnySector</code></li>
+<li id="L46"><a class="line-number" href="#L46" aria-label="Line 46">46</a><code> </code></li>
+<li id="L47"><a class="line-number" href="#L47" aria-label="Line 47">47</a><code>def FewValues : Prop :=</code></li>
+<li id="L48"><a class="line-number" href="#L48" aria-label="Line 48">48</a><code>  Arithmetic.Deduction.BinaryValues.FewIfBelow</code></li>
+<li id="L49"><a class="line-number" href="#L49" aria-label="Line 49">49</a><code> </code></li>
+<li id="L50"><a class="line-number" href="#L50" aria-label="Line 50">50</a><code>def Sectors : Prop :=</code></li>
+<li id="L51"><a class="line-number" href="#L51" aria-label="Line 51">51</a><code>  Arithmetic.Deduction.AnySector.DegreeTwo ∧ Arithmetic.Deduction.SectorPacking.SectorPacking</code></li>
+<li id="L52"><a class="line-number" href="#L52" aria-label="Line 52">52</a><code> </code></li>
+<li id="L53"><a class="line-number" href="#L53" aria-label="Line 53">53</a><code>def Statement : Prop :=</code></li>
+<li id="L54"><a class="line-number" href="#L54" aria-label="Line 54">54</a><code>  FewValues ∧ Sectors</code></li>
+<li id="L55"><a class="line-number" href="#L55" aria-label="Line 55">55</a><code> </code></li>
+<li id="L56"><a class="line-number" href="#L56" aria-label="Line 56">56</a><code>theorem statement : Statement := sorry</code></li>
+<li id="L57"><a class="line-number" href="#L57" aria-label="Line 57">57</a><code> </code></li>
+<li id="L58"><a class="line-number" href="#L58" aria-label="Line 58">58</a><code>end PolynomialValues</code></li></ol></div>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-mark" href="../index.html">ABC / Explained.</a>
+    <p>A local research notebook. Explanation review and mathematical proof are separate.</p>
+    <a href="../index.html#catalogue">Back to the archive <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
