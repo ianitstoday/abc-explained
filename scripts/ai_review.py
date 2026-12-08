@@ -188,6 +188,8 @@ def review(chapter_input, api_key=None):
     if input_size > MAX_BYTES:
         raise ReviewError("The review input exceeds the size limit.")
     key = os.environ.get("OPENAI_API_KEY") if api_key is None else api_key
+    if isinstance(key, str):
+        key = key.strip()
     if not isinstance(key, str) or not key or len(key) > 4096 or any(not 33 <= ord(c) <= 126 for c in key):
         raise ReviewError("A valid review API credential is required.")
     payload = {
@@ -214,8 +216,18 @@ def review(chapter_input, api_key=None):
                 raise ReviewError("The review endpoint returned an unexpected status.")
             body = response.read(MAX_BYTES + 1)
     except HTTPError as error:
+        status = error.code
+        code = None
+        try:
+            detail = json.loads(error.read(65536))
+            proposed = detail.get("error", {}).get("code")
+            if proposed in {"invalid_api_key", "insufficient_quota", "model_not_found", "rate_limit_exceeded"}:
+                code = proposed
+        except (ValueError, AttributeError, TypeError, OSError, HTTPException):
+            pass
         error.close()
-        raise ReviewError("The review API request failed.") from None
+        category = ", " + code if code else ""
+        raise ReviewError(f"The review API request failed (HTTP {status}{category}).") from None
     except (URLError, OSError, HTTPException):
         raise ReviewError("The review API could not be reached.") from None
     if len(body) > MAX_BYTES:

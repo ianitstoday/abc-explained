@@ -61,7 +61,27 @@ class ReadingSiteTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             root = Path(directory)
             self.copy_inputs(root)
-            chapter = root / "chapters/rational-abc.fragment.html"
+            project_path = root / "project.json"
+            project = json.loads(project_path.read_text())
+            statement = "AbcInequalityRationals"
+            entry = next(e for e in project["statements"] if e["id"] == statement)
+            entry.update(chapter="chapters/test-review-binding.html", explanation="draft", review="ai_source_reviewed")
+            chapter = root / "chapters/test-review-binding.fragment.html"
+            chapter.write_text("<h1>Test-only chapter fixture</h1><p>Original fixture prose.</p>")
+            evidence = root / "reviews/test-review-binding.md"
+            evidence.write_text("Test-only synthetic evidence fixture; this is not a real prose review.")
+            project["reviews"] = [r for r in project["reviews"] if r["statement"] != statement]
+            project["reviews"].append({
+                "statement": statement,
+                "kind": "ai_source_reviewed",
+                "reviewer": "TEST-ONLY synthetic reviewer",
+                "reviewed_at": "2000-01-01T00:00:00+00:00",
+                "path": evidence.relative_to(root).as_posix(),
+                "source_sha256": sha256((root / "sources/statements/AbcInequalityRationals.lean").read_bytes()).hexdigest(),
+                "chapter_sha256": sha256(chapter.read_bytes()).hexdigest(),
+            })
+            project_path.write_text(json.dumps(project))
+            site.read_inputs(root)
             chapter.write_text(chapter.read_text() + "<p>Unreviewed addition.</p>")
             with self.assertRaisesRegex(ValueError, "Review status needs an evidence file"):
                 site.read_inputs(root)
